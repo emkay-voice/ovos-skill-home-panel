@@ -1,4 +1,5 @@
 """The skill around the pages: showing them, taps, the control panel and the screensaver."""
+import pytest
 from ovos_bus_client.message import Message
 
 
@@ -126,6 +127,18 @@ def test_a_screensaver_when_it_is_quiet(skill):
     # someone talks: it steps aside
     skill.handle_activity(Message("recognizer_loop:wakeword", {}))
     assert skill.released == 1 and skill._shown is None
+
+
+@pytest.mark.parametrize("name", ["speak", "ovos.utterance.speak"])
+def test_its_own_words_do_not_count_under_either_name(skill, name):
+    skill.settings["screensaver"] = True
+    skill._clock.t += 6 * 60
+    skill._check()
+    assert skill._shown == "idle"
+    skill.handle_activity(Message(name, {"utterance": "x"}, {"skill_id": skill.skill_id}))
+    assert skill.released == 0
+    skill.handle_activity(Message(name, {"utterance": "x"}, {"skill_id": "someone.else"}))
+    assert skill.released == 1
 
 
 def test_a_page_that_keeps_the_screen_holds_it_back(skill):

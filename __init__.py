@@ -32,6 +32,7 @@ import time
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_bus_names import add_event_both, is_name
 from ovos_bus_client.session import SessionManager
 from ovos_utils import classproperty
 from ovos_utils.log import LOG
@@ -98,7 +99,7 @@ class HomePanelSkill(OVOSSkill):
     def initialize(self):
         self._quiet_since = self._clock()
         for msg_type in ACTIVITY:
-            self.add_event(msg_type, self.handle_activity)
+            add_event_both(self, msg_type, self.handle_activity)   # and its ovos.* name, once
         self.add_event("gui.page.show", self.handle_page)
         self.add_event("gui.page.focus", self.handle_focus)
         self.add_event("mycroft.gui.screen.close", self.handle_page_closed)
@@ -449,7 +450,7 @@ class HomePanelSkill(OVOSSkill):
 
     def handle_activity(self, message):
         """Someone talks to the assistant, or it speaks: as a screensaver it steps aside."""
-        if message.msg_type == "speak" and message.context.get("skill_id") == self.skill_id:
+        if is_name(message.msg_type, "speak") and message.context.get("skill_id") == self.skill_id:
             return
         self._quiet_since = self._clock()
         if self._shown == "idle":
