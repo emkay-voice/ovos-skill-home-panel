@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Etxeko botoiak",
+  "description": "Etxeko botoiak pantailan: lehenik zauden gela, gero orain garrantzitsua dena, eszenak, beste gelak eta etxe osoa – irristatu haien artean eta ukitu gauzak pizteko eta itzaltzeko. Pantaila-babesle gisa bere kabuz etor daiteke.",
+  "examples": [
+    "Erakutsi etxeko botoiak",
+    "Erakutsi sukaldea pantailan",
+    "Erakutsi etxea"
+  ],
+  "tags": [
+    "etxea",
+    "etxe adimenduna",
+    "botoiak",
+    "pantaila",
+    "emkay"
+  ]
+}

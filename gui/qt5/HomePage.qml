@@ -1,0 +1,237 @@
+// One page of the house's buttons on ovos-shell (Qt). home_<n>.qml each show this with their own part of the
+// skill's data (p0 … p15), so the shell swipes between the pages as between any skill's pages.
+// The same page for ovos-gui-web is gui/web/home_<n>.json; both draw what panel.py builds.
+import QtQuick 2.12
+import QtQuick.Layouts 1.4
+import QtQuick.Controls 2.12
+import Mycroft 1.0 as Mycroft
+
+Mycroft.Delegate {
+    id: root
+    property string part: "p0"
+    readonly property var page: sessionData[part] || ({})
+    readonly property string skill: "ovos-skill-home-panel.emkay-voice"
+    skillBackgroundColor: "#05070a"
+    leftPadding: 0
+    rightPadding: 0
+    topPadding: 0
+    bottomPadding: 0
+
+    function send(event, data) {
+        triggerGuiEvent(skill + "." + event, data)
+    }
+
+    Flickable {
+        anchors.fill: parent
+        anchors.margins: 24
+        contentHeight: column.implicitHeight
+        clip: true
+
+        ColumnLayout {
+            id: column
+            width: parent.width
+            spacing: 16
+
+            // every page's name, the current one lit: tapped to go there
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+                Repeater {
+                    model: page.tabs || []
+                    delegate: Rectangle {
+                        width: tabText.implicitWidth + 28
+                        height: 40
+                        radius: 20
+                        color: modelData.current ? "#22a7f0" : "#141b24"
+                        border.color: "#2c3846"
+                        Label {
+                            id: tabText
+                            anchors.centerIn: parent
+                            text: modelData.name
+                            color: "white"
+                            font.pixelSize: 18
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("go", {"index": modelData.index})
+                        }
+                    }
+                }
+            }
+
+            Label {
+                Layout.fillWidth: true
+                text: page.title || ""
+                color: "white"
+                font.pixelSize: 34
+                font.bold: true
+                elide: Text.ElideRight
+            }
+
+            Label {
+                Layout.fillWidth: true
+                visible: !!page.note
+                text: page.note || ""
+                color: "#c7d0dc"
+                font.pixelSize: 20
+                wrapMode: Text.WordWrap
+            }
+
+            // what is tapped: lit when on
+            GridLayout {
+                Layout.fillWidth: true
+                visible: (page.tiles || []).length > 0
+                columns: Math.max(2, Math.floor(column.width / 220))
+                columnSpacing: 12
+                rowSpacing: 12
+                Repeater {
+                    model: page.tiles || []
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 128
+                        radius: 16
+                        color: modelData.on ? "#22a7f0" : "#141b24"
+                        border.color: "#2c3846"
+                        ColumnLayout {
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            spacing: 2
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                text: modelData.icon
+                                font.pixelSize: 32
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.name
+                                color: "white"
+                                font.pixelSize: 20
+                                font.bold: true
+                                elide: Text.ElideRight
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.state || ""
+                                color: modelData.on ? "white" : "#c7d0dc"
+                                font.pixelSize: 16
+                                elide: Text.ElideRight
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("tap", {"id": modelData.id})
+                        }
+                    }
+                }
+            }
+
+            // − and + for the heat
+            Flow {
+                Layout.fillWidth: true
+                visible: (page.heat || []).length > 0
+                spacing: 12
+                Repeater {
+                    model: page.heat || []
+                    delegate: Rectangle {
+                        width: 180
+                        height: 96
+                        radius: 16
+                        color: "#141b24"
+                        border.color: "#2c3846"
+                        Column {
+                            anchors.centerIn: parent
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.name
+                                color: "#c7d0dc"
+                                font.pixelSize: 14
+                            }
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.symbol + "  " + modelData.target
+                                color: "white"
+                                font.pixelSize: 28
+                                font.bold: true
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("heat", {"id": modelData.id, "step": modelData.step})
+                        }
+                    }
+                }
+            }
+
+            // what is only read
+            Flow {
+                Layout.fillWidth: true
+                visible: (page.readings || []).length > 0
+                spacing: 12
+                Repeater {
+                    model: page.readings || []
+                    delegate: Rectangle {
+                        width: Math.max(140, readingName.implicitWidth + 24)
+                        height: 80
+                        radius: 14
+                        color: "#141b24"
+                        border.color: "#2c3846"
+                        Column {
+                            anchors.centerIn: parent
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.value
+                                color: "white"
+                                font.pixelSize: 24
+                                font.bold: true
+                            }
+                            Label {
+                                id: readingName
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.name
+                                color: "#c7d0dc"
+                                font.pixelSize: 14
+                            }
+                        }
+                    }
+                }
+            }
+
+            // "which room am I in?"
+            GridLayout {
+                Layout.fillWidth: true
+                visible: (page.rooms || []).length > 0
+                columns: Math.max(2, Math.floor(column.width / 220))
+                columnSpacing: 12
+                rowSpacing: 12
+                Repeater {
+                    model: page.rooms || []
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 80
+                        radius: 16
+                        color: "#141b24"
+                        border.color: "#2c3846"
+                        Label {
+                            anchors.centerIn: parent
+                            text: modelData.name
+                            color: "white"
+                            font.pixelSize: 22
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("here", {"room": modelData.id})
+                        }
+                    }
+                }
+            }
+
+            Button {
+                visible: !!page.all_off
+                text: page.all_off || ""
+                onClicked: root.send("all_off", {})
+            }
+        }
+    }
+}

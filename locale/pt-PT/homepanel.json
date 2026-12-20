@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Agora",
+    "scenes": "Cenas",
+    "all": "Casa toda",
+    "pick": "Em que divisão estou?"
+  },
+  "notes": {
+    "pick": "Toca na divisão onde está este ecrã – fica guardado.",
+    "empty_room": "Não há nada para carregar nesta divisão.",
+    "nothing_on": "Está tudo desligado e fechado."
+  },
+  "state": {
+    "on": "Ligado",
+    "off": "Desligado",
+    "open": "Aberto",
+    "closed": "Fechado",
+    "open_pct": "Aberto a {pct} %",
+    "cleaning": "A limpar",
+    "docked": "Na base",
+    "unavailable": "Não responde",
+    "detected": "Alarme!",
+    "motion": "Movimento"
+  },
+  "why": {
+    "long_on": "Ligado há {hours} h",
+    "habit": "Costumas fazer isto agora"
+  },
+  "events": {
+    "contact.opened": "abriu",
+    "leak.detected": "água!",
+    "smoke.detected": "fumo!",
+    "battery.low": "bateria fraca",
+    "device.unavailable": "não responde",
+    "button.pressed": "carregado"
+  },
+  "all_off": "Desligar todas as luzes",
+  "room_auto": "A divisão que a casa diz",
+  "decimal": ",",
+  "say": {
+    "no_home": "A casa não está a responder agora.",
+    "no_room": "Não encontro nenhuma divisão chamada {room}.",
+    "failed": "Não resultou. Tenta outra vez daqui a pouco.",
+    "peer_unavailable": "{peer} não responde – é quem trata da casa.",
+    "peer_timeout": "{peer} demorou demasiado a responder. Tenta outra vez daqui a pouco.",
+    "not_allowed": "Este dispositivo só pode ver a casa, não mudar nada. Quem decide é {peer}.",
+    "the_house": "A casa"
+  }
+}

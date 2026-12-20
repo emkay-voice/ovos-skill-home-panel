@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Orain",
+    "scenes": "Eszenak",
+    "all": "Etxe osoa",
+    "pick": "Zein gelatan nago?"
+  },
+  "notes": {
+    "pick": "Ukitu pantaila hau dagoen gela – gogoratuko da.",
+    "empty_room": "Gela honetan ez dago ezer sakatzeko.",
+    "nothing_on": "Dena itzalita eta itxita dago."
+  },
+  "state": {
+    "on": "Piztuta",
+    "off": "Itzalita",
+    "open": "Irekita",
+    "closed": "Itxita",
+    "open_pct": "% {pct} irekita",
+    "cleaning": "Garbitzen",
+    "docked": "Oinarrian",
+    "unavailable": "Ez du erantzuten",
+    "detected": "Alarma!",
+    "motion": "Mugimendua"
+  },
+  "why": {
+    "long_on": "{hours} orduz piztuta",
+    "habit": "Normalean orain egiten duzu"
+  },
+  "events": {
+    "contact.opened": "ireki da",
+    "leak.detected": "ura!",
+    "smoke.detected": "kea!",
+    "battery.low": "bateria gutxi",
+    "device.unavailable": "ez du erantzuten",
+    "button.pressed": "sakatu da"
+  },
+  "all_off": "Itzali argi guztiak",
+  "room_auto": "Etxeak dioen gela",
+  "decimal": ",",
+  "say": {
+    "no_home": "Etxeak ez du erantzuten oraintxe.",
+    "no_room": "Ez dut {room} izeneko gelarik aurkitzen.",
+    "failed": "Ez du funtzionatu. Saiatu berriro une batean.",
+    "peer_unavailable": "{peer}k ez du erantzuten – hura da etxeaz arduratzen dena.",
+    "peer_timeout": "{peer}k gehiegi behar izan du erantzuteko. Saiatu berriro une batean.",
+    "not_allowed": "Gailu honek etxea begiratu besterik ezin du egin, ez aldatu. {peer}k erabakitzen du.",
+    "the_house": "Etxea"
+  }
+}

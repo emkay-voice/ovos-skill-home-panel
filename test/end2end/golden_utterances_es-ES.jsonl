@@ -1,0 +1,3 @@
+{"utterance": "muestra los botones de la casa", "lang": "es-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "muestra la casa", "lang": "es-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "muestra los botones de la cocina", "lang": "es-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Botons de la casa",
+  "description": "Els botons de la casa a la pantalla: primer l'habitació on ets, després el que importa ara, les escenes, les altres habitacions i tota la casa – llisca entre elles i toca per encendre i apagar. Pot venir sol com a estalvi de pantalla.",
+  "examples": [
+    "Mostra els botons de la casa",
+    "Mostra els botons de la cuina",
+    "Mostra la casa"
+  ],
+  "tags": [
+    "casa",
+    "casa intel·ligent",
+    "botons",
+    "pantalla",
+    "emkay"
+  ]
+}

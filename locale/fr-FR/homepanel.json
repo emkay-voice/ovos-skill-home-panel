@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "En ce moment",
+    "scenes": "Scènes",
+    "all": "Toute la maison",
+    "pick": "Dans quelle pièce suis-je ?"
+  },
+  "notes": {
+    "pick": "Touche la pièce où se trouve cet écran – elle sera retenue.",
+    "empty_room": "Rien à appuyer dans cette pièce.",
+    "nothing_on": "Tout est éteint et fermé."
+  },
+  "state": {
+    "on": "Allumé",
+    "off": "Éteint",
+    "open": "Ouvert",
+    "closed": "Fermé",
+    "open_pct": "Ouvert à {pct} %",
+    "cleaning": "Nettoie",
+    "docked": "À la base",
+    "unavailable": "Ne répond pas",
+    "detected": "Alarme !",
+    "motion": "Mouvement"
+  },
+  "why": {
+    "long_on": "Allumé depuis {hours} h",
+    "habit": "Tu le fais d'habitude maintenant"
+  },
+  "events": {
+    "contact.opened": "ouvert",
+    "leak.detected": "de l'eau !",
+    "smoke.detected": "de la fumée !",
+    "battery.low": "batterie faible",
+    "device.unavailable": "ne répond pas",
+    "button.pressed": "appuyé"
+  },
+  "all_off": "Éteindre toutes les lumières",
+  "room_auto": "La pièce que dit la maison",
+  "decimal": ",",
+  "say": {
+    "no_home": "La maison ne répond pas pour le moment.",
+    "no_room": "Je ne trouve pas de pièce qui s'appelle {room}.",
+    "failed": "Ça n'a pas marché. Réessaie dans un instant.",
+    "peer_unavailable": "{peer} ne répond pas – c'est lui qui s'occupe de la maison.",
+    "peer_timeout": "{peer} a mis trop de temps à répondre. Réessaie dans un instant.",
+    "not_allowed": "Cet appareil peut seulement regarder la maison, pas la modifier. C'est {peer} qui décide.",
+    "the_house": "La maison"
+  }
+}

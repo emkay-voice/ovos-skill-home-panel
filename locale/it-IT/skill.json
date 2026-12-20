@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Pulsanti della casa",
+  "description": "I pulsanti della casa sullo schermo: prima la stanza in cui sei, poi ciò che conta adesso, le scene, le altre stanze e tutta la casa – scorri tra loro e tocca per accendere e spegnere. Può arrivare da solo come salvaschermo.",
+  "examples": [
+    "Mostra i pulsanti della casa",
+    "Mostra i pulsanti della cucina",
+    "Mostra la casa"
+  ],
+  "tags": [
+    "casa",
+    "casa intelligente",
+    "pulsanti",
+    "schermo",
+    "emkay"
+  ]
+}

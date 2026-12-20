@@ -1,0 +1,95 @@
+{
+  "format": "ovos-page/1",
+  "align": "top",
+  "children": [
+    {
+      "type": "list",
+      "style": "tiles",
+      "each": "{{p1.tabs}}",
+      "item": {
+        "title": "{{.name}}",
+        "on": "{{.current}}",
+        "event": "go",
+        "data": {
+          "index": "{{.index}}"
+        }
+      }
+    },
+    {
+      "type": "heading",
+      "text": "{{p1.title}}"
+    },
+    {
+      "type": "text",
+      "text": "{{p1.note}}",
+      "muted": true,
+      "if": "{{p1.note}}"
+    },
+    {
+      "type": "list",
+      "style": "grid",
+      "each": "{{p1.tiles}}",
+      "if": "{{p1.tiles}}",
+      "item": {
+        "label": "{{.name}}",
+        "title": "{{.icon}}",
+        "subtitle": "{{.state}}",
+        "on": "{{.on}}",
+        "event": "tap",
+        "data": {
+          "id": "{{.id}}"
+        }
+      }
+    },
+    {
+      "type": "list",
+      "style": "tiles",
+      "each": "{{p1.heat}}",
+      "if": "{{p1.heat}}",
+      "item": {
+        "label": "{{.name}}",
+        "title": "{{.symbol}}",
+        "subtitle": "{{.target}}",
+        "event": "heat",
+        "data": {
+          "id": "{{.id}}",
+          "step": "{{.step}}"
+        }
+      }
+    },
+    {
+      "type": "list",
+      "style": "tiles",
+      "each": "{{p1.readings}}",
+      "if": "{{p1.readings}}",
+      "item": {
+        "title": "{{.value}}",
+        "subtitle": "{{.name}}"
+      }
+    },
+    {
+      "type": "list",
+      "style": "grid",
+      "each": "{{p1.rooms}}",
+      "if": "{{p1.rooms}}",
+      "item": {
+        "title": "{{.name}}",
+        "event": "here",
+        "data": {
+          "room": "{{.id}}"
+        }
+      }
+    },
+    {
+      "type": "buttons",
+      "if": "{{p1.all_off}}",
+      "children": [
+        {
+          "type": "button",
+          "label": "{{p1.all_off}}",
+          "event": "all_off"
+        }
+      ]
+    }
+  ]
+}

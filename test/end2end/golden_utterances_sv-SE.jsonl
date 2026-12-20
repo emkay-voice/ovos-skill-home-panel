@@ -1,0 +1,3 @@
+{"utterance": "visa husets knappar", "lang": "sv-SE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "visa huset", "lang": "sv-SE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "visa knapparna i köket", "lang": "sv-SE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

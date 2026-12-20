@@ -1,0 +1,3 @@
+{"utterance": "zeige die hausknöpfe", "lang": "de-DE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "zeig das haus", "lang": "de-DE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "zeige die knöpfe in der küche", "lang": "de-DE", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

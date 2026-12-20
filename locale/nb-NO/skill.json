@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Husets knapper",
+  "description": "Hjemmets knapper på skjermen: rommet du står i først, så det som er verdt å se akkurat nå, scenene, de andre rommene og hele huset – sveip mellom dem og trykk for å slå av og på. Kan komme av seg selv som skjermsparer.",
+  "examples": [
+    "Vis husets knapper",
+    "Vis knappene på kjøkkenet",
+    "Vis huset"
+  ],
+  "tags": [
+    "hjem",
+    "smarthus",
+    "knapper",
+    "skjerm",
+    "emkay"
+  ]
+}

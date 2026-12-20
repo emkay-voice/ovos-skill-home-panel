@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Adesso",
+    "scenes": "Scene",
+    "all": "Tutta la casa",
+    "pick": "In che stanza sono?"
+  },
+  "notes": {
+    "pick": "Tocca la stanza in cui si trova questo schermo – verrà ricordata.",
+    "empty_room": "Niente da premere in questa stanza.",
+    "nothing_on": "Tutto è spento e chiuso."
+  },
+  "state": {
+    "on": "Acceso",
+    "off": "Spento",
+    "open": "Aperto",
+    "closed": "Chiuso",
+    "open_pct": "Aperto al {pct} %",
+    "cleaning": "Pulisce",
+    "docked": "Alla base",
+    "unavailable": "Non risponde",
+    "detected": "Allarme!",
+    "motion": "Movimento"
+  },
+  "why": {
+    "long_on": "Acceso da {hours} h",
+    "habit": "Di solito lo fai adesso"
+  },
+  "events": {
+    "contact.opened": "aperto",
+    "leak.detected": "acqua!",
+    "smoke.detected": "fumo!",
+    "battery.low": "batteria scarica",
+    "device.unavailable": "non risponde",
+    "button.pressed": "premuto"
+  },
+  "all_off": "Spegni tutte le luci",
+  "room_auto": "La stanza che dice la casa",
+  "decimal": ",",
+  "say": {
+    "no_home": "La casa non risponde in questo momento.",
+    "no_room": "Non trovo una stanza chiamata {room}.",
+    "failed": "Non ha funzionato. Riprova tra un attimo.",
+    "peer_unavailable": "{peer} non risponde – è quello che si occupa della casa.",
+    "peer_timeout": "{peer} ci ha messo troppo a rispondere. Riprova tra un attimo.",
+    "not_allowed": "Questo dispositivo può solo guardare la casa, non cambiare niente. Lo decide {peer}.",
+    "the_house": "La casa"
+  }
+}

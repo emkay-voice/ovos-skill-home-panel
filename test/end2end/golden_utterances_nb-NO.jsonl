@@ -1,0 +1,3 @@
+{"utterance": "vis husets knapper", "lang": "nb-NO", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "vis huset", "lang": "nb-NO", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "vis knappene på kjøkkenet", "lang": "nb-NO", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

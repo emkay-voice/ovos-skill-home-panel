@@ -1,0 +1,69 @@
+"""Writes the screen's pages: one file per page, so the screen swipes between them.
+
+    python tools/make_pages.py
+
+The skill shows its pages as home_0 … home_15 (panel.MAX_PAGES), each reading its
+own part of the skill's data, p0 … p15. Every page looks the same, so the files
+are made here from one description:
+
+* gui/web/home_<n>.json – ovos-gui-web (ovos-page/1, its docs/PAGES.md);
+* gui/qt5/home_<n>.qml  – ovos-shell, each just HomePage.qml with its own part.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MAX_PAGES = 16          # panel.MAX_PAGES – tests/test_panel.py checks they agree
+
+
+def web_page(p: str) -> dict:
+    """Page `p` ("p3") as ovos-page/1."""
+    return {
+        "format": "ovos-page/1",
+        "align": "top",
+        "children": [
+            # every page's name; tapped to go there (the screen's own swipe and dots do the same)
+            {"type": "list", "style": "tiles", "each": f"{{{{{p}.tabs}}}}",
+             "item": {"title": "{{.name}}", "on": "{{.current}}", "event": "go", "data": {"index": "{{.index}}"}}},
+            {"type": "heading", "text": f"{{{{{p}.title}}}}"},
+            {"type": "text", "text": f"{{{{{p}.note}}}}", "muted": True, "if": f"{{{{{p}.note}}}}"},
+            # what is tapped: its name, its icon large (as the jam band's instruments) and its state; lit when on
+            {"type": "list", "style": "grid", "each": f"{{{{{p}.tiles}}}}", "if": f"{{{{{p}.tiles}}}}",
+             "item": {"label": "{{.name}}", "title": "{{.icon}}", "subtitle": "{{.state}}", "on": "{{.on}}",
+                      "event": "tap", "data": {"id": "{{.id}}"}}},
+            # − and + for the heat
+            {"type": "list", "style": "tiles", "each": f"{{{{{p}.heat}}}}", "if": f"{{{{{p}.heat}}}}",
+             "item": {"label": "{{.name}}", "title": "{{.symbol}}", "subtitle": "{{.target}}",
+                      "event": "heat", "data": {"id": "{{.id}}", "step": "{{.step}}"}}},
+            # what is only read
+            {"type": "list", "style": "tiles", "each": f"{{{{{p}.readings}}}}", "if": f"{{{{{p}.readings}}}}",
+             "item": {"title": "{{.value}}", "subtitle": "{{.name}}"}},
+            # "which room am I in?"
+            {"type": "list", "style": "grid", "each": f"{{{{{p}.rooms}}}}", "if": f"{{{{{p}.rooms}}}}",
+             "item": {"title": "{{.name}}", "event": "here", "data": {"room": "{{.id}}"}}},
+            {"type": "buttons", "if": f"{{{{{p}.all_off}}}}",
+             "children": [{"type": "button", "label": f"{{{{{p}.all_off}}}}", "event": "all_off"}]},
+        ],
+    }
+
+
+QML = '''// home_{n}: page {n} of the house's buttons (made by tools/make_pages.py)
+HomePage {{
+    part: "p{n}"
+}}
+'''
+
+
+def main():
+    web, qt = ROOT / "gui" / "web", ROOT / "gui" / "qt5"
+    web.mkdir(parents=True, exist_ok=True)
+    qt.mkdir(parents=True, exist_ok=True)
+    for n in range(MAX_PAGES):
+        (web / f"home_{n}.json").write_text(json.dumps(web_page(f"p{n}"), ensure_ascii=False, indent=2) + "\n",
+                                            encoding="utf-8")
+        (qt / f"home_{n}.qml").write_text(QML.format(n=n), encoding="utf-8")
+    print(f"{MAX_PAGES} pages")
+
+
+if __name__ == "__main__":
+    main()

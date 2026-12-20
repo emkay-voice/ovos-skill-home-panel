@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Husets knappar",
+  "description": "Hemmets knappar på skärmen: rummet du står i först, sedan det som är värt att se just nu, scenerna, de andra rummen och hela huset – svep mellan dem och tryck för att tända och släcka. Kan komma av sig själv som skärmsläckare.",
+  "examples": [
+    "Visa husets knappar",
+    "Visa knapparna i köket",
+    "Visa huset"
+  ],
+  "tags": [
+    "hem",
+    "smart home",
+    "knappar",
+    "skärm",
+    "emkay"
+  ]
+}

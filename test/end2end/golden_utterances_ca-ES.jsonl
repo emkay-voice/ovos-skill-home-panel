@@ -1,0 +1,3 @@
+{"utterance": "mostra els botons de la casa", "lang": "ca-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "mostra la casa", "lang": "ca-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "mostra els botons de la cuina", "lang": "ca-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

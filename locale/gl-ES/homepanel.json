@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Agora",
+    "scenes": "Escenas",
+    "all": "Toda a casa",
+    "pick": "En que habitación estou?"
+  },
+  "notes": {
+    "pick": "Toca a habitación onde está esta pantalla – lembrarase.",
+    "empty_room": "Non hai nada que premer nesta habitación.",
+    "nothing_on": "Todo está apagado e pechado."
+  },
+  "state": {
+    "on": "Aceso",
+    "off": "Apagado",
+    "open": "Aberto",
+    "closed": "Pechado",
+    "open_pct": "Aberto ao {pct} %",
+    "cleaning": "Limpando",
+    "docked": "Na base",
+    "unavailable": "Non responde",
+    "detected": "Alarma!",
+    "motion": "Movemento"
+  },
+  "why": {
+    "long_on": "Aceso hai {hours} h",
+    "habit": "Adoitas facelo agora"
+  },
+  "events": {
+    "contact.opened": "abriuse",
+    "leak.detected": "auga!",
+    "smoke.detected": "fume!",
+    "battery.low": "batería baixa",
+    "device.unavailable": "non responde",
+    "button.pressed": "premido"
+  },
+  "all_off": "Apagar todas as luces",
+  "room_auto": "A habitación que di a casa",
+  "decimal": ",",
+  "say": {
+    "no_home": "A casa non responde agora mesmo.",
+    "no_room": "Non atopo ningunha habitación chamada {room}.",
+    "failed": "Non funcionou. Téntao de novo nun momento.",
+    "peer_unavailable": "{peer} non responde – é o que se encarga da casa.",
+    "peer_timeout": "{peer} tardou demasiado en responder. Téntao de novo nun momento.",
+    "not_allowed": "Este dispositivo só pode mirar a casa, non cambiar nada. Iso decídeo {peer}.",
+    "the_house": "A casa"
+  }
+}

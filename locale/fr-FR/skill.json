@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Boutons de la maison",
+  "description": "Les boutons de la maison à l'écran : d'abord la pièce où tu es, puis ce qui compte maintenant, les scènes, les autres pièces et toute la maison – glisse entre elles et touche pour allumer et éteindre. Peut venir tout seul comme économiseur d'écran.",
+  "examples": [
+    "Montre les boutons de la maison",
+    "Montre les boutons de la cuisine",
+    "Montre la maison"
+  ],
+  "tags": [
+    "maison",
+    "maison connectée",
+    "boutons",
+    "écran",
+    "emkay"
+  ]
+}

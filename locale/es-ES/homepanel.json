@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Ahora",
+    "scenes": "Escenas",
+    "all": "Toda la casa",
+    "pick": "¿En qué habitación estoy?"
+  },
+  "notes": {
+    "pick": "Toca la habitación donde está esta pantalla – se recordará.",
+    "empty_room": "No hay nada que pulsar en esta habitación.",
+    "nothing_on": "Todo está apagado y cerrado."
+  },
+  "state": {
+    "on": "Encendido",
+    "off": "Apagado",
+    "open": "Abierto",
+    "closed": "Cerrado",
+    "open_pct": "Abierto al {pct} %",
+    "cleaning": "Limpiando",
+    "docked": "En la base",
+    "unavailable": "No responde",
+    "detected": "¡Alarma!",
+    "motion": "Movimiento"
+  },
+  "why": {
+    "long_on": "Encendido desde hace {hours} h",
+    "habit": "Lo sueles hacer ahora"
+  },
+  "events": {
+    "contact.opened": "se abrió",
+    "leak.detected": "¡agua!",
+    "smoke.detected": "¡humo!",
+    "battery.low": "batería baja",
+    "device.unavailable": "no responde",
+    "button.pressed": "pulsado"
+  },
+  "all_off": "Apagar todas las luces",
+  "room_auto": "La habitación que dice la casa",
+  "decimal": ",",
+  "say": {
+    "no_home": "La casa no responde ahora mismo.",
+    "no_room": "No encuentro ninguna habitación llamada {room}.",
+    "failed": "No ha funcionado. Inténtalo de nuevo en un momento.",
+    "peer_unavailable": "{peer} no responde – es el que se encarga de la casa.",
+    "peer_timeout": "{peer} ha tardado demasiado en responder. Inténtalo de nuevo en un momento.",
+    "not_allowed": "Este dispositivo solo puede mirar la casa, no cambiar nada. Eso lo decide {peer}.",
+    "the_house": "La casa"
+  }
+}

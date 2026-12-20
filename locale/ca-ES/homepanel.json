@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Ara",
+    "scenes": "Escenes",
+    "all": "Tota la casa",
+    "pick": "En quina habitació soc?"
+  },
+  "notes": {
+    "pick": "Toca l'habitació on és aquesta pantalla – es recordarà.",
+    "empty_room": "No hi ha res a prémer en aquesta habitació.",
+    "nothing_on": "Tot està apagat i tancat."
+  },
+  "state": {
+    "on": "Encès",
+    "off": "Apagat",
+    "open": "Obert",
+    "closed": "Tancat",
+    "open_pct": "Obert al {pct} %",
+    "cleaning": "Netejant",
+    "docked": "A la base",
+    "unavailable": "No respon",
+    "detected": "Alarma!",
+    "motion": "Moviment"
+  },
+  "why": {
+    "long_on": "Encès fa {hours} h",
+    "habit": "Ho sols fer ara"
+  },
+  "events": {
+    "contact.opened": "s'ha obert",
+    "leak.detected": "aigua!",
+    "smoke.detected": "fum!",
+    "battery.low": "bateria baixa",
+    "device.unavailable": "no respon",
+    "button.pressed": "premut"
+  },
+  "all_off": "Apaga tots els llums",
+  "room_auto": "L'habitació que diu la casa",
+  "decimal": ",",
+  "say": {
+    "no_home": "La casa no respon ara mateix.",
+    "no_room": "No trobo cap habitació que es digui {room}.",
+    "failed": "No ha funcionat. Torna-ho a provar d'aquí a un moment.",
+    "peer_unavailable": "{peer} no respon – és el que s'ocupa de la casa.",
+    "peer_timeout": "{peer} ha trigat massa a respondre. Torna-ho a provar d'aquí a un moment.",
+    "not_allowed": "Aquest dispositiu només pot mirar la casa, no canviar res. Ho decideix {peer}.",
+    "the_house": "La casa"
+  }
+}

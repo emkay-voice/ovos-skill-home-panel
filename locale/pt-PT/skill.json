@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Botões da casa",
+  "description": "Os botões da casa no ecrã: primeiro a divisão onde estás, depois o que importa agora, as cenas, as outras divisões e a casa toda – desliza entre elas e toca para ligar e desligar. Pode vir sozinho como proteção de ecrã.",
+  "examples": [
+    "Mostra os botões da casa",
+    "Mostra os botões da cozinha",
+    "Mostra a casa"
+  ],
+  "tags": [
+    "casa",
+    "casa inteligente",
+    "botões",
+    "ecrã",
+    "emkay"
+  ]
+}

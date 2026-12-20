@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Agora",
+    "scenes": "Cenas",
+    "all": "Casa toda",
+    "pick": "Em que cômodo eu estou?"
+  },
+  "notes": {
+    "pick": "Toque no cômodo onde esta tela está – ele fica guardado.",
+    "empty_room": "Não há nada para apertar neste cômodo.",
+    "nothing_on": "Está tudo desligado e fechado."
+  },
+  "state": {
+    "on": "Ligado",
+    "off": "Desligado",
+    "open": "Aberto",
+    "closed": "Fechado",
+    "open_pct": "Aberto {pct} %",
+    "cleaning": "Limpando",
+    "docked": "Na base",
+    "unavailable": "Não responde",
+    "detected": "Alarme!",
+    "motion": "Movimento"
+  },
+  "why": {
+    "long_on": "Ligado há {hours} h",
+    "habit": "Você costuma fazer isso agora"
+  },
+  "events": {
+    "contact.opened": "abriu",
+    "leak.detected": "água!",
+    "smoke.detected": "fumaça!",
+    "battery.low": "bateria fraca",
+    "device.unavailable": "não responde",
+    "button.pressed": "apertado"
+  },
+  "all_off": "Desligar todas as luzes",
+  "room_auto": "O cômodo que a casa diz",
+  "decimal": ",",
+  "say": {
+    "no_home": "A casa não está respondendo agora.",
+    "no_room": "Não encontro nenhum cômodo chamado {room}.",
+    "failed": "Não deu certo. Tente de novo daqui a pouco.",
+    "peer_unavailable": "{peer} não responde – é quem cuida da casa.",
+    "peer_timeout": "{peer} demorou demais para responder. Tente de novo daqui a pouco.",
+    "not_allowed": "Este dispositivo só pode ver a casa, não mudar nada. Quem decide é {peer}.",
+    "the_house": "A casa"
+  }
+}

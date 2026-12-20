@@ -1,0 +1,3 @@
+{"utterance": "show the home buttons", "lang": "en-US", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent"}
+{"utterance": "show the house", "lang": "en-US", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent"}
+{"utterance": "show the buttons in the kitchen", "lang": "en-US", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent"}

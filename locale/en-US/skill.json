@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Home buttons",
+  "description": "The home's buttons on the screen: the room you are in first, then what matters right now, the scenes, the other rooms and the whole house – swipe between them and tap to turn things on and off. Can come by itself as a screensaver.",
+  "examples": [
+    "Show the home buttons",
+    "Show the buttons in the kitchen",
+    "Show the house"
+  ],
+  "tags": [
+    "home",
+    "smart home",
+    "buttons",
+    "screen",
+    "emkay"
+  ]
+}

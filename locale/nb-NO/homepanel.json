@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Akkurat nå",
+    "scenes": "Scener",
+    "all": "Hele huset",
+    "pick": "Hvilket rom står jeg i?"
+  },
+  "notes": {
+    "pick": "Trykk på rommet skjermen står i – det blir husket.",
+    "empty_room": "Det er ikke noe å trykke på i dette rommet.",
+    "nothing_on": "Alt er av og lukket."
+  },
+  "state": {
+    "on": "På",
+    "off": "Av",
+    "open": "Åpen",
+    "closed": "Lukket",
+    "open_pct": "{pct} % åpen",
+    "cleaning": "Vasker",
+    "docked": "Hjemme",
+    "unavailable": "Svarer ikke",
+    "detected": "Alarm!",
+    "motion": "Bevegelse"
+  },
+  "why": {
+    "long_on": "På i {hours} t",
+    "habit": "Pleier du nå"
+  },
+  "events": {
+    "contact.opened": "ble åpnet",
+    "leak.detected": "vann!",
+    "smoke.detected": "røyk!",
+    "battery.low": "lavt batteri",
+    "device.unavailable": "svarer ikke",
+    "button.pressed": "ble trykket"
+  },
+  "all_off": "Slå av alt lyset",
+  "room_auto": "Rommet hjemmet sier",
+  "decimal": ",",
+  "say": {
+    "no_home": "Hjemmet svarer ikke akkurat nå.",
+    "no_room": "Jeg finner ikke et rom som heter {room}.",
+    "failed": "Det gikk ikke. Prøv igjen om litt.",
+    "peer_unavailable": "{peer} svarer ikke – det er den som tar seg av hjemmet.",
+    "peer_timeout": "{peer} brukte for lang tid på å svare. Prøv igjen om litt.",
+    "not_allowed": "Denne enheten får bare se på hjemmet, ikke endre noe. Det bestemmer {peer}.",
+    "the_house": "Huset"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Right now",
+    "scenes": "Scenes",
+    "all": "Whole house",
+    "pick": "Which room am I in?"
+  },
+  "notes": {
+    "pick": "Tap the room this screen stands in – it is remembered.",
+    "empty_room": "Nothing to press in this room.",
+    "nothing_on": "Everything is off and closed."
+  },
+  "state": {
+    "on": "On",
+    "off": "Off",
+    "open": "Open",
+    "closed": "Closed",
+    "open_pct": "{pct} % open",
+    "cleaning": "Cleaning",
+    "docked": "Docked",
+    "unavailable": "Not answering",
+    "detected": "Alarm!",
+    "motion": "Movement"
+  },
+  "why": {
+    "long_on": "On for {hours} h",
+    "habit": "You usually do this now"
+  },
+  "events": {
+    "contact.opened": "opened",
+    "leak.detected": "water!",
+    "smoke.detected": "smoke!",
+    "battery.low": "battery low",
+    "device.unavailable": "not answering",
+    "button.pressed": "pressed"
+  },
+  "all_off": "Turn off all the lights",
+  "room_auto": "The room the home says",
+  "decimal": ".",
+  "say": {
+    "no_home": "The home isn't answering right now.",
+    "no_room": "I can't find a room called {room}.",
+    "failed": "That didn't work. Try again in a moment.",
+    "peer_unavailable": "{peer} isn't answering – it's the one that handles the home.",
+    "peer_timeout": "{peer} took too long to answer. Try again in a moment.",
+    "not_allowed": "This device may only look at the home, not change anything. {peer} decides that.",
+    "the_house": "The house"
+  }
+}

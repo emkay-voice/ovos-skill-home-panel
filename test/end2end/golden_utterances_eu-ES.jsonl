@@ -1,0 +1,3 @@
+{"utterance": "erakutsi etxeko botoiak", "lang": "eu-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "erakutsi etxea", "lang": "eu-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show.intent", "machine_generated": true}
+{"utterance": "erakutsi sukaldea pantailan", "lang": "eu-ES", "skill_id": "ovos-skill-home-panel.emkay-voice", "intent_label": "show_room.intent", "machine_generated": true}

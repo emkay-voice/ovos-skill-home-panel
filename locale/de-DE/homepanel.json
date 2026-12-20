@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Gerade jetzt",
+    "scenes": "Szenen",
+    "all": "Ganzes Haus",
+    "pick": "In welchem Raum bin ich?"
+  },
+  "notes": {
+    "pick": "Tippe auf den Raum, in dem dieser Bildschirm steht – er wird gemerkt.",
+    "empty_room": "In diesem Raum gibt es nichts zu drücken.",
+    "nothing_on": "Alles ist aus und zu."
+  },
+  "state": {
+    "on": "An",
+    "off": "Aus",
+    "open": "Offen",
+    "closed": "Zu",
+    "open_pct": "{pct} % offen",
+    "cleaning": "Putzt",
+    "docked": "Zu Hause",
+    "unavailable": "Antwortet nicht",
+    "detected": "Alarm!",
+    "motion": "Bewegung"
+  },
+  "why": {
+    "long_on": "Seit {hours} Std. an",
+    "habit": "Machst du sonst jetzt"
+  },
+  "events": {
+    "contact.opened": "geöffnet",
+    "leak.detected": "Wasser!",
+    "smoke.detected": "Rauch!",
+    "battery.low": "Batterie schwach",
+    "device.unavailable": "antwortet nicht",
+    "button.pressed": "gedrückt"
+  },
+  "all_off": "Alle Lichter aus",
+  "room_auto": "Der Raum, den das Zuhause sagt",
+  "decimal": ",",
+  "say": {
+    "no_home": "Das Zuhause antwortet gerade nicht.",
+    "no_room": "Ich finde keinen Raum namens {room}.",
+    "failed": "Das hat nicht geklappt. Versuch es gleich noch einmal.",
+    "peer_unavailable": "{peer} antwortet nicht – das ist das Gerät, das sich um das Zuhause kümmert.",
+    "peer_timeout": "{peer} hat zu lange gebraucht. Versuch es gleich noch einmal.",
+    "not_allowed": "Dieses Gerät darf das Zuhause nur ansehen, nichts ändern. Das entscheidet {peer}.",
+    "the_house": "Das Haus"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pages": {
+    "now": "Lige nu",
+    "scenes": "Scener",
+    "all": "Hele huset",
+    "pick": "Hvilket rum står jeg i?"
+  },
+  "notes": {
+    "pick": "Tryk på det rum, skærmen står i – det bliver husket.",
+    "empty_room": "Der er ikke noget at trykke på i dette rum.",
+    "nothing_on": "Alt er slukket og lukket."
+  },
+  "state": {
+    "on": "Tændt",
+    "off": "Slukket",
+    "open": "Åben",
+    "closed": "Lukket",
+    "open_pct": "{pct} % åben",
+    "cleaning": "Gør rent",
+    "docked": "Hjemme",
+    "unavailable": "Svarer ikke",
+    "detected": "Alarm!",
+    "motion": "Bevægelse"
+  },
+  "why": {
+    "long_on": "Tændt i {hours} t",
+    "habit": "Plejer du nu"
+  },
+  "events": {
+    "contact.opened": "blev åbnet",
+    "leak.detected": "vand!",
+    "smoke.detected": "røg!",
+    "battery.low": "lavt batteri",
+    "device.unavailable": "svarer ikke",
+    "button.pressed": "blev trykket"
+  },
+  "all_off": "Sluk alt lyset",
+  "room_auto": "Det rum, hjemmet siger",
+  "decimal": ",",
+  "say": {
+    "no_home": "Hjemmet svarer ikke lige nu.",
+    "no_room": "Jeg kan ikke finde et rum, der hedder {room}.",
+    "failed": "Det gik ikke. Prøv igen om lidt.",
+    "peer_unavailable": "{peer} svarer ikke – det er den, der tager sig af hjemmet.",
+    "peer_timeout": "{peer} var for længe om at svare. Prøv igen om lidt.",
+    "not_allowed": "Denne enhed må kun kigge på hjemmet, ikke ændre noget. Det bestemmer {peer}.",
+    "the_house": "Huset"
+  }
+}

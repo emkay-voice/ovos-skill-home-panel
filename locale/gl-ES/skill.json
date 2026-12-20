@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Botóns da casa",
+  "description": "Os botóns da casa na pantalla: primeiro a habitación na que estás, despois o que importa agora, as escenas, as outras habitacións e toda a casa – esvara entre elas e toca para acender e apagar. Pode vir só como protector de pantalla.",
+  "examples": [
+    "Amosa os botóns da casa",
+    "Amosa os botóns da cociña",
+    "Amosa a casa"
+  ],
+  "tags": [
+    "casa",
+    "casa intelixente",
+    "botóns",
+    "pantalla",
+    "emkay"
+  ]
+}

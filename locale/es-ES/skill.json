@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Botones de la casa",
+  "description": "Los botones de la casa en la pantalla: primero la habitación en la que estás, luego lo que importa ahora, las escenas, las demás habitaciones y toda la casa – desliza entre ellas y toca para encender y apagar. Puede venir solo como salvapantallas.",
+  "examples": [
+    "Muestra los botones de la casa",
+    "Muestra los botones de la cocina",
+    "Muestra la casa"
+  ],
+  "tags": [
+    "casa",
+    "casa inteligente",
+    "botones",
+    "pantalla",
+    "emkay"
+  ]
+}

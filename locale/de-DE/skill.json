@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Hausknöpfe",
+  "description": "Die Knöpfe deines Zuhauses auf dem Bildschirm: zuerst der Raum, in dem du bist, dann was gerade wichtig ist, die Szenen, die anderen Räume und das ganze Haus – wische zwischen ihnen und tippe zum Ein- und Ausschalten. Kann von selbst als Bildschirmschoner kommen.",
+  "examples": [
+    "Zeige die Hausknöpfe",
+    "Zeige die Knöpfe in der Küche",
+    "Zeig das Haus"
+  ],
+  "tags": [
+    "zuhause",
+    "smart home",
+    "knöpfe",
+    "bildschirm",
+    "emkay"
+  ]
+}

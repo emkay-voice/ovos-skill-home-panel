@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-home-panel.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-home-panel",
+  "package_name": "ovos-skill-home-panel",
+  "pip_spec": "ovos-skill-home-panel",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/icon.png",
+  "name": "Huisknoppen",
+  "description": "De knoppen van je huis op het scherm: eerst de kamer waar je bent, dan wat er nu toe doet, de scènes, de andere kamers en het hele huis – veeg ertussen en tik om dingen aan en uit te zetten. Kan vanzelf komen als schermbeveiliging.",
+  "examples": [
+    "Toon de huisknoppen",
+    "Toon de knoppen in de keuken",
+    "Laat het huis zien"
+  ],
+  "tags": [
+    "huis",
+    "smart home",
+    "knoppen",
+    "scherm",
+    "emkay"
+  ]
+}

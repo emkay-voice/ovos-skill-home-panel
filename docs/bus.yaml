@@ -1,0 +1,97 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.home.get:
+    when: the pages are drawn – the rooms, things and scenes are asked for (ovos-PHAL-plugin-home's SPEC.md)
+  ovos.home.site.get:
+    when: the pages are drawn and the skill has no room of its own set – the room the home says this device stands in
+    data:
+      site_id: this device's site
+  ovos.home.set:
+    when: a thing is tapped on the screen or in the control panel, − or + under the heat, or "turn off all the lights"
+    data:
+      target: '{devices: [id]} or {all: true, kind: "light"}'
+      set: '{on}, {position} or {target_temperature}'
+    example: '{"target": {"devices": ["dirigera:1a2b3c"]}, "set": {"on": false}}'
+  ovos.home.scene.activate:
+    when: a scene is tapped
+    data:
+      id: the scene
+  ovos.homepanel.shown:
+    when: the house's buttons were put on the screen
+    data:
+      pages: the pages' ids, in order (a room's id, now, scenes, all, pick)
+      asked: true when asked for, false when it came as a screensaver
+  ovos.homepanel.hidden:
+    when: the house's buttons were taken off the screen
+
+listens:
+  ovos.home.changed:
+    does: a thing changed – the pages on the screen follow
+  ovos.home.updated:
+    does: things came, went or were renamed – the home is asked for again
+  ovos.home.event:
+    does: kept for a while, for "what just happened" on Right now
+  ovos.home.set:
+    does: 'a thing changed from this device (by voice, ovos-skill-home): counted as a habit of this hour, on the device only'
+  ovos-skill-home-panel.emkay-voice.tap:
+    does: a thing tapped on the screen – on or off, open or closed; a scene started
+    data:
+      id: the thing or scene
+  ovos-skill-home-panel.emkay-voice.heat:
+    does: − or + under the heat tapped
+    data:
+      id: the thing
+      step: degrees to add, negative for −
+  ovos-skill-home-panel.emkay-voice.go:
+    does: a page's name tapped at the top – that page
+    data:
+      index: the page
+  ovos-skill-home-panel.emkay-voice.here:
+    does: '"which room am I in?" answered with a tap – kept as the skill''s own setting'
+    data:
+      room: the room's id
+  ovos-skill-home-panel.emkay-voice.all_off:
+    does: '"turn off all the lights" tapped'
+  gui.page.focus:
+    does: the screen turned to another of the skill's pages (a swipe) – kept, so the pages stay there when they are drawn again
+  gui.page.show:
+    does: another skill shows a page – one that keeps the screen holds the screensaver back; hygge's and the photo frame's pages don't
+  mycroft.gui.screen.close:
+    does: a skill's page closed – starts counting the quiet time again
+  ovos.common_play.player.state:
+    does: follows whether the media player is playing – no screensaver over it
+  recognizer_loop:wakeword:
+    does: 'someone talks to the assistant, or it speaks: not quiet any more, and the screensaver steps aside'
+  recognizer_loop:record_begin:
+    does: 'someone talks to the assistant, or it speaks: not quiet any more, and the screensaver steps aside'
+  recognizer_loop:utterance:
+    does: 'someone talks to the assistant, or it speaks: not quiet any more, and the screensaver steps aside'
+  speak:
+    does: 'someone talks to the assistant, or it speaks: not quiet any more, and the screensaver steps aside'
+  ovos.homepanel.devices:
+    does: 'control panel: every thing in the home, with its room, its state and whether it is always on Right now'
+    reply: '{items: [{id, name, room, state, on, pinned, can}], home}'
+  ovos.homepanel.pin:
+    does: 'control panel: puts a thing on Right now for good'
+    data:
+      id: the thing
+  ovos.homepanel.unpin:
+    does: 'control panel: takes a thing off Right now'
+    data:
+      id: the thing
+  ovos.homepanel.toggle:
+    does: 'control panel: turns a thing on or off, as a tap on the screen does'
+    data:
+      id: the thing
+  ovos.homepanel.now:
+    does: 'control panel: what Right now shows at this moment, and why'
+    reply: '{items: [{id, name, why}]}'
+  ovos.homepanel.forget:
+    does: 'control panel: forgets the habits this device has counted'
+  ovos.homepanel.rooms:
+    does: 'control panel: the rooms, for "the room this screen stands in"'
+    reply: '{items: [{id, name}]} – the first is "" (the room the home says)'
+  ovos.homepanel.show:
+    does: 'control panel: puts the house''s buttons on the screen now'
