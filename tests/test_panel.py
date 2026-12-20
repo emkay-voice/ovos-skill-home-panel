@@ -57,8 +57,9 @@ def test_a_room_page(home, da):
     page = panel.room_page(home, "home:living-room", da)
     tiles = {t["id"]: t for t in page["tiles"]}
     assert set(tiles) == {"demo:floor", "demo:blind"}
-    assert tiles["demo:floor"] == {"id": "demo:floor", "name": "Standerlampe", "icon": "💡", "state": "Slukket",
-                                   "on": False}
+    floor = dict(tiles["demo:floor"])
+    assert floor.pop("image").startswith("data:image/svg+xml;base64,")
+    assert floor == {"id": "demo:floor", "name": "Standerlampe", "icon": "💡", "state": "Slukket", "on": False}
     assert tiles["demo:blind"]["state"] == "40 % åben" and tiles["demo:blind"]["on"] is True
     assert page["heat"] == [
         {"id": "demo:heat", "name": "Radiator", "symbol": "−", "target": "21,5°", "step": -0.5},
@@ -79,6 +80,22 @@ def test_what_a_tile_says(home, words):
     assert panel.state_text(blind, words) == words["state"]["open"]
 
 
+def test_home_assistant_s_icons_coloured_by_state():
+    import base64
+
+    def svg(uri):
+        return base64.b64decode(uri.split(",", 1)[1]).decode()
+    on, off = svg(panel.image("light", True)), svg(panel.image("light", False))
+    assert panel.COLOR_LIGHT in on and panel.MDI["lightbulb"] in on
+    assert panel.COLOR_OFF in off and panel.MDI["lightbulb-outline"] in off
+    assert panel.COLOR_ON in svg(panel.image("outlet", True)) and panel.MDI["power-plug"] in svg(panel.image("outlet", True))
+    assert panel.COLOR_GONE in svg(panel.image("light", False, available=False))
+    assert panel.MDI["devices"] in svg(panel.image("something-new", False))
+    # every kind of thing the contract has, and every icon there is
+    for names in panel.MDI_KIND.values():
+        assert all(n in panel.MDI for n in names)
+
+
 def test_the_whole_house_shows_what_is_on_or_open(home, da):
     page = panel.all_page(home, da)
     assert [t["id"] for t in page["tiles"]] == ["demo:ceiling", "demo:blind"]
@@ -93,7 +110,8 @@ def test_the_whole_house_shows_what_is_on_or_open(home, da):
 
 def test_scenes(home, words):
     page = panel.scenes_page(home, words)
-    assert page["tiles"] == [{"id": "demo:scene-night", "name": "Godnat", "icon": "🎬", "state": "", "on": False}]
+    assert [{k: v for k, v in t.items() if k != "image"} for t in page["tiles"]] == [
+        {"id": "demo:scene-night", "name": "Godnat", "icon": "🎬", "state": "", "on": False}]
     home["scenes"][0]["room"] = "home:bedroom"
     assert panel.room_page(home, "home:bedroom", words)["tiles"][-1]["id"] == "demo:scene-night"
 

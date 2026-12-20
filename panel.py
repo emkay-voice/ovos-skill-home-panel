@@ -8,7 +8,8 @@ A page is a dict the screen draws (gui/web/home_<n>.json, gui/qt5/home_<n>.qml):
 
     {"kind", "id", "title", "tab", "note", "tiles", "heat", "readings", "rooms", "all_off", "tabs"}
 
-* ``tiles``: things to tap – a light, a plug, a blind, a scene – lit when on;
+* ``tiles``: things to tap – a light, a plug, a blind, a scene – lit when on, with the icon Home
+  Assistant shows for it (Material Design Icons, mdi.py) and an emoji for a screen that can't draw it;
 * ``heat``: − and + for each thing with a target temperature;
 * ``readings``: what can only be read – temperatures, a door that is open;
 * ``rooms``: only on the page that asks which room the device stands in;
@@ -16,10 +17,13 @@ A page is a dict the screen draws (gui/web/home_<n>.json, gui/qt5/home_<n>.qml):
 """
 from __future__ import annotations
 
+import base64
 import datetime
 import re
 import unicodedata
 from typing import Optional
+
+from .mdi import PATHS as MDI
 
 #: no more pages than this (the screen has a file for each)
 MAX_PAGES = 16
@@ -30,6 +34,15 @@ NOW_READINGS = 6
 ICONS = {"light": "💡", "outlet": "🔌", "switch": "🔘", "blind": "🪟", "climate": "🌡️",
          "air_purifier": "🍃", "fan": "🌀", "sensor": "📟", "button": "🔲", "vacuum": "🧹",
          "other": "⚙️", "scene": "🎬"}
+#: the icon Home Assistant shows for each kind of thing (Material Design Icons): (on, off)
+MDI_KIND = {"light": ("lightbulb", "lightbulb-outline"), "outlet": ("power-plug", "power-plug-off"),
+            "switch": ("toggle-switch-variant", "toggle-switch-variant-off"), "blind": ("blinds-open", "blinds"),
+            "climate": ("thermostat", "thermostat"), "fan": ("fan", "fan-off"),
+            "air_purifier": ("air-purifier", "air-purifier"), "vacuum": ("robot-vacuum", "robot-vacuum"),
+            "sensor": ("eye", "eye"), "button": ("gesture-tap-button", "gesture-tap-button"),
+            "other": ("devices", "devices"), "scene": ("palette", "palette")}
+#: a light that is on is yellow, as in Home Assistant; anything else that is on, Emkay's blue
+COLOR_LIGHT, COLOR_ON, COLOR_OFF, COLOR_GONE = "#FDD835", "#22a7f0", "#c7d0dc", "#555555"
 #: what is "on" in the sense of "left on" – and so goes on "Right now" when on for long
 LEFT_ON = ("light", "outlet", "switch", "fan", "air_purifier")
 #: what is read, in this order: capability -> state field
@@ -104,15 +117,27 @@ def state_text(dev: dict, words: dict) -> str:
     return w["on"] if on else w["off"]
 
 
+def image(kind: str, on: bool, available: bool = True) -> str:
+    """The thing's icon as Home Assistant shows it, coloured by its state – as a data: URI, which every
+    GUI-1 screen takes (GUI-1 allows http(s) and data:image/ only)."""
+    names = MDI_KIND.get(kind, MDI_KIND["other"])
+    color = COLOR_GONE if not available else (COLOR_LIGHT if kind == "light" else COLOR_ON) if on else COLOR_OFF
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">'
+           f'<path fill="{color}" d="{MDI[names[0] if on else names[1]]}"/></svg>')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+
+
 def tile(dev: dict, words: dict, why: Optional[str] = None) -> dict:
+    on = is_on(dev)
     return {"id": dev["id"], "name": dev.get("name") or dev["id"],
             "icon": ICONS.get(dev.get("kind"), ICONS["other"]),
-            "state": why if why is not None else state_text(dev, words), "on": is_on(dev)}
+            "image": image(dev.get("kind"), on, dev.get("available") is not False),
+            "state": why if why is not None else state_text(dev, words), "on": on}
 
 
 def scene_tile(scene: dict, room_name: str = "") -> dict:
     return {"id": scene["id"], "name": scene.get("name") or scene["id"], "icon": ICONS["scene"],
-            "state": room_name, "on": False}
+            "image": image("scene", True), "state": room_name, "on": False}
 
 
 def heat(dev: dict, words: dict) -> list:

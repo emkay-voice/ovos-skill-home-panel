@@ -25,6 +25,8 @@ Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 | **The other rooms** | One page each, A to Z. A room with nothing in it is left out. |
 | **Whole house** | Only what is on or open, everywhere – and a button to turn every light off. |
 
+Every thing has the icon Home Assistant shows for it – the lightbulb, the plug, the blinds, the thermostat – so it looks the way people already know it; a light that is on is yellow, as in Home Assistant, anything else that is on is Emkay's blue.
+
 A tap on a light, a plug or a switch turns it on or off, on a blind opens or closes it, on a scene starts
 it. A thing that is on is lit. The pages follow the house while they are shown: a lamp turned on by voice,
 or by someone at the wall, lights up here too.
@@ -110,3 +112,5 @@ Ask, share an idea or show what you made in [Smart home](https://github.com/orgs
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+The things' icons are [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers (Apache-2.0) – the icons Home Assistant uses. Only the few the pages need are kept, in [mdi.py](https://github.com/emkay-voice/ovos-skill-home-panel/blob/main/mdi.py), made by `tools/make_mdi.py`.

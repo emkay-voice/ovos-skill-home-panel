@@ -27,9 +27,9 @@ def web_page(p: str) -> dict:
              "item": {"title": "{{.name}}", "on": "{{.current}}", "event": "go", "data": {"index": "{{.index}}"}}},
             {"type": "heading", "text": f"{{{{{p}.title}}}}"},
             {"type": "text", "text": f"{{{{{p}.note}}}}", "muted": True, "if": f"{{{{{p}.note}}}}"},
-            # what is tapped: its name, its icon large (as the jam band's instruments) and its state; lit when on
+            # what is tapped: Home Assistant's icon for it, its name and its state; lit when on
             {"type": "list", "style": "grid", "each": f"{{{{{p}.tiles}}}}", "if": f"{{{{{p}.tiles}}}}",
-             "item": {"label": "{{.name}}", "title": "{{.icon}}", "subtitle": "{{.state}}", "on": "{{.on}}",
+             "item": {"image": "{{.image}}", "label": "{{.name}}", "subtitle": "{{.state}}", "on": "{{.on}}",
                       "event": "tap", "data": {"id": "{{.id}}"}}},
             # − and + for the heat
             {"type": "list", "style": "tiles", "each": f"{{{{{p}.heat}}}}", "if": f"{{{{{p}.heat}}}}",

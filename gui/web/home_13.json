@@ -31,8 +31,8 @@
       "each": "{{p13.tiles}}",
       "if": "{{p13.tiles}}",
       "item": {
+        "image": "{{.image}}",
         "label": "{{.name}}",
-        "title": "{{.icon}}",
         "subtitle": "{{.state}}",
         "on": "{{.on}}",
         "event": "tap",

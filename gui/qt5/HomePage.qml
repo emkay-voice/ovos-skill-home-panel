@@ -96,8 +96,20 @@ Mycroft.Delegate {
                             anchors.fill: parent
                             anchors.margins: 10
                             spacing: 2
+                            // Home Assistant's icon for it (a data: SVG); the emoji where the screen can't draw that
+                            Image {
+                                id: pic
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.preferredWidth: 40
+                                Layout.preferredHeight: 40
+                                sourceSize.width: 40
+                                sourceSize.height: 40
+                                source: modelData.image || ""
+                                visible: status === Image.Ready
+                            }
                             Label {
                                 Layout.alignment: Qt.AlignHCenter
+                                visible: pic.status !== Image.Ready
                                 text: modelData.icon
                                 font.pixelSize: 32
                             }
