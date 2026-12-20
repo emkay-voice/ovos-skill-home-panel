@@ -23,6 +23,7 @@ classifiers = [
 # (ovos-PHAL-plugin-peers) – so it is not a dependency: the skill only talks to it over the bus
 dependencies = [
     "ovos-workshop>=0.0.15,<10.0.0",
+    "ovos-bus-names>=0.1.0a1",
 ]
 
 [project.optional-dependencies]
