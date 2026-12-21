@@ -23,6 +23,7 @@ Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 | **Right now** | What is worth a look at this moment – see below. Left out when there is nothing. |
 | **Scenes** | The home's scenes, one tap each. Left out when there are none. |
 | **Heat** | Every thermostat at once: its temperature as a meter, and − and + for each. Only with two or more. |
+| **Plants** | The home's plants, the thirsty ones first, each with its soil as a meter. Only when there are plants. |
 | **The other rooms** | One page each, A to Z. A room with nothing in it is left out. |
 | **Whole house** | Only what is on or open, everywhere – and a button to turn every light off. |
 
@@ -55,8 +56,10 @@ Simple rules, each turned on or off – and tuned – on the control panel's pag
 - **Who is home** – once the house knows two or more people: from the house's network scanner
   ([ovos-PHAL-plugin-network-scanner](https://github.com/emkay-voice/ovos-PHAL-plugin-network-scanner)) and the
   home's people (Home Assistant's persons, a hub's presence). Home or away – never where.
-- **Meters** – a half ring for a reading: by default the house's own temperature (a sensor in no room) and a
-  car's charge (with "charging · 214 km" under it). Choose which on the control panel's page.
+- **Plants** that need water.
+- **Meters** – a half ring for a reading. By default, as far as the home has them: the weather outside, a car's
+  charge (with "charging · 214 km" under it), the price of a kWh, what the house uses now and the house's own
+  temperatures – four at most. Choose which on the control panel's page.
 
 No model and nothing in the cloud: rules you can read, on the device.
 

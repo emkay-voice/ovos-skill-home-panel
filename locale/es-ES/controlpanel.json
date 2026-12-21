@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Escenas",
   "homepanel.page_heat": "Calefacción (con dos o más termostatos)",
   "homepanel.page_rooms": "Las otras habitaciones",
-  "homepanel.page_all": "Toda la casa"
+  "homepanel.page_all": "Toda la casa",
+  "homepanel.now_plants": "Plantas que necesitan agua",
+  "homepanel.page_plants": "Plantas"
 }

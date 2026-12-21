@@ -4,7 +4,8 @@
     "scenes": "Escenas",
     "all": "Toda a casa",
     "pick": "En que habitación estou?",
-    "heat": "Calefacción"
+    "heat": "Calefacción",
+    "plants": "Plantas"
   },
   "notes": {
     "pick": "Toca a habitación onde está esta pantalla – lembrarase.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "cargando",
     "plugged": "enchufado"
+  },
+  "plant": {
+    "thirsty": "precisa auga",
+    "ok": "está ben"
+  },
+  "weather": {
+    "name": "Fóra",
+    "clear": "despexado",
+    "partly_cloudy": "parcialmente anubrado",
+    "cloudy": "anubrado",
+    "fog": "néboa",
+    "rain": "chuvia",
+    "snow": "neve",
+    "storm": "tormenta",
+    "wind": "vento"
+  },
+  "price": {
+    "per_kwh": "por kWh"
   }
 }

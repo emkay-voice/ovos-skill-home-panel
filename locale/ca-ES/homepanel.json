@@ -4,7 +4,8 @@
     "scenes": "Escenes",
     "all": "Tota la casa",
     "pick": "En quina habitació soc?",
-    "heat": "Calefacció"
+    "heat": "Calefacció",
+    "plants": "Plantes"
   },
   "notes": {
     "pick": "Toca l'habitació on és aquesta pantalla – es recordarà.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "carregant",
     "plugged": "endollat"
+  },
+  "plant": {
+    "thirsty": "necessita aigua",
+    "ok": "està bé"
+  },
+  "weather": {
+    "name": "Fora",
+    "clear": "serè",
+    "partly_cloudy": "parcialment ennuvolat",
+    "cloudy": "ennuvolat",
+    "fog": "boira",
+    "rain": "pluja",
+    "snow": "neu",
+    "storm": "tempesta",
+    "wind": "vent"
+  },
+  "price": {
+    "per_kwh": "per kWh"
   }
 }

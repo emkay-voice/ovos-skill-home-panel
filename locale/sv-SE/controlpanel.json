@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Scener",
   "homepanel.page_heat": "Värme (med minst två termostater)",
   "homepanel.page_rooms": "De andra rummen",
-  "homepanel.page_all": "Hela huset"
+  "homepanel.page_all": "Hela huset",
+  "homepanel.now_plants": "Växter som behöver vatten",
+  "homepanel.page_plants": "Växter"
 }

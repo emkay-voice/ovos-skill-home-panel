@@ -4,7 +4,8 @@
     "scenes": "Eszenak",
     "all": "Etxe osoa",
     "pick": "Zein gelatan nago?",
-    "heat": "Berogailua"
+    "heat": "Berogailua",
+    "plants": "Landareak"
   },
   "notes": {
     "pick": "Ukitu pantaila hau dagoen gela – gogoratuko da.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "kargatzen",
     "plugged": "entxufatuta"
+  },
+  "plant": {
+    "thirsty": "ura behar du",
+    "ok": "ondo dago"
+  },
+  "weather": {
+    "name": "Kanpoan",
+    "clear": "oskarbi",
+    "partly_cloudy": "hodei gutxi",
+    "cloudy": "hodeitsu",
+    "fog": "lainoa",
+    "rain": "euria",
+    "snow": "elurra",
+    "storm": "ekaitza",
+    "wind": "haizea"
+  },
+  "price": {
+    "per_kwh": "kWh-ko"
   }
 }

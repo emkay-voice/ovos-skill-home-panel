@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Escenes",
   "homepanel.page_heat": "Calefacció (amb dos termòstats o més)",
   "homepanel.page_rooms": "Les altres habitacions",
-  "homepanel.page_all": "Tota la casa"
+  "homepanel.page_all": "Tota la casa",
+  "homepanel.now_plants": "Plantes que necessiten aigua",
+  "homepanel.page_plants": "Plantes"
 }

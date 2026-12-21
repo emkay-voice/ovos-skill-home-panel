@@ -106,6 +106,12 @@
           "type": "checkbox",
           "default": true,
           "hint": "homepanel.people_hint"
+        },
+        {
+          "name": "now_plants",
+          "label": "homepanel.now_plants",
+          "type": "checkbox",
+          "default": true
         }
       ]
     },
@@ -205,6 +211,12 @@
         {
           "name": "page_heat",
           "label": "homepanel.page_heat",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "page_plants",
+          "label": "homepanel.page_plants",
           "type": "checkbox",
           "default": true
         },
