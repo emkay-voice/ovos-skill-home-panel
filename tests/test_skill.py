@@ -191,3 +191,34 @@ def test_the_panel_rooms_and_forgetting(skill):
     skill._habit("demo:floor")
     skill.handle_panel_forget(Message("ovos.homepanel.forget", {}))
     assert skill._habits == {} and skill._load_habits() == {}
+
+
+def test_meters_on_the_control_panel(skill):
+    skill.home.data["devices"].append(
+        {"id": "demo:house", "name": "Temperatur i huset", "room": None, "kind": "sensor",
+         "capabilities": {"temperature": {}, "humidity": {}}, "state": {"temperature": 21.3, "humidity": 44},
+         "available": True})
+    skill.handle_panel_gauges(Message("ovos.homepanel.gauges", {}))
+    items = {i["key"]: i for i in responses(skill)[-1].data["items"]}
+    assert items["demo:house|temperature"]["on"] and not items["demo:house|humidity"]["on"]
+    skill.handle_panel_gauge_on(Message("ovos.homepanel.gauge_on", {"key": "demo:house|humidity"}))
+    assert skill.settings["gauges"] == ["demo:house|temperature", "demo:house|humidity"]
+    skill.handle_panel_gauge_off(Message("ovos.homepanel.gauge_off", {"key": "demo:house|temperature"}))
+    assert skill.settings["gauges"] == ["demo:house|humidity"]
+
+
+def test_who_is_home_comes_from_the_house_s_scanner(skill):
+    answers = {"ovos.netscan.presence.get": {"devices": [{"id": "a", "name": "Mor", "state": "home"},
+                                                         {"id": "b", "name": "Far", "state": "away"}]}}
+    home = skill.home
+
+    def ask(msg_type, data=None, timeout=None):
+        return answers.get(msg_type) or home(msg_type, data, timeout)
+    skill._ask = ask
+    skill.handle_show(Message("intent", {}))
+    now = next(p for p in skill._pages if p["id"] == "now")
+    assert [(p["name"], p["home"]) for p in now["people"]] == [("Mor", True), ("Far", False)]
+    answers["ovos.netscan.presence.get"]["devices"][1]["state"] = "home"
+    skill.handle_presence(Message("ovos.presence.arrived", {"name": "Far"}))
+    now = next(p for p in skill._pages if p["id"] == "now")
+    assert [p["home"] for p in now["people"]] == [True, True]

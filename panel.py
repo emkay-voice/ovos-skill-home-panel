@@ -51,11 +51,20 @@ READ = (("temperature", "temperature"), ("humidity", "humidity"), ("contact", "o
         ("motion", "motion"), ("power", "power"))
 #: events worth a line on "Right now" while they are recent
 EVENTS = ("contact.opened", "leak.detected", "smoke.detected", "battery.low", "device.unavailable",
-          "button.pressed")
+          "button.pressed", "person.arrived", "person.left")
 
 #: what "Right now" does unless the settings say otherwise
 NOW_DEFAULTS = {"pinned": [], "now_long_on": True, "long_on_hours": 3, "now_open": True,
-                "now_habits": True, "habit_days": 3, "now_events": True, "events_minutes": 30}
+                "now_habits": True, "habit_days": 3, "now_events": True, "events_minutes": 30,
+                "now_people": True, "gauges": None,
+                # the pages that can be turned off on the control panel (the room here always shows)
+                "page_now": True, "page_scenes": True, "page_heat": True, "page_rooms": True, "page_all": True}
+#: where a meter's half ring goes from and to
+GAUGE_RANGE = {"temperature": (0, 30), "humidity": (0, 100), "battery": (0, 100), "co2": (400, 2000)}
+#: no more meters on "Right now" than this
+NOW_GAUGES = 4
+#: someone came home or left – lines on "Right now" too
+PEOPLE_EVENTS = ("person.arrived", "person.left")
 
 
 # ---- one thing ----------------------------------------------------------------
@@ -186,6 +195,126 @@ def readings(dev: dict, words: dict) -> list:
     return out
 
 
+# ---- meters -------------------------------------------------------------------------
+
+def is_car(dev: dict) -> bool:
+    """Something charged that goes places: its battery is worth a meter (a remote's isn't)."""
+    return bool({"charging", "plugged", "range"} & set(caps(dev)))
+
+
+def gauge_options(home: dict, words: dict) -> list:
+    """Every reading that can be a meter: temperatures, humidity and CO₂ of sensors, and a car's
+    charge. Each with a key ("<device>|<field>") the settings keep."""
+    out = []
+    for dev in sorted(home.get("devices") or [], key=lambda d: plain(d.get("name") or "")):
+        if dev.get("available") is False:
+            continue
+        state, have = dev.get("state") or {}, caps(dev)
+        fields = []
+        if dev.get("kind") == "sensor":
+            fields += [f for f in ("temperature", "humidity", "co2") if f in have]
+        if "battery" in have and is_car(dev):
+            fields.append("battery")
+        for field in fields:
+            value = state.get(field)
+            if value is None:
+                continue
+            out.append(gauge(dev, field, value, home, words))
+    return out
+
+
+def gauge(dev: dict, field: str, value, home: dict, words: dict) -> dict:
+    low, high = GAUGE_RANGE[field]
+    state, w = dev.get("state") or {}, words.get("car") or {}
+    text = {"temperature": f"{number(value, words)}°", "humidity": f"{number(value, words, 0)} %",
+            "co2": f"{number(value, words, 0)} ppm", "battery": f"{number(value, words, 0)} %"}[field]
+    sub = []
+    if field == "battery":
+        if state.get("charging"):
+            sub.append(w.get("charging", "charging"))
+        elif state.get("plugged"):
+            sub.append(w.get("plugged", "plugged in"))
+        if state.get("range") is not None:
+            sub.append(f"{number(state['range'], words, 0)} km")
+    else:
+        sub.append(room_name(home, dev.get("room")))
+    return {"key": f"{dev['id']}|{field}", "id": dev["id"], "field": field, "name": dev.get("name") or dev["id"],
+            "value": value, "min": low, "max": high, "text": text, "sub": " · ".join(x for x in sub if x)}
+
+
+def default_gauges(options: list, home: dict) -> list:
+    """Unless chosen on the control panel: the house's own temperatures (sensors in no room) and a car's
+    charge."""
+    devices = {d["id"]: d for d in home.get("devices") or []}
+    return [g["key"] for g in options
+            if (g["field"] == "temperature" and not devices.get(g["id"], {}).get("room")) or g["field"] == "battery"]
+
+
+def chosen_gauges(home: dict, words: dict, settings: dict) -> list:
+    options = gauge_options(home, words)
+    keys = setting(settings, "gauges")
+    if not isinstance(keys, list):
+        keys = default_gauges(options, home)
+    by_key = {g["key"]: g for g in options}
+    return [by_key[k] for k in keys if k in by_key][:NOW_GAUGES]
+
+
+# ---- who is home -------------------------------------------------------------------
+
+def people(home: dict, presence: Optional[list], words: dict) -> list:
+    """Who is home: the home's people (Home Assistant's persons, a hub's presence) and the house's
+    network scanner, one per name – home if either says so. Home or away, never where."""
+    w = words.get("people") or {}
+    found: dict = {}
+    for p in home.get("people") or []:
+        if p.get("name"):
+            found[plain(p["name"])] = {"name": p["name"], "home": p.get("home"), "since": p.get("since")}
+    for p in presence or []:
+        name = p.get("name") or ""
+        if not name:
+            continue
+        here = str(p.get("state", "")).lower() == "home" if "state" in p else p.get("home")
+        known = found.setdefault(plain(name), {"name": name, "home": None, "since": None})
+        if here:
+            known["home"] = True
+        elif known["home"] is None and here is not None:
+            known["home"] = False
+    out = []
+    for p in sorted(found.values(), key=lambda p: (p["home"] is not True, plain(p["name"]))):
+        if p["home"] is None:
+            continue
+        text = w.get("home", "home") if p["home"] else w.get("away", "away")
+        out.append({"name": p["name"], "home": bool(p["home"]), "text": text})
+    return out
+
+
+# ---- heat ------------------------------------------------------------------------------
+
+def heat_page(home: dict, words: dict) -> Optional[dict]:
+    """All the heat at once: each thermostat's temperature as a meter, and its − and +. Only with two or
+    more – one thermostat is on its room's page."""
+    climates = sorted((d for d in home.get("devices") or []
+                       if "target_temperature" in caps(d) and d.get("available") is not False),
+                      key=lambda d: (plain(room_name(home, d.get("room"))), plain(d.get("name") or "")))
+    if len(climates) < 2:
+        return None
+    meters = []
+    for d in climates:
+        st = d.get("state") or {}
+        if st.get("temperature") is None:
+            continue
+        g = gauge(d, "temperature", st["temperature"], home, words)
+        target = st.get("target_temperature")
+        g["sub"] = " · ".join(x for x in (room_name(home, d.get("room")),
+                                          f"→ {number(target, words)}°" if target is not None else "") if x)
+        meters.append(g)
+    t = words["pages"].get("heat", "Heat")
+    # − and + say the room too: two radiators are both "Radiator"
+    ups = [dict(h, name=" · ".join(x for x in (h["name"], room_name(home, d.get("room"))) if x))
+           for d in climates for h in heat(d, words)]
+    return _page("heat", "heat", t, t, gauges=meters, heat=ups)
+
+
 # ---- rooms -----------------------------------------------------------------------
 
 def plain(text: str) -> str:
@@ -234,7 +363,7 @@ def in_room(home: dict, room_id: str) -> list:
 
 def _page(kind, pid, title, tab, **parts) -> dict:
     page = {"kind": kind, "id": pid, "title": title, "tab": tab, "note": "", "tiles": [], "heat": [],
-            "readings": [], "rooms": [], "all_off": ""}
+            "readings": [], "rooms": [], "all_off": "", "gauges": [], "people": []}
     page.update(parts)
     return page
 
@@ -288,26 +417,34 @@ def pick_page(home: dict, words: dict) -> dict:
     return _page("pick", "pick", t, t, note=words["notes"]["pick"], rooms=rooms)
 
 
-def pages(home: dict, here: Optional[str], words: dict, now: Optional[dict] = None) -> list:
-    """Every page, in the order they are swiped: here (or "which room?"), right now, scenes, the other
-    rooms, the whole house. Each with the tabs of them all."""
+def pages(home: dict, here: Optional[str], words: dict, now: Optional[dict] = None,
+          settings: Optional[dict] = None) -> list:
+    """Every page, in the order they are swiped: here (or "which room?"), right now, scenes, heat, the
+    other rooms, the whole house – those the settings haven't turned off. Each with the tabs of them all."""
+    settings = settings or {}
     rooms = {r["id"] for r in home.get("rooms") or []}
     out = []
     if here in rooms:
         out.append(room_page(home, here, words, kind="here", tab=f"📍 {room_name(home, here)}"))
     elif rooms:
         out.append(pick_page(home, words))
-    if now:
+    if now and flag(settings, "page_now"):
         out.append(now)
-    scenes = scenes_page(home, words)
+    scenes = scenes_page(home, words) if flag(settings, "page_scenes") else None
     if scenes:
         out.append(scenes)
-    used = {d.get("room") for d in home.get("devices") or []} | {s.get("room") for s in home.get("scenes") or []}
-    others = sorted((r for r in home.get("rooms") or [] if r["id"] != here and r["id"] in used),
-                    key=lambda r: plain(r.get("name") or ""))
-    room_space = MAX_PAGES - len(out) - 1
-    out += [room_page(home, r["id"], words) for r in others[:room_space]]
-    out.append(all_page(home, words))
+    warm = heat_page(home, words) if flag(settings, "page_heat") else None
+    if warm:
+        out.append(warm)
+    show_all = flag(settings, "page_all")
+    if flag(settings, "page_rooms"):
+        used = {d.get("room") for d in home.get("devices") or []} | {s.get("room") for s in home.get("scenes") or []}
+        others = sorted((r for r in home.get("rooms") or [] if r["id"] != here and r["id"] in used),
+                        key=lambda r: plain(r.get("name") or ""))
+        room_space = MAX_PAGES - len(out) - (1 if show_all else 0)
+        out += [room_page(home, r["id"], words) for r in others[:room_space]]
+    if show_all or not out:
+        out.append(all_page(home, words))
     for i, page in enumerate(out):
         page["tabs"] = [{"index": j, "name": p["tab"], "current": i == j} for j, p in enumerate(out)]
     return out
@@ -367,7 +504,7 @@ def num(settings: dict, key: str, low: float, high: float) -> float:
 
 
 def now_page(home: dict, words: dict, settings: dict, on_since: dict, events: list, habits: dict,
-             now: datetime.datetime, clock: float) -> Optional[dict]:
+             now: datetime.datetime, clock: float, presence: Optional[list] = None) -> Optional[dict]:
     """"Right now": what is worth a look at this moment, by the rules the settings turn on.
 
     * pinned – what the user put here for good;
@@ -412,11 +549,15 @@ def now_page(home: dict, words: dict, settings: dict, on_since: dict, events: li
             if when < since or ev.get("type") not in EVENTS:
                 continue
             dev = devices.get(ev.get("device")) or {}
-            name = dev.get("name") or ev.get("device") or ""
+            name = dev.get("name") or ev.get("device") or (ev.get("data") or {}).get("name") or ""
             what = words["events"][ev["type"]]
             reads.append({"value": wall.strftime("%H:%M"), "name": f"{name}: {what}" if name else what})
     reads = reads[:NOW_READINGS]
-    if not tiles and not reads:
+    who = people(home, presence, words) if flag(settings, "now_people") else []
+    if len(who) < 2:
+        who = []                              # one person in the house is no news
+    meters = chosen_gauges(home, words, settings)
+    if not tiles and not reads and not who and not meters:
         return None
     t = words["pages"]["now"]
-    return _page("now", "now", t, t, tiles=tiles, readings=reads)
+    return _page("now", "now", t, t, tiles=tiles, readings=reads, people=who, gauges=meters)

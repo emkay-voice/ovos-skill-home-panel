@@ -3,7 +3,8 @@
     "now": "Agora",
     "scenes": "Cenas",
     "all": "Casa toda",
-    "pick": "Em que divisão estou?"
+    "pick": "Em que divisão estou?",
+    "heat": "Aquecimento"
   },
   "notes": {
     "pick": "Toca na divisão onde está este ecrã – fica guardado.",
@@ -32,7 +33,9 @@
     "smoke.detected": "fumo!",
     "battery.low": "bateria fraca",
     "device.unavailable": "não responde",
-    "button.pressed": "carregado"
+    "button.pressed": "carregado",
+    "person.arrived": "chegou a casa",
+    "person.left": "saiu"
   },
   "all_off": "Desligar todas as luzes",
   "room_auto": "A divisão que a casa diz",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} demorou demasiado a responder. Tenta outra vez daqui a pouco.",
     "not_allowed": "Este dispositivo só pode ver a casa, não mudar nada. Quem decide é {peer}.",
     "the_house": "A casa"
+  },
+  "people": {
+    "home": "Em casa",
+    "away": "Fora"
+  },
+  "car": {
+    "charging": "a carregar",
+    "plugged": "ligado"
   }
 }

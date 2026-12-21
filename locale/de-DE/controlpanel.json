@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Von selbst als Bildschirmschoner kommen",
   "homepanel.screensaver_hint": "Wenn es eine Weile still war, kommen die Knöpfe statt eines anderen Bildschirmschoners. Aus, bis du es einschaltest.",
   "homepanel.idle_minutes": "Stille Minuten, bevor sie kommen",
-  "homepanel.err.no_home": "Das Zuhause antwortet nicht."
+  "homepanel.err.no_home": "Das Zuhause antwortet nicht.",
+  "homepanel.now_people": "Wer zu Hause ist (wenn das Haus mindestens zwei kennt)",
+  "homepanel.people_hint": "Vom Netzwerkscanner des Hauses und vom Zuhause (z. B. Personen in Home Assistant). Nur zu Hause oder weg – nie wo.",
+  "homepanel.gauges": "Anzeigen auf Gerade jetzt",
+  "homepanel.no_gauges": "Das Zuhause hat noch keine Messwerte (Temperatur, Feuchte, CO₂, Ladestand eines Autos).",
+  "homepanel.gauge_yes": "Als Anzeige gezeigt",
+  "homepanel.gauge_no": "Der Rest",
+  "homepanel.gauge_on": "Als Anzeige zeigen",
+  "homepanel.gauge_off": "Anzeige entfernen",
+  "homepanel.pages": "Seiten",
+  "homepanel.pages_intro": "Schalte die Seiten aus, die du nicht brauchst. Der Raum des Bildschirms ist immer da.",
+  "homepanel.page_now": "Gerade jetzt",
+  "homepanel.page_scenes": "Szenen",
+  "homepanel.page_heat": "Heizung (ab zwei Thermostaten)",
+  "homepanel.page_rooms": "Die anderen Räume",
+  "homepanel.page_all": "Das ganze Haus"
 }

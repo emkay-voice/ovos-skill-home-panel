@@ -3,7 +3,8 @@
     "now": "Lige nu",
     "scenes": "Scener",
     "all": "Hele huset",
-    "pick": "Hvilket rum står jeg i?"
+    "pick": "Hvilket rum står jeg i?",
+    "heat": "Varme"
   },
   "notes": {
     "pick": "Tryk på det rum, skærmen står i – det bliver husket.",
@@ -32,7 +33,9 @@
     "smoke.detected": "røg!",
     "battery.low": "lavt batteri",
     "device.unavailable": "svarer ikke",
-    "button.pressed": "blev trykket"
+    "button.pressed": "blev trykket",
+    "person.arrived": "kom hjem",
+    "person.left": "gik"
   },
   "all_off": "Sluk alt lyset",
   "room_auto": "Det rum, hjemmet siger",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} var for længe om at svare. Prøv igen om lidt.",
     "not_allowed": "Denne enhed må kun kigge på hjemmet, ikke ændre noget. Det bestemmer {peer}.",
     "the_house": "Huset"
+  },
+  "people": {
+    "home": "Hjemme",
+    "away": "Ude"
+  },
+  "car": {
+    "charging": "lader",
+    "plugged": "stik i"
   }
 }

@@ -27,6 +27,13 @@ def web_page(p: str) -> dict:
              "item": {"title": "{{.name}}", "on": "{{.current}}", "event": "go", "data": {"index": "{{.index}}"}}},
             {"type": "heading", "text": f"{{{{{p}.title}}}}"},
             {"type": "text", "text": f"{{{{{p}.note}}}}", "muted": True, "if": f"{{{{{p}.note}}}}"},
+            # who is home ("Right now", with two or more people): lit when home
+            {"type": "list", "style": "tiles", "each": f"{{{{{p}.people}}}}", "if": f"{{{{{p}.people}}}}",
+             "item": {"title": "{{.name}}", "subtitle": "{{.text}}", "on": "{{.home}}"}},
+            # meters: a temperature, a car's charge
+            {"type": "list", "style": "gauges", "each": f"{{{{{p}.gauges}}}}", "if": f"{{{{{p}.gauges}}}}",
+             "item": {"value": "{{.value}}", "min": "{{.min}}", "max": "{{.max}}", "title": "{{.text}}",
+                      "label": "{{.name}}", "subtitle": "{{.sub}}"}},
             # what is tapped: Home Assistant's icon for it, its name and its state; lit when on
             {"type": "list", "style": "grid", "each": f"{{{{{p}.tiles}}}}", "if": f"{{{{{p}.tiles}}}}",
              "item": {"image": "{{.image}}", "label": "{{.name}}", "subtitle": "{{.state}}", "on": "{{.on}}",

@@ -3,7 +3,8 @@
     "now": "Just nu",
     "scenes": "Scener",
     "all": "Hela huset",
-    "pick": "Vilket rum står jag i?"
+    "pick": "Vilket rum står jag i?",
+    "heat": "Värme"
   },
   "notes": {
     "pick": "Tryck på rummet som skärmen står i – det kommer ihåg det.",
@@ -32,7 +33,9 @@
     "smoke.detected": "rök!",
     "battery.low": "lågt batteri",
     "device.unavailable": "svarar inte",
-    "button.pressed": "trycktes"
+    "button.pressed": "trycktes",
+    "person.arrived": "kom hem",
+    "person.left": "gick"
   },
   "all_off": "Släck allt ljus",
   "room_auto": "Rummet som hemmet säger",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} tog för lång tid att svara. Försök igen om en stund.",
     "not_allowed": "Den här enheten får bara titta på hemmet, inte ändra något. Det bestämmer {peer}.",
     "the_house": "Huset"
+  },
+  "people": {
+    "home": "Hemma",
+    "away": "Borta"
+  },
+  "car": {
+    "charging": "laddar",
+    "plugged": "inkopplad"
   }
 }

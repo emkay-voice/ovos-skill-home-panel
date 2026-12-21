@@ -55,6 +55,8 @@ DEFAULTS = {
 }
 #: how often the skill looks whether it is quiet enough, and freshens "Right now" (s)
 CHECK_SECONDS = 20
+#: how often the house's scanner is asked who is home
+PRESENCE_SECONDS = 60
 #: shown when asked: back to the face after this long without a touch (s)
 ASKED_SECONDS = 180
 #: what someone doing something sounds like on the bus
@@ -84,6 +86,8 @@ class HomePanelSkill(OVOSSkill):
         self._site = (None, -1e9)                # (the room the home says, when it was asked)
         self._on_since = {}                      # device id -> when it was turned on (clock)
         self._events = collections.deque(maxlen=50)   # (clock, wall time, event data)
+        self._presence = None                    # the house's scanner: who is home (ovos.netscan)
+        self._presence_at = -1e9
         self._habits = None                      # read from the skill's folder when first needed
         self._pages = []                         # the pages on the screen now
         self._index = 0                          # the page on the screen now
@@ -109,6 +113,8 @@ class HomePanelSkill(OVOSSkill):
         self.add_event("ovos.home.updated", self.handle_home_updated)
         self.add_event("ovos.home.event", self.handle_home_event)
         self.add_event("ovos.home.set", self.handle_home_set)
+        for msg_type in ("ovos.presence.arrived", "ovos.presence.left"):
+            self.add_event(msg_type, self.handle_presence)
         # a tap on the screen (gui/web/home_<n>.json, gui/qt5/HomePage.qml)
         for event, handler in (("tap", self.handle_tap), ("heat", self.handle_heat), ("go", self.handle_go),
                                ("here", self.handle_here), ("all_off", self.handle_all_off)):
@@ -117,7 +123,9 @@ class HomePanelSkill(OVOSSkill):
         for msg_type, handler in (("devices", self.handle_panel_devices), ("pin", self.handle_panel_pin),
                                   ("unpin", self.handle_panel_unpin), ("toggle", self.handle_panel_toggle),
                                   ("now", self.handle_panel_now), ("forget", self.handle_panel_forget),
-                                  ("rooms", self.handle_panel_rooms), ("show", self.handle_panel_show)):
+                                  ("rooms", self.handle_panel_rooms), ("show", self.handle_panel_show),
+                                  ("gauges", self.handle_panel_gauges), ("gauge_on", self.handle_panel_gauge_on),
+                                  ("gauge_off", self.handle_panel_gauge_off)):
             self.add_event(BUS + msg_type, handler)
         self.settings_change_callback = self._settings_changed
         self._later(CHECK_SECONDS, self._check)
@@ -169,7 +177,7 @@ class HomePanelSkill(OVOSSkill):
         answer = self._ask("ovos.home.get")
         if not answer or answer.get("ok") is False:
             return self._home
-        home = {k: answer.get(k) or [] for k in ("rooms", "devices", "scenes")}
+        home = {k: answer.get(k) or [] for k in ("rooms", "devices", "scenes", "people")}
         with self._lock:
             self._home = home
             panel.note_on(self._on_since, home, self._clock())
@@ -259,9 +267,25 @@ class HomePanelSkill(OVOSSkill):
         if home is None:
             return None
         words = self._words()
-        now = panel.now_page(home, words, dict(self.settings), self._on_since, list(self._events),
-                             self._load_habits(), self._now(), self._clock())
-        return panel.pages(home, self._here(home), words, now)
+        settings = dict(self.settings)
+        now = panel.now_page(home, words, settings, self._on_since, list(self._events),
+                             self._load_habits(), self._now(), self._clock(), self._who_is_home())
+        return panel.pages(home, self._here(home), words, now, settings)
+
+    def _who_is_home(self, fresh=False):
+        """The house's network scanner's answer (who is home), asked at most once a minute – or None
+        where there is no scanner (nothing here or lent answers ovos.netscan)."""
+        if fresh or self._clock() - self._presence_at > PRESENCE_SECONDS:
+            self._presence_at = self._clock()
+            answer = self._ask("ovos.netscan.presence.get", timeout=2)
+            if answer is not None and answer.get("ok") is not False:
+                self._presence = answer.get("devices") or answer.get("people") or []
+        return self._presence
+
+    def handle_presence(self, message):
+        """Someone came home or left (the scanner): asked again, and shown."""
+        self._who_is_home(fresh=True)
+        self._redraw()
 
     def _show(self, how="asked", page_id=None):
         """Put the pages on the screen, at `page_id` (or the first)."""
@@ -542,13 +566,44 @@ class HomePanelSkill(OVOSSkill):
         page = None
         if home is not None:
             page = panel.now_page(home, self._words(), dict(self.settings), self._on_since, list(self._events),
-                                  self._load_habits(), self._now(), self._clock())
+                                  self._load_habits(), self._now(), self._clock(), self._who_is_home())
         items = []
         for t in (page or {}).get("tiles", []):
             items.append({"id": t["id"], "name": f"{t['icon']} {t['name']}", "why": t["state"]})
         for i, r in enumerate((page or {}).get("readings", [])):
             items.append({"id": f"reading-{i}", "name": r["name"], "why": r["value"]})
+        for g in (page or {}).get("gauges", []):
+            items.append({"id": g["key"], "name": g["name"], "why": " · ".join(x for x in (g["text"], g["sub"]) if x)})
+        for p in (page or {}).get("people", []):
+            items.append({"id": f"person-{p['name']}", "name": p["name"], "why": p["text"]})
         self.bus.emit(message.response({"items": items}))
+
+    def handle_panel_gauges(self, message):
+        """Every reading that can be a meter on "Right now", and whether it is one."""
+        home = self._get_home(fresh=True) or {}
+        options = panel.gauge_options(home, self._words())
+        chosen = {g["key"] for g in panel.chosen_gauges(home, self._words(), dict(self.settings))}
+        items = [{"key": g["key"], "name": g["name"], "text": " · ".join(x for x in (g["text"], g["sub"]) if x),
+                  "on": g["key"] in chosen} for g in options]
+        self.bus.emit(message.response({"items": items}))
+
+    def _gauge(self, message, on):
+        key = message.data.get("key")
+        home = self._get_home() or {}
+        keys = [g["key"] for g in panel.chosen_gauges(home, self._words(), dict(self.settings))]
+        keys = [k for k in keys if k != key]
+        if on and key:
+            keys.append(key)
+        self.settings["gauges"] = keys
+        self.settings.store()
+        self._redraw()
+        self.bus.emit(message.response({"ok": True}))
+
+    def handle_panel_gauge_on(self, message):
+        self._gauge(message, True)
+
+    def handle_panel_gauge_off(self, message):
+        self._gauge(message, False)
 
     def handle_panel_forget(self, message):
         self._habits = {}

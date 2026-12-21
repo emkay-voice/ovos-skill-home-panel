@@ -3,7 +3,8 @@
     "now": "Gerade jetzt",
     "scenes": "Szenen",
     "all": "Ganzes Haus",
-    "pick": "In welchem Raum bin ich?"
+    "pick": "In welchem Raum bin ich?",
+    "heat": "Heizung"
   },
   "notes": {
     "pick": "Tippe auf den Raum, in dem dieser Bildschirm steht – er wird gemerkt.",
@@ -32,7 +33,9 @@
     "smoke.detected": "Rauch!",
     "battery.low": "Batterie schwach",
     "device.unavailable": "antwortet nicht",
-    "button.pressed": "gedrückt"
+    "button.pressed": "gedrückt",
+    "person.arrived": "ist heimgekommen",
+    "person.left": "ist gegangen"
   },
   "all_off": "Alle Lichter aus",
   "room_auto": "Der Raum, den das Zuhause sagt",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} hat zu lange gebraucht. Versuch es gleich noch einmal.",
     "not_allowed": "Dieses Gerät darf das Zuhause nur ansehen, nichts ändern. Das entscheidet {peer}.",
     "the_house": "Das Haus"
+  },
+  "people": {
+    "home": "Zuhause",
+    "away": "Weg"
+  },
+  "car": {
+    "charging": "lädt",
+    "plugged": "eingesteckt"
   }
 }

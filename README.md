@@ -22,8 +22,11 @@ Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 | 📍 **Here** | The room this screen stands in: its lights, plugs and blinds to tap, − and + for the heat, and what can only be read (temperatures, a door that is open). |
 | **Right now** | What is worth a look at this moment – see below. Left out when there is nothing. |
 | **Scenes** | The home's scenes, one tap each. Left out when there are none. |
+| **Heat** | Every thermostat at once: its temperature as a meter, and − and + for each. Only with two or more. |
 | **The other rooms** | One page each, A to Z. A room with nothing in it is left out. |
 | **Whole house** | Only what is on or open, everywhere – and a button to turn every light off. |
+
+Every page but *Here* can be turned off on the control panel's page.
 
 Every thing has the icon Home Assistant shows for it – the lightbulb, the plug, the blinds, the thermostat – so it looks the way people already know it; a light that is on is yellow, as in Home Assistant, anything else that is on is Emkay's blue.
 
@@ -47,8 +50,13 @@ Simple rules, each turned on or off – and tuned – on the control panel's pag
   with one button.
 - **On for a long time** – a light or a plug that has been on for hours (3 unless you change it).
 - **Open** – doors and windows that stand open.
-- **Just happened** – a door opened, water, smoke, a battery low or a thing that stopped answering, for a
-  while after (30 minutes unless you change it).
+- **Just happened** – a door opened, water, smoke, a battery low, a thing that stopped answering, or someone
+  coming home or leaving, for a while after (30 minutes unless you change it).
+- **Who is home** – once the house knows two or more people: from the house's network scanner
+  ([ovos-PHAL-plugin-network-scanner](https://github.com/emkay-voice/ovos-PHAL-plugin-network-scanner)) and the
+  home's people (Home Assistant's persons, a hub's presence). Home or away – never where.
+- **Meters** – a half ring for a reading: by default the house's own temperature (a sensor in no room) and a
+  car's charge (with "charging · 214 km" under it). Choose which on the control panel's page.
 
 No model and nothing in the cloud: rules you can read, on the device.
 
@@ -63,7 +71,8 @@ A skill that keeps the screen (an exercise on the coach's screen, karaoke's word
 
 On the **Home buttons** page in the control panel (under Home):
 
-- what Right now shows, and the things that are always on it;
+- what Right now shows, the things that are always on it, and its meters;
+- the pages you don't use, turned off;
 - the things in the home, to turn on and off from any browser – so every OpenVoiceOS has the buttons, screen
   or no screen;
 - the room this screen stands in;

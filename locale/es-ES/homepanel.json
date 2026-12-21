@@ -3,7 +3,8 @@
     "now": "Ahora",
     "scenes": "Escenas",
     "all": "Toda la casa",
-    "pick": "¿En qué habitación estoy?"
+    "pick": "¿En qué habitación estoy?",
+    "heat": "Calefacción"
   },
   "notes": {
     "pick": "Toca la habitación donde está esta pantalla – se recordará.",
@@ -32,7 +33,9 @@
     "smoke.detected": "¡humo!",
     "battery.low": "batería baja",
     "device.unavailable": "no responde",
-    "button.pressed": "pulsado"
+    "button.pressed": "pulsado",
+    "person.arrived": "llegó a casa",
+    "person.left": "se fue"
   },
   "all_off": "Apagar todas las luces",
   "room_auto": "La habitación que dice la casa",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} ha tardado demasiado en responder. Inténtalo de nuevo en un momento.",
     "not_allowed": "Este dispositivo solo puede mirar la casa, no cambiar nada. Eso lo decide {peer}.",
     "the_house": "La casa"
+  },
+  "people": {
+    "home": "En casa",
+    "away": "Fuera"
+  },
+  "car": {
+    "charging": "cargando",
+    "plugged": "enchufado"
   }
 }

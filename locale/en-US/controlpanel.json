@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Come by itself as a screensaver",
   "homepanel.screensaver_hint": "When it has been quiet for a while, the buttons come instead of another screensaver. Off unless you turn it on.",
   "homepanel.idle_minutes": "Quiet minutes before it comes",
-  "homepanel.err.no_home": "The home isn't answering."
+  "homepanel.err.no_home": "The home isn't answering.",
+  "homepanel.now_people": "Who is home (when the house knows two or more)",
+  "homepanel.people_hint": "From the house's network scanner and the home (persons in Home Assistant, say). Only home or away – never where.",
+  "homepanel.gauges": "Meters on Right now",
+  "homepanel.no_gauges": "The home has no meters yet (temperature, humidity, CO₂, a car's charge).",
+  "homepanel.gauge_yes": "Shown as a meter",
+  "homepanel.gauge_no": "The rest",
+  "homepanel.gauge_on": "Show as a meter",
+  "homepanel.gauge_off": "Remove the meter",
+  "homepanel.pages": "Pages",
+  "homepanel.pages_intro": "Turn off the pages you don't use. The room the screen stands in is always there.",
+  "homepanel.page_now": "Right now",
+  "homepanel.page_scenes": "Scenes",
+  "homepanel.page_heat": "Heat (with two or more thermostats)",
+  "homepanel.page_rooms": "The other rooms",
+  "homepanel.page_all": "The whole house"
 }

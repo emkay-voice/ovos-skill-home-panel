@@ -3,7 +3,8 @@
     "now": "Ara",
     "scenes": "Escenes",
     "all": "Tota la casa",
-    "pick": "En quina habitació soc?"
+    "pick": "En quina habitació soc?",
+    "heat": "Calefacció"
   },
   "notes": {
     "pick": "Toca l'habitació on és aquesta pantalla – es recordarà.",
@@ -32,7 +33,9 @@
     "smoke.detected": "fum!",
     "battery.low": "bateria baixa",
     "device.unavailable": "no respon",
-    "button.pressed": "premut"
+    "button.pressed": "premut",
+    "person.arrived": "ha arribat a casa",
+    "person.left": "ha marxat"
   },
   "all_off": "Apaga tots els llums",
   "room_auto": "L'habitació que diu la casa",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} ha trigat massa a respondre. Torna-ho a provar d'aquí a un moment.",
     "not_allowed": "Aquest dispositiu només pot mirar la casa, no canviar res. Ho decideix {peer}.",
     "the_house": "La casa"
+  },
+  "people": {
+    "home": "A casa",
+    "away": "Fora"
+  },
+  "car": {
+    "charging": "carregant",
+    "plugged": "endollat"
   }
 }

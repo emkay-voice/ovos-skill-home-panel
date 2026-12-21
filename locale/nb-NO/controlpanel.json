@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Kom av seg selv som skjermsparer",
   "homepanel.screensaver_hint": "Når det har vært stille en stund, kommer knappene i stedet for en annen skjermsparer. Av til du slår det på.",
   "homepanel.idle_minutes": "Stille minutter før den kommer",
-  "homepanel.err.no_home": "Hjemmet svarer ikke."
+  "homepanel.err.no_home": "Hjemmet svarer ikke.",
+  "homepanel.now_people": "Hvem er hjemme (når huset kjenner minst to)",
+  "homepanel.people_hint": "Fra husets nettverksskanner og hjemmet (f.eks. personer i Home Assistant). Bare hjemme eller borte – aldri hvor.",
+  "homepanel.gauges": "Målere på Akkurat nå",
+  "homepanel.no_gauges": "Hjemmet har ingen målere ennå (temperatur, fukt, CO₂, en bils lading).",
+  "homepanel.gauge_yes": "Vist som måler",
+  "homepanel.gauge_no": "Resten",
+  "homepanel.gauge_on": "Vis som måler",
+  "homepanel.gauge_off": "Fjern måleren",
+  "homepanel.pages": "Sider",
+  "homepanel.pages_intro": "Slå av sidene du ikke bruker. Rommet skjermen står i er alltid der.",
+  "homepanel.page_now": "Akkurat nå",
+  "homepanel.page_scenes": "Scener",
+  "homepanel.page_heat": "Varme (med minst to termostater)",
+  "homepanel.page_rooms": "De andre rommene",
+  "homepanel.page_all": "Hele huset"
 }

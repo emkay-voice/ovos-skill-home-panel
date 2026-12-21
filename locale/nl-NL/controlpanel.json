@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Vanzelf komen als schermbeveiliging",
   "homepanel.screensaver_hint": "Als het een tijdje stil is geweest, komen de knoppen in plaats van een andere schermbeveiliging. Uit tot je het aanzet.",
   "homepanel.idle_minutes": "Stille minuten voordat ze komen",
-  "homepanel.err.no_home": "Het huis antwoordt niet."
+  "homepanel.err.no_home": "Het huis antwoordt niet.",
+  "homepanel.now_people": "Wie er thuis is (als het huis er minstens twee kent)",
+  "homepanel.people_hint": "Van de netwerkscanner van het huis en het thuis (bijv. personen in Home Assistant). Alleen thuis of weg – nooit waar.",
+  "homepanel.gauges": "Meters op Nu",
+  "homepanel.no_gauges": "Het thuis heeft nog geen meters (temperatuur, vocht, CO₂, de lading van een auto).",
+  "homepanel.gauge_yes": "Als meter getoond",
+  "homepanel.gauge_no": "De rest",
+  "homepanel.gauge_on": "Als meter tonen",
+  "homepanel.gauge_off": "Meter weghalen",
+  "homepanel.pages": "Pagina's",
+  "homepanel.pages_intro": "Zet de pagina's uit die je niet gebruikt. De kamer van het scherm is er altijd.",
+  "homepanel.page_now": "Nu",
+  "homepanel.page_scenes": "Scènes",
+  "homepanel.page_heat": "Verwarming (met twee of meer thermostaten)",
+  "homepanel.page_rooms": "De andere kamers",
+  "homepanel.page_all": "Het hele huis"
 }
