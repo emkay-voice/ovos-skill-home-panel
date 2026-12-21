@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Cenas",
   "homepanel.page_heat": "Aquecimento (com dois ou mais termóstatos)",
   "homepanel.page_rooms": "As outras divisões",
-  "homepanel.page_all": "A casa toda"
+  "homepanel.page_all": "A casa toda",
+  "homepanel.now_plants": "Plantas que precisam de água",
+  "homepanel.page_plants": "Plantas"
 }

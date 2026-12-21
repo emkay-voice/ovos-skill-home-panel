@@ -4,7 +4,8 @@
     "scenes": "Scènes",
     "all": "Toute la maison",
     "pick": "Dans quelle pièce suis-je ?",
-    "heat": "Chauffage"
+    "heat": "Chauffage",
+    "plants": "Plantes"
   },
   "notes": {
     "pick": "Touche la pièce où se trouve cet écran – elle sera retenue.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "en charge",
     "plugged": "branchée"
+  },
+  "plant": {
+    "thirsty": "a besoin d'eau",
+    "ok": "va bien"
+  },
+  "weather": {
+    "name": "Dehors",
+    "clear": "dégagé",
+    "partly_cloudy": "partiellement nuageux",
+    "cloudy": "nuageux",
+    "fog": "brouillard",
+    "rain": "pluie",
+    "snow": "neige",
+    "storm": "orage",
+    "wind": "venteux"
+  },
+  "price": {
+    "per_kwh": "par kWh"
   }
 }

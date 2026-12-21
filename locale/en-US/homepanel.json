@@ -4,7 +4,8 @@
     "scenes": "Scenes",
     "all": "Whole house",
     "pick": "Which room am I in?",
-    "heat": "Heat"
+    "heat": "Heat",
+    "plants": "Plants"
   },
   "notes": {
     "pick": "Tap the room this screen stands in – it is remembered.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "charging",
     "plugged": "plugged in"
+  },
+  "plant": {
+    "thirsty": "needs water",
+    "ok": "doing fine"
+  },
+  "weather": {
+    "name": "Outside",
+    "clear": "clear",
+    "partly_cloudy": "partly cloudy",
+    "cloudy": "cloudy",
+    "fog": "fog",
+    "rain": "rain",
+    "snow": "snow",
+    "storm": "storm",
+    "wind": "windy"
+  },
+  "price": {
+    "per_kwh": "per kWh"
   }
 }

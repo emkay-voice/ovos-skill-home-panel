@@ -91,3 +91,47 @@ def test_pages_turned_off(home, da):
     assert [p["id"] for p in panel.pages(home, "home:kitchen", da, now(home, da), off)] == ["home:kitchen"]
     # nothing else on: still one page to show
     assert [p["id"] for p in panel.pages(home, None, da, None, off)] == ["pick"]
+
+
+def add_more(home):
+    """The weather, the price of a kWh, what the house uses, and two plants."""
+    home["devices"] += [
+        {"id": "demo:weather", "name": "Home", "room": None, "kind": "weather",
+         "capabilities": {"condition": {}, "temperature": {}}, "state": {"condition": "rain", "temperature": 4.1}},
+        {"id": "demo:price", "name": "Strømpris", "room": None, "kind": "sensor",
+         "capabilities": {"price": {"currency": "kr"}}, "state": {"price": 2.98}},
+        {"id": "demo:meter", "name": "Huset", "room": None, "kind": "sensor",
+         "capabilities": {"power": {}}, "state": {"power": 1171}},
+        {"id": "demo:monstera", "name": "Monstera", "room": "home:living-room", "kind": "plant",
+         "capabilities": {"thirsty": {}, "soil_moisture": {}}, "state": {"thirsty": True, "soil_moisture": 8}},
+        {"id": "demo:fern", "name": "Bregne", "room": "home:kitchen", "kind": "plant",
+         "capabilities": {"thirsty": {}}, "state": {"thirsty": False}},
+    ]
+    return home
+
+
+def test_meters_in_order_the_weather_the_car_the_price_and_the_house(home, da):
+    page = now(add_more(add_house(home)), da)
+    assert [(g["name"], g["text"], g["sub"]) for g in page["gauges"]] == [
+        ("Ude", "4,1°", "regn"), ("Renault 5", "78 %", "lader · 214 km"), ("Strømpris", "2,98 kr", "pr. kWh"),
+        ("Huset", "1171 W", "")]
+
+
+def test_the_plants_thirsty_first(home, da):
+    page = panel.plants_page(add_more(home), da)
+    assert page["title"] == "Planter"
+    assert [(g["name"], g["text"], g["sub"]) for g in page["gauges"]] == [("Monstera", "8 %", "Stue · trænger til vand")]
+    assert page["readings"] == [{"value": "har det godt", "name": "Bregne · Køkken"}]
+    assert panel.plants_page(copy.deepcopy(HOME), da) is None
+
+
+def test_a_thirsty_plant_is_a_line_on_right_now(home, da):
+    page = now(add_more(home), da)
+    assert {"value": "trænger til vand", "name": "Monstera"} in page["readings"]
+    assert {"value": "trænger til vand", "name": "Monstera"} not in (now(add_more(copy.deepcopy(HOME)), da, {"now_plants": False}) or {}).get("readings", [])
+
+
+def test_the_plants_page_can_be_turned_off(home, da):
+    home = add_more(home)
+    assert "plants" in [p["id"] for p in panel.pages(home, "home:kitchen", da)]
+    assert "plants" not in [p["id"] for p in panel.pages(home, "home:kitchen", da, None, {"page_plants": False})]

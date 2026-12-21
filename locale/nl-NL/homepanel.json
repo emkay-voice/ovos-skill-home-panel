@@ -4,7 +4,8 @@
     "scenes": "Scènes",
     "all": "Hele huis",
     "pick": "In welke kamer sta ik?",
-    "heat": "Verwarming"
+    "heat": "Verwarming",
+    "plants": "Planten"
   },
   "notes": {
     "pick": "Tik op de kamer waar dit scherm staat – het wordt onthouden.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "laadt",
     "plugged": "ingeplugd"
+  },
+  "plant": {
+    "thirsty": "heeft water nodig",
+    "ok": "gaat goed"
+  },
+  "weather": {
+    "name": "Buiten",
+    "clear": "helder",
+    "partly_cloudy": "half bewolkt",
+    "cloudy": "bewolkt",
+    "fog": "mist",
+    "rain": "regen",
+    "snow": "sneeuw",
+    "storm": "storm",
+    "wind": "winderig"
+  },
+  "price": {
+    "per_kwh": "per kWh"
   }
 }

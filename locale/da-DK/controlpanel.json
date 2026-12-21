@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Scener",
   "homepanel.page_heat": "Varme (med mindst to termostater)",
   "homepanel.page_rooms": "De andre rum",
-  "homepanel.page_all": "Hele huset"
+  "homepanel.page_all": "Hele huset",
+  "homepanel.now_plants": "Planter, der trænger til vand",
+  "homepanel.page_plants": "Planter"
 }

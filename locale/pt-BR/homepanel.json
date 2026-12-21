@@ -4,7 +4,8 @@
     "scenes": "Cenas",
     "all": "Casa toda",
     "pick": "Em que cômodo eu estou?",
-    "heat": "Aquecimento"
+    "heat": "Aquecimento",
+    "plants": "Plantas"
   },
   "notes": {
     "pick": "Toque no cômodo onde esta tela está – ele fica guardado.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "carregando",
     "plugged": "conectado"
+  },
+  "plant": {
+    "thirsty": "precisa de água",
+    "ok": "está bem"
+  },
+  "weather": {
+    "name": "Lá fora",
+    "clear": "limpo",
+    "partly_cloudy": "parcialmente nublado",
+    "cloudy": "nublado",
+    "fog": "neblina",
+    "rain": "chuva",
+    "snow": "neve",
+    "storm": "tempestade",
+    "wind": "ventando"
+  },
+  "price": {
+    "per_kwh": "por kWh"
   }
 }

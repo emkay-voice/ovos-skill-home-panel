@@ -48,7 +48,7 @@ LEFT_ON = ("light", "outlet", "switch", "fan", "air_purifier")
 #: what is read, in this order: capability -> state field
 READ = (("temperature", "temperature"), ("humidity", "humidity"), ("contact", "open"),
         ("co2", "co2"), ("pm25", "pm25"), ("leak", "leak"), ("smoke", "smoke"),
-        ("motion", "motion"), ("power", "power"))
+        ("motion", "motion"), ("power", "power"), ("soil_moisture", "soil_moisture"), ("price", "price"))
 #: events worth a line on "Right now" while they are recent
 EVENTS = ("contact.opened", "leak.detected", "smoke.detected", "battery.low", "device.unavailable",
           "button.pressed", "person.arrived", "person.left")
@@ -56,11 +56,13 @@ EVENTS = ("contact.opened", "leak.detected", "smoke.detected", "battery.low", "d
 #: what "Right now" does unless the settings say otherwise
 NOW_DEFAULTS = {"pinned": [], "now_long_on": True, "long_on_hours": 3, "now_open": True,
                 "now_habits": True, "habit_days": 3, "now_events": True, "events_minutes": 30,
-                "now_people": True, "gauges": None,
+                "now_people": True, "now_plants": True, "gauges": None,
                 # the pages that can be turned off on the control panel (the room here always shows)
-                "page_now": True, "page_scenes": True, "page_heat": True, "page_rooms": True, "page_all": True}
+                "page_now": True, "page_scenes": True, "page_heat": True, "page_plants": True, "page_rooms": True,
+                "page_all": True}
 #: where a meter's half ring goes from and to
-GAUGE_RANGE = {"temperature": (0, 30), "humidity": (0, 100), "battery": (0, 100), "co2": (400, 2000)}
+GAUGE_RANGE = {"temperature": (0, 30), "humidity": (0, 100), "battery": (0, 100), "co2": (400, 2000),
+               "soil_moisture": (0, 100), "power": (0, 5000), "price": (0, 5)}
 #: no more meters on "Right now" than this
 NOW_GAUGES = 4
 #: someone came home or left – lines on "Right now" too
@@ -187,6 +189,10 @@ def readings(dev: dict, words: dict) -> list:
             if not value:                       # a plug that draws nothing says nothing
                 continue
             text = f"{number(value, words, 0)} W"
+        elif cap == "soil_moisture":
+            text = f"🪴 {number(value, words, 0)} %"
+        elif cap == "price":
+            text = f"{number(value, words, 2)} {(have.get('price') or {}).get('currency') or ''}".strip()
         elif not value:                         # leak, smoke, motion: only while there is some
             continue
         else:
@@ -211,10 +217,12 @@ def gauge_options(home: dict, words: dict) -> list:
             continue
         state, have = dev.get("state") or {}, caps(dev)
         fields = []
-        if dev.get("kind") == "sensor":
-            fields += [f for f in ("temperature", "humidity", "co2") if f in have]
+        if dev.get("kind") in ("sensor", "weather"):
+            fields += [f for f in ("temperature", "humidity", "co2", "price") if f in have]
         if "battery" in have and is_car(dev):
             fields.append("battery")
+        if "power" in have and dev.get("kind") == "sensor" and not dev.get("room"):
+            fields.append("power")                 # the house's own use (a meter in no room), not a lamp's
         for field in fields:
             value = state.get(field)
             if value is None:
@@ -223,13 +231,29 @@ def gauge_options(home: dict, words: dict) -> list:
     return out
 
 
+def thing_name(dev: dict, words: dict) -> str:
+    """Its name – the weather is "Outside", whatever the hub calls it ("Home", "Forecast")."""
+    if dev.get("kind") == "weather":
+        return (words.get("weather") or {}).get("name") or dev.get("name") or dev["id"]
+    return dev.get("name") or dev["id"]
+
+
 def gauge(dev: dict, field: str, value, home: dict, words: dict) -> dict:
     low, high = GAUGE_RANGE[field]
     state, w = dev.get("state") or {}, words.get("car") or {}
+    currency = (caps(dev).get("price") or {}).get("currency") or ""
+    if field == "price":
+        high = max(high, float(value) * 1.5)       # a dearer country's prices still fit
     text = {"temperature": f"{number(value, words)}°", "humidity": f"{number(value, words, 0)} %",
-            "co2": f"{number(value, words, 0)} ppm", "battery": f"{number(value, words, 0)} %"}[field]
+            "co2": f"{number(value, words, 0)} ppm", "battery": f"{number(value, words, 0)} %",
+            "soil_moisture": f"{number(value, words, 0)} %", "power": f"{number(value, words, 0)} W",
+            "price": f"{number(value, words, 2)} {currency}".strip()}[field]
     sub = []
-    if field == "battery":
+    if field == "price":
+        sub.append((words.get("price") or {}).get("per_kwh", "/kWh"))
+    elif dev.get("kind") == "weather" and state.get("condition"):
+        sub.append((words.get("weather") or {}).get(state["condition"], ""))
+    elif field == "battery":
         if state.get("charging"):
             sub.append(w.get("charging", "charging"))
         elif state.get("plugged"):
@@ -238,16 +262,26 @@ def gauge(dev: dict, field: str, value, home: dict, words: dict) -> dict:
             sub.append(f"{number(state['range'], words, 0)} km")
     else:
         sub.append(room_name(home, dev.get("room")))
-    return {"key": f"{dev['id']}|{field}", "id": dev["id"], "field": field, "name": dev.get("name") or dev["id"],
+    return {"key": f"{dev['id']}|{field}", "id": dev["id"], "field": field, "name": thing_name(dev, words),
             "value": value, "min": low, "max": high, "text": text, "sub": " · ".join(x for x in sub if x)}
 
 
 def default_gauges(options: list, home: dict) -> list:
-    """Unless chosen on the control panel: the house's own temperatures (sensors in no room) and a car's
-    charge."""
+    """Unless chosen on the control panel, in this order: the weather outside, a car's charge, the price of a
+    kWh, what the house uses now, the house's own temperatures (sensors in no room)."""
     devices = {d["id"]: d for d in home.get("devices") or []}
-    return [g["key"] for g in options
-            if (g["field"] == "temperature" and not devices.get(g["id"], {}).get("room")) or g["field"] == "battery"]
+
+    def rank(g):
+        dev = devices.get(g["id"], {})
+        if dev.get("kind") == "weather":
+            return 0 if g["field"] == "temperature" else None
+        if g["field"] in ("battery", "price", "power"):
+            return {"battery": 1, "price": 2, "power": 3}[g["field"]]
+        if g["field"] == "temperature" and not dev.get("room"):
+            return 4
+        return None
+    ranked = sorted((r, i, g["key"]) for i, g in enumerate(options) if (r := rank(g)) is not None)
+    return [key for _, _, key in ranked]
 
 
 def chosen_gauges(home: dict, words: dict, settings: dict) -> list:
@@ -286,6 +320,40 @@ def people(home: dict, presence: Optional[list], words: dict) -> list:
         text = w.get("home", "home") if p["home"] else w.get("away", "away")
         out.append({"name": p["name"], "home": bool(p["home"]), "text": text})
     return out
+
+
+# ---- plants ----------------------------------------------------------------------------
+
+def is_plant(dev: dict) -> bool:
+    return dev.get("kind") == "plant" or bool({"soil_moisture", "thirsty"} & set(caps(dev)))
+
+
+def thirsty(dev: dict) -> bool:
+    state = dev.get("state") or {}
+    if "thirsty" in state:
+        return bool(state["thirsty"])
+    return state.get("soil_moisture") is not None and float(state["soil_moisture"]) < 15
+
+
+def plants_page(home: dict, words: dict) -> Optional[dict]:
+    """The plants: the thirsty ones first, each with its soil as a meter."""
+    plants = [d for d in home.get("devices") or [] if is_plant(d) and d.get("available") is not False]
+    if not plants:
+        return None
+    w = words.get("plant") or {}
+    plants.sort(key=lambda d: (not thirsty(d), plain(room_name(home, d.get("room"))), plain(d.get("name") or "")))
+    meters, reads = [], []
+    for d in plants:
+        why = w.get("thirsty", "thirsty") if thirsty(d) else w.get("ok", "fine")
+        soil = (d.get("state") or {}).get("soil_moisture")
+        if soil is not None:
+            g = gauge(d, "soil_moisture", soil, home, words)
+            g["sub"] = " · ".join(x for x in (room_name(home, d.get("room")), why) if x)
+            meters.append(g)
+        else:
+            reads.append({"value": why, "name": " · ".join(x for x in (d.get("name"), room_name(home, d.get("room"))) if x)})
+    t = words["pages"].get("plants", "Plants")
+    return _page("plants", "plants", t, t, gauges=meters, readings=reads)
 
 
 # ---- heat ------------------------------------------------------------------------------
@@ -436,6 +504,9 @@ def pages(home: dict, here: Optional[str], words: dict, now: Optional[dict] = No
     warm = heat_page(home, words) if flag(settings, "page_heat") else None
     if warm:
         out.append(warm)
+    green = plants_page(home, words) if flag(settings, "page_plants") else None
+    if green:
+        out.append(green)
     show_all = flag(settings, "page_all")
     if flag(settings, "page_rooms"):
         used = {d.get("room") for d in home.get("devices") or []} | {s.get("room") for s in home.get("scenes") or []}
@@ -552,6 +623,11 @@ def now_page(home: dict, words: dict, settings: dict, on_since: dict, events: li
             name = dev.get("name") or ev.get("device") or (ev.get("data") or {}).get("name") or ""
             what = words["events"][ev["type"]]
             reads.append({"value": wall.strftime("%H:%M"), "name": f"{name}: {what}" if name else what})
+    if flag(settings, "now_plants"):
+        for dev in devices.values():
+            if is_plant(dev) and thirsty(dev) and dev.get("available") is not False:
+                reads.append({"value": (words.get("plant") or {}).get("thirsty", "thirsty"),
+                              "name": dev.get("name") or dev["id"]})
     reads = reads[:NOW_READINGS]
     who = people(home, presence, words) if flag(settings, "now_people") else []
     if len(who) < 2:

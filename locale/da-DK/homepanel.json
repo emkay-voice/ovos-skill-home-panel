@@ -4,7 +4,8 @@
     "scenes": "Scener",
     "all": "Hele huset",
     "pick": "Hvilket rum står jeg i?",
-    "heat": "Varme"
+    "heat": "Varme",
+    "plants": "Planter"
   },
   "notes": {
     "pick": "Tryk på det rum, skærmen står i – det bliver husket.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "lader",
     "plugged": "stik i"
+  },
+  "plant": {
+    "thirsty": "trænger til vand",
+    "ok": "har det godt"
+  },
+  "weather": {
+    "name": "Ude",
+    "clear": "klart",
+    "partly_cloudy": "let skyet",
+    "cloudy": "skyet",
+    "fog": "tåge",
+    "rain": "regn",
+    "snow": "sne",
+    "storm": "storm",
+    "wind": "blæst"
+  },
+  "price": {
+    "per_kwh": "pr. kWh"
   }
 }

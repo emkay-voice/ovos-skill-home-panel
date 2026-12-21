@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Scènes",
   "homepanel.page_heat": "Verwarming (met twee of meer thermostaten)",
   "homepanel.page_rooms": "De andere kamers",
-  "homepanel.page_all": "Het hele huis"
+  "homepanel.page_all": "Het hele huis",
+  "homepanel.now_plants": "Planten die water nodig hebben",
+  "homepanel.page_plants": "Planten"
 }

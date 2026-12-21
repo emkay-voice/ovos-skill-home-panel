@@ -4,7 +4,8 @@
     "scenes": "Szenen",
     "all": "Ganzes Haus",
     "pick": "In welchem Raum bin ich?",
-    "heat": "Heizung"
+    "heat": "Heizung",
+    "plants": "Pflanzen"
   },
   "notes": {
     "pick": "Tippe auf den Raum, in dem dieser Bildschirm steht – er wird gemerkt.",
@@ -56,5 +57,23 @@
   "car": {
     "charging": "lädt",
     "plugged": "eingesteckt"
+  },
+  "plant": {
+    "thirsty": "braucht Wasser",
+    "ok": "geht es gut"
+  },
+  "weather": {
+    "name": "Draußen",
+    "clear": "klar",
+    "partly_cloudy": "leicht bewölkt",
+    "cloudy": "bewölkt",
+    "fog": "Nebel",
+    "rain": "Regen",
+    "snow": "Schnee",
+    "storm": "Sturm",
+    "wind": "windig"
+  },
+  "price": {
+    "per_kwh": "pro kWh"
   }
 }

@@ -46,5 +46,7 @@
   "homepanel.page_scenes": "Eszenak",
   "homepanel.page_heat": "Berogailua (bi termostato edo gehiagorekin)",
   "homepanel.page_rooms": "Beste gelak",
-  "homepanel.page_all": "Etxe osoa"
+  "homepanel.page_all": "Etxe osoa",
+  "homepanel.now_plants": "Ura behar duten landareak",
+  "homepanel.page_plants": "Landareak"
 }
