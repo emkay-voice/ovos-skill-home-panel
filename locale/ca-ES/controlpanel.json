@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Ve sol com a estalvi de pantalla",
   "homepanel.screensaver_hint": "Quan fa una estona que hi ha silenci, els botons vénen en lloc d'un altre estalvi de pantalla. Desactivat fins que l'activis.",
   "homepanel.idle_minutes": "Minuts de silenci abans que vinguin",
-  "homepanel.err.no_home": "La casa no respon."
+  "homepanel.err.no_home": "La casa no respon.",
+  "homepanel.now_people": "Qui és a casa (quan la casa en coneix almenys dos)",
+  "homepanel.people_hint": "De l'escàner de xarxa de la casa i de la llar (p. ex. persones de Home Assistant). Només a casa o fora, mai on.",
+  "homepanel.gauges": "Indicadors a Ara",
+  "homepanel.no_gauges": "La llar encara no té mesures (temperatura, humitat, CO₂, càrrega d'un cotxe).",
+  "homepanel.gauge_yes": "Mostrat com a indicador",
+  "homepanel.gauge_no": "La resta",
+  "homepanel.gauge_on": "Mostra com a indicador",
+  "homepanel.gauge_off": "Treu l'indicador",
+  "homepanel.pages": "Pàgines",
+  "homepanel.pages_intro": "Desactiva les pàgines que no facis servir. L'habitació de la pantalla sempre hi és.",
+  "homepanel.page_now": "Ara",
+  "homepanel.page_scenes": "Escenes",
+  "homepanel.page_heat": "Calefacció (amb dos termòstats o més)",
+  "homepanel.page_rooms": "Les altres habitacions",
+  "homepanel.page_all": "Tota la casa"
 }

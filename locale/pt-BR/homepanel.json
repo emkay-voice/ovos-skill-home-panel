@@ -3,7 +3,8 @@
     "now": "Agora",
     "scenes": "Cenas",
     "all": "Casa toda",
-    "pick": "Em que cômodo eu estou?"
+    "pick": "Em que cômodo eu estou?",
+    "heat": "Aquecimento"
   },
   "notes": {
     "pick": "Toque no cômodo onde esta tela está – ele fica guardado.",
@@ -32,7 +33,9 @@
     "smoke.detected": "fumaça!",
     "battery.low": "bateria fraca",
     "device.unavailable": "não responde",
-    "button.pressed": "apertado"
+    "button.pressed": "apertado",
+    "person.arrived": "chegou em casa",
+    "person.left": "saiu"
   },
   "all_off": "Desligar todas as luzes",
   "room_auto": "O cômodo que a casa diz",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} demorou demais para responder. Tente de novo daqui a pouco.",
     "not_allowed": "Este dispositivo só pode ver a casa, não mudar nada. Quem decide é {peer}.",
     "the_house": "A casa"
+  },
+  "people": {
+    "home": "Em casa",
+    "away": "Fora"
+  },
+  "car": {
+    "charging": "carregando",
+    "plugged": "conectado"
   }
 }

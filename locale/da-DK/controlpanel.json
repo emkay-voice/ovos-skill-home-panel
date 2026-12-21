@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Kom af sig selv som pauseskærm",
   "homepanel.screensaver_hint": "Når der har været stille et stykke tid, kommer knapperne i stedet for en anden pauseskærm. Slået fra, indtil du slår det til.",
   "homepanel.idle_minutes": "Stille minutter, før den kommer",
-  "homepanel.err.no_home": "Hjemmet svarer ikke."
+  "homepanel.err.no_home": "Hjemmet svarer ikke.",
+  "homepanel.now_people": "Hvem er hjemme (når huset kender mindst to)",
+  "homepanel.people_hint": "Fra husets netværksscanner og hjemmet (fx personer i Home Assistant). Kun hjemme eller ude – aldrig hvor.",
+  "homepanel.gauges": "Måleskiver på Lige nu",
+  "homepanel.no_gauges": "Hjemmet har ingen målere endnu (temperatur, fugt, CO₂, en bils ladestand).",
+  "homepanel.gauge_yes": "Vist som måleskive",
+  "homepanel.gauge_no": "Resten",
+  "homepanel.gauge_on": "Vis som måleskive",
+  "homepanel.gauge_off": "Fjern måleskiven",
+  "homepanel.pages": "Sider",
+  "homepanel.pages_intro": "Slå de sider fra, du ikke bruger. Rummet, skærmen står i, er der altid.",
+  "homepanel.page_now": "Lige nu",
+  "homepanel.page_scenes": "Scener",
+  "homepanel.page_heat": "Varme (med mindst to termostater)",
+  "homepanel.page_rooms": "De andre rum",
+  "homepanel.page_all": "Hele huset"
 }

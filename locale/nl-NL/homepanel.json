@@ -3,7 +3,8 @@
     "now": "Nu",
     "scenes": "Scènes",
     "all": "Hele huis",
-    "pick": "In welke kamer sta ik?"
+    "pick": "In welke kamer sta ik?",
+    "heat": "Verwarming"
   },
   "notes": {
     "pick": "Tik op de kamer waar dit scherm staat – het wordt onthouden.",
@@ -32,7 +33,9 @@
     "smoke.detected": "rook!",
     "battery.low": "batterij bijna leeg",
     "device.unavailable": "antwoordt niet",
-    "button.pressed": "ingedrukt"
+    "button.pressed": "ingedrukt",
+    "person.arrived": "kwam thuis",
+    "person.left": "ging weg"
   },
   "all_off": "Alle lampen uit",
   "room_auto": "De kamer die het huis zegt",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} deed er te lang over. Probeer het zo nog eens.",
     "not_allowed": "Dit apparaat mag het huis alleen bekijken, niets veranderen. Dat bepaalt {peer}.",
     "the_house": "Het huis"
+  },
+  "people": {
+    "home": "Thuis",
+    "away": "Weg"
+  },
+  "car": {
+    "charging": "laadt",
+    "plugged": "ingeplugd"
   }
 }

@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Vir sozinho como protetor de tela",
   "homepanel.screensaver_hint": "Quando está em silêncio por um tempo, os botões vêm no lugar de outro protetor de tela. Desligado até você ligar.",
   "homepanel.idle_minutes": "Minutos de silêncio antes de virem",
-  "homepanel.err.no_home": "A casa não responde."
+  "homepanel.err.no_home": "A casa não responde.",
+  "homepanel.now_people": "Quem está em casa (quando a casa conhece pelo menos dois)",
+  "homepanel.people_hint": "Do scanner de rede da casa e da casa (ex.: pessoas no Home Assistant). Só em casa ou fora – nunca onde.",
+  "homepanel.gauges": "Indicadores em Agora",
+  "homepanel.no_gauges": "A casa ainda não tem medidas (temperatura, umidade, CO₂, carga de um carro).",
+  "homepanel.gauge_yes": "Mostrado como indicador",
+  "homepanel.gauge_no": "O resto",
+  "homepanel.gauge_on": "Mostrar como indicador",
+  "homepanel.gauge_off": "Remover o indicador",
+  "homepanel.pages": "Páginas",
+  "homepanel.pages_intro": "Desative as páginas que você não usa. O cômodo da tela está sempre lá.",
+  "homepanel.page_now": "Agora",
+  "homepanel.page_scenes": "Cenas",
+  "homepanel.page_heat": "Aquecimento (com dois ou mais termostatos)",
+  "homepanel.page_rooms": "Os outros cômodos",
+  "homepanel.page_all": "A casa toda"
 }

@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Etorri bere kabuz pantaila-babesle gisa",
   "homepanel.screensaver_hint": "Denbora batez isilik egon ondoren, botoiak beste pantaila-babesle baten ordez etortzen dira. Desaktibatuta piztu arte.",
   "homepanel.idle_minutes": "Isiltasun-minutuak etorri aurretik",
-  "homepanel.err.no_home": "Etxeak ez du erantzuten."
+  "homepanel.err.no_home": "Etxeak ez du erantzuten.",
+  "homepanel.now_people": "Nor dagoen etxean (etxeak gutxienez bi ezagutzen dituenean)",
+  "homepanel.people_hint": "Etxeko sare-eskanerretik eta etxetik (adib. Home Assistant-eko pertsonak). Etxean edo kanpoan bakarrik, inoiz ez non.",
+  "homepanel.gauges": "Neurgailuak Orain orrian",
+  "homepanel.no_gauges": "Etxeak ez du neurketarik oraindik (tenperatura, hezetasuna, CO₂, auto baten karga).",
+  "homepanel.gauge_yes": "Neurgailu gisa erakutsita",
+  "homepanel.gauge_no": "Gainerakoak",
+  "homepanel.gauge_on": "Erakutsi neurgailu gisa",
+  "homepanel.gauge_off": "Kendu neurgailua",
+  "homepanel.pages": "Orriak",
+  "homepanel.pages_intro": "Desaktibatu erabiltzen ez dituzun orriak. Pantailaren gela beti dago.",
+  "homepanel.page_now": "Orain",
+  "homepanel.page_scenes": "Eszenak",
+  "homepanel.page_heat": "Berogailua (bi termostato edo gehiagorekin)",
+  "homepanel.page_rooms": "Beste gelak",
+  "homepanel.page_all": "Etxe osoa"
 }

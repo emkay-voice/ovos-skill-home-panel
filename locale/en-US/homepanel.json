@@ -3,7 +3,8 @@
     "now": "Right now",
     "scenes": "Scenes",
     "all": "Whole house",
-    "pick": "Which room am I in?"
+    "pick": "Which room am I in?",
+    "heat": "Heat"
   },
   "notes": {
     "pick": "Tap the room this screen stands in – it is remembered.",
@@ -32,7 +33,9 @@
     "smoke.detected": "smoke!",
     "battery.low": "battery low",
     "device.unavailable": "not answering",
-    "button.pressed": "pressed"
+    "button.pressed": "pressed",
+    "person.arrived": "came home",
+    "person.left": "left"
   },
   "all_off": "Turn off all the lights",
   "room_auto": "The room the home says",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer} took too long to answer. Try again in a moment.",
     "not_allowed": "This device may only look at the home, not change anything. {peer} decides that.",
     "the_house": "The house"
+  },
+  "people": {
+    "home": "Home",
+    "away": "Away"
+  },
+  "car": {
+    "charging": "charging",
+    "plugged": "plugged in"
   }
 }

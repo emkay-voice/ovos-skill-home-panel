@@ -27,6 +27,31 @@
     },
     {
       "type": "list",
+      "style": "tiles",
+      "each": "{{p6.people}}",
+      "if": "{{p6.people}}",
+      "item": {
+        "title": "{{.name}}",
+        "subtitle": "{{.text}}",
+        "on": "{{.home}}"
+      }
+    },
+    {
+      "type": "list",
+      "style": "gauges",
+      "each": "{{p6.gauges}}",
+      "if": "{{p6.gauges}}",
+      "item": {
+        "value": "{{.value}}",
+        "min": "{{.min}}",
+        "max": "{{.max}}",
+        "title": "{{.text}}",
+        "label": "{{.name}}",
+        "subtitle": "{{.sub}}"
+      }
+    },
+    {
+      "type": "list",
       "style": "grid",
       "each": "{{p6.tiles}}",
       "if": "{{p6.tiles}}",

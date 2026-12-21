@@ -3,14 +3,34 @@
   "id": "home-panel",
   "title": "homepanel.title",
   "group": "home",
-  "groups": [{"id": "home", "title": {"key": "nav.group.home", "label": "Home"}, "order": 9, "level": "everyday"}],
+  "groups": [
+    {
+      "id": "home",
+      "title": {
+        "key": "nav.group.home",
+        "label": "Home"
+      },
+      "order": 9,
+      "level": "everyday"
+    }
+  ],
   "icon": "controlpanel.svg",
   "bus": "ovos.homepanel.",
   "blocks": [
-    {"type": "text", "text": "homepanel.intro"},
-    {"type": "actions", "actions": [
-      {"label": "homepanel.show_now", "send": "ovos.homepanel.show", "done": "homepanel.shown"}
-    ]},
+    {
+      "type": "text",
+      "text": "homepanel.intro"
+    },
+    {
+      "type": "actions",
+      "actions": [
+        {
+          "label": "homepanel.show_now",
+          "send": "ovos.homepanel.show",
+          "done": "homepanel.shown"
+        }
+      ]
+    },
     {
       "type": "list",
       "heading": "homepanel.now",
@@ -24,15 +44,95 @@
     {
       "type": "form",
       "heading": "homepanel.rules",
-      "save": {"settings": true},
+      "save": {
+        "settings": true
+      },
       "fields": [
-        {"name": "now_long_on", "label": "homepanel.now_long_on", "type": "checkbox", "default": true},
-        {"name": "long_on_hours", "label": "homepanel.long_on_hours", "type": "slider", "default": 3, "min": 1, "max": 24, "step": 1},
-        {"name": "now_open", "label": "homepanel.now_open", "type": "checkbox", "default": true},
-        {"name": "now_habits", "label": "homepanel.now_habits", "type": "checkbox", "default": true, "hint": "homepanel.habit_hint"},
-        {"name": "habit_days", "label": "homepanel.habit_days", "type": "slider", "default": 3, "min": 1, "max": 14, "step": 1},
-        {"name": "now_events", "label": "homepanel.now_events", "type": "checkbox", "default": true},
-        {"name": "events_minutes", "label": "homepanel.events_minutes", "type": "slider", "default": 30, "min": 5, "max": 180, "step": 5}
+        {
+          "name": "now_long_on",
+          "label": "homepanel.now_long_on",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "long_on_hours",
+          "label": "homepanel.long_on_hours",
+          "type": "slider",
+          "default": 3,
+          "min": 1,
+          "max": 24,
+          "step": 1
+        },
+        {
+          "name": "now_open",
+          "label": "homepanel.now_open",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "now_habits",
+          "label": "homepanel.now_habits",
+          "type": "checkbox",
+          "default": true,
+          "hint": "homepanel.habit_hint"
+        },
+        {
+          "name": "habit_days",
+          "label": "homepanel.habit_days",
+          "type": "slider",
+          "default": 3,
+          "min": 1,
+          "max": 14,
+          "step": 1
+        },
+        {
+          "name": "now_events",
+          "label": "homepanel.now_events",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "events_minutes",
+          "label": "homepanel.events_minutes",
+          "type": "slider",
+          "default": 30,
+          "min": 5,
+          "max": 180,
+          "step": 5
+        },
+        {
+          "name": "now_people",
+          "label": "homepanel.now_people",
+          "type": "checkbox",
+          "default": true,
+          "hint": "homepanel.people_hint"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "heading": "homepanel.gauges",
+      "text": "{text}",
+      "query": "ovos.homepanel.gauges",
+      "key": "key",
+      "title": "{name}",
+      "empty": "homepanel.no_gauges",
+      "split": {
+        "by": "on",
+        "true": "homepanel.gauge_yes",
+        "false": "homepanel.gauge_no"
+      },
+      "actions": [
+        {
+          "label": "homepanel.gauge_on",
+          "send": "ovos.homepanel.gauge_on",
+          "when": "!on"
+        },
+        {
+          "label": "homepanel.gauge_off",
+          "send": "ovos.homepanel.gauge_off",
+          "when": "on"
+        }
       ]
     },
     {
@@ -44,26 +144,120 @@
       "text": "{room} · {state}",
       "empty": "homepanel.no_things",
       "search": true,
-      "filter": {"by": "room", "label": "homepanel.room"},
-      "split": {"by": "pinned", "true": "homepanel.pinned_yes", "false": "homepanel.pinned_no"},
+      "filter": {
+        "by": "room",
+        "label": "homepanel.room"
+      },
+      "split": {
+        "by": "pinned",
+        "true": "homepanel.pinned_yes",
+        "false": "homepanel.pinned_no"
+      },
       "actions": [
-        {"label": "homepanel.toggle", "send": "ovos.homepanel.toggle", "when": "can"},
-        {"label": "homepanel.pin", "send": "ovos.homepanel.pin", "when": "!pinned"},
-        {"label": "homepanel.unpin", "send": "ovos.homepanel.unpin", "when": "pinned"}
+        {
+          "label": "homepanel.toggle",
+          "send": "ovos.homepanel.toggle",
+          "when": "can"
+        },
+        {
+          "label": "homepanel.pin",
+          "send": "ovos.homepanel.pin",
+          "when": "!pinned"
+        },
+        {
+          "label": "homepanel.unpin",
+          "send": "ovos.homepanel.unpin",
+          "when": "pinned"
+        }
       ]
     },
-    {"type": "actions", "actions": [
-      {"label": "homepanel.forget", "send": "ovos.homepanel.forget", "confirm": "homepanel.forget_confirm", "done": "homepanel.forgotten"}
-    ]},
+    {
+      "type": "actions",
+      "actions": [
+        {
+          "label": "homepanel.forget",
+          "send": "ovos.homepanel.forget",
+          "confirm": "homepanel.forget_confirm",
+          "done": "homepanel.forgotten"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "heading": "homepanel.pages",
+      "text": "homepanel.pages_intro",
+      "save": {
+        "settings": true
+      },
+      "fields": [
+        {
+          "name": "page_now",
+          "label": "homepanel.page_now",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "page_scenes",
+          "label": "homepanel.page_scenes",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "page_heat",
+          "label": "homepanel.page_heat",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "page_rooms",
+          "label": "homepanel.page_rooms",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "page_all",
+          "label": "homepanel.page_all",
+          "type": "checkbox",
+          "default": true
+        }
+      ]
+    },
     {
       "type": "form",
       "heading": "homepanel.screen",
-      "save": {"settings": true},
+      "save": {
+        "settings": true
+      },
       "fields": [
-        {"name": "room", "label": "homepanel.room_setting", "type": "select", "default": "", "hint": "homepanel.room_hint",
-         "options_from": {"query": "ovos.homepanel.rooms", "items": "items", "value": "id", "label": "name"}},
-        {"name": "screensaver", "label": "homepanel.screensaver", "type": "checkbox", "default": false, "hint": "homepanel.screensaver_hint"},
-        {"name": "idle_minutes", "label": "homepanel.idle_minutes", "type": "slider", "default": 5, "min": 1, "max": 60, "step": 1}
+        {
+          "name": "room",
+          "label": "homepanel.room_setting",
+          "type": "select",
+          "default": "",
+          "hint": "homepanel.room_hint",
+          "options_from": {
+            "query": "ovos.homepanel.rooms",
+            "items": "items",
+            "value": "id",
+            "label": "name"
+          }
+        },
+        {
+          "name": "screensaver",
+          "label": "homepanel.screensaver",
+          "type": "checkbox",
+          "default": false,
+          "hint": "homepanel.screensaver_hint"
+        },
+        {
+          "name": "idle_minutes",
+          "label": "homepanel.idle_minutes",
+          "type": "slider",
+          "default": 5,
+          "min": 1,
+          "max": 60,
+          "step": 1
+        }
       ]
     }
   ]

@@ -14,6 +14,8 @@ emits:
       target: '{devices: [id]} or {all: true, kind: "light"}'
       set: '{on}, {position} or {target_temperature}'
     example: '{"target": {"devices": ["dirigera:1a2b3c"]}, "set": {"on": false}}'
+  ovos.netscan.presence.get:
+    when: Right now is drawn, at most once a minute – who is home, by the house's network scanner (asked; nothing when there is no scanner)
   ovos.home.scene.activate:
     when: a scene is tapped
     data:
@@ -21,7 +23,7 @@ emits:
   ovos.homepanel.shown:
     when: the house's buttons were put on the screen
     data:
-      pages: the pages' ids, in order (a room's id, now, scenes, all, pick)
+      pages: the pages' ids, in order (a room's id, now, scenes, heat, all, pick)
       asked: true when asked for, false when it came as a screensaver
   ovos.homepanel.hidden:
     when: the house's buttons were taken off the screen
@@ -32,7 +34,11 @@ listens:
   ovos.home.updated:
     does: things came, went or were renamed – the home is asked for again
   ovos.home.event:
-    does: kept for a while, for "what just happened" on Right now
+    does: kept for a while, for "what just happened" on Right now (also someone coming home or leaving)
+  ovos.presence.arrived:
+    does: someone came home (the house's scanner) – who is home is asked again
+  ovos.presence.left:
+    does: someone left – who is home is asked again
   ovos.home.set:
     does: 'a thing changed from this device (by voice, ovos-skill-home): counted as a habit of this hour, on the device only'
   ovos-skill-home-panel.emkay-voice.tap:
@@ -93,5 +99,16 @@ listens:
   ovos.homepanel.rooms:
     does: 'control panel: the rooms, for "the room this screen stands in"'
     reply: '{items: [{id, name}]} – the first is "" (the room the home says)'
+  ovos.homepanel.gauges:
+    does: 'control panel: every reading that can be a meter on Right now, and whether it is one'
+    reply: '{items: [{key, name, text, on}]} – key is "<device>|<field>"'
+  ovos.homepanel.gauge_on:
+    does: 'control panel: shows a reading as a meter on Right now'
+    data:
+      key: '"<device>|<field>"'
+  ovos.homepanel.gauge_off:
+    does: 'control panel: takes a meter off Right now'
+    data:
+      key: '"<device>|<field>"'
   ovos.homepanel.show:
     does: 'control panel: puts the house''s buttons on the screen now'

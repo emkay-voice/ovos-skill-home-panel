@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Kom av sig själv som skärmsläckare",
   "homepanel.screensaver_hint": "När det har varit tyst en stund kommer knapparna i stället för en annan skärmsläckare. Av tills du slår på det.",
   "homepanel.idle_minutes": "Tysta minuter innan den kommer",
-  "homepanel.err.no_home": "Hemmet svarar inte."
+  "homepanel.err.no_home": "Hemmet svarar inte.",
+  "homepanel.now_people": "Vem som är hemma (när huset känner minst två)",
+  "homepanel.people_hint": "Från husets nätverksskanner och hemmet (t.ex. personer i Home Assistant). Bara hemma eller borta – aldrig var.",
+  "homepanel.gauges": "Mätare på Just nu",
+  "homepanel.no_gauges": "Hemmet har inga mätare än (temperatur, fukt, CO₂, en bils laddning).",
+  "homepanel.gauge_yes": "Visas som mätare",
+  "homepanel.gauge_no": "Resten",
+  "homepanel.gauge_on": "Visa som mätare",
+  "homepanel.gauge_off": "Ta bort mätaren",
+  "homepanel.pages": "Sidor",
+  "homepanel.pages_intro": "Stäng av sidorna du inte använder. Rummet skärmen står i finns alltid.",
+  "homepanel.page_now": "Just nu",
+  "homepanel.page_scenes": "Scener",
+  "homepanel.page_heat": "Värme (med minst två termostater)",
+  "homepanel.page_rooms": "De andra rummen",
+  "homepanel.page_all": "Hela huset"
 }

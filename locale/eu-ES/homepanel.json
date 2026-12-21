@@ -3,7 +3,8 @@
     "now": "Orain",
     "scenes": "Eszenak",
     "all": "Etxe osoa",
-    "pick": "Zein gelatan nago?"
+    "pick": "Zein gelatan nago?",
+    "heat": "Berogailua"
   },
   "notes": {
     "pick": "Ukitu pantaila hau dagoen gela – gogoratuko da.",
@@ -32,7 +33,9 @@
     "smoke.detected": "kea!",
     "battery.low": "bateria gutxi",
     "device.unavailable": "ez du erantzuten",
-    "button.pressed": "sakatu da"
+    "button.pressed": "sakatu da",
+    "person.arrived": "etxera iritsi da",
+    "person.left": "joan da"
   },
   "all_off": "Itzali argi guztiak",
   "room_auto": "Etxeak dioen gela",
@@ -45,5 +48,13 @@
     "peer_timeout": "{peer}k gehiegi behar izan du erantzuteko. Saiatu berriro une batean.",
     "not_allowed": "Gailu honek etxea begiratu besterik ezin du egin, ez aldatu. {peer}k erabakitzen du.",
     "the_house": "Etxea"
+  },
+  "people": {
+    "home": "Etxean",
+    "away": "Kanpoan"
+  },
+  "car": {
+    "charging": "kargatzen",
+    "plugged": "entxufatuta"
   }
 }

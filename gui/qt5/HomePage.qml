@@ -77,6 +77,94 @@ Mycroft.Delegate {
                 wrapMode: Text.WordWrap
             }
 
+            // who is home ("Right now"): lit when home
+            Flow {
+                Layout.fillWidth: true
+                visible: (page.people || []).length > 0
+                spacing: 12
+                Repeater {
+                    model: page.people || []
+                    delegate: Rectangle {
+                        width: Math.max(120, personName.implicitWidth + 28)
+                        height: 64
+                        radius: 14
+                        color: modelData.home ? "#22a7f0" : "#141b24"
+                        border.color: "#2c3846"
+                        Column {
+                            anchors.centerIn: parent
+                            Label {
+                                id: personName
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.name
+                                color: "white"
+                                font.pixelSize: 20
+                                font.bold: true
+                            }
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.text
+                                color: modelData.home ? "white" : "#c7d0dc"
+                                font.pixelSize: 14
+                            }
+                        }
+                    }
+                }
+            }
+
+            // meters: a temperature, a car's charge – the reading, a bar from min to max, the name
+            Flow {
+                Layout.fillWidth: true
+                visible: (page.gauges || []).length > 0
+                spacing: 12
+                Repeater {
+                    model: page.gauges || []
+                    delegate: Rectangle {
+                        width: 200
+                        height: 118
+                        radius: 14
+                        color: "#141b24"
+                        border.color: "#2c3846"
+                        Column {
+                            anchors.centerIn: parent
+                            spacing: 6
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.text
+                                color: "white"
+                                font.pixelSize: 28
+                                font.bold: true
+                            }
+                            Rectangle {
+                                width: 160
+                                height: 10
+                                radius: 5
+                                color: "#2c3846"
+                                Rectangle {
+                                    height: parent.height
+                                    radius: 5
+                                    color: "#22a7f0"
+                                    width: parent.width * Math.max(0, Math.min(1, (modelData.value - modelData.min)
+                                                                               / Math.max(1, modelData.max - modelData.min)))
+                                }
+                            }
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.name
+                                color: "#c7d0dc"
+                                font.pixelSize: 15
+                            }
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                visible: !!modelData.sub
+                                text: modelData.sub || ""
+                                color: "#8a96a6"
+                                font.pixelSize: 13
+                            }
+                        }
+                    }
+                }
+            }
+
             // what is tapped: lit when on
             GridLayout {
                 Layout.fillWidth: true

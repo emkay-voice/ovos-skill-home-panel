@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-home-panel"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "OVOS skill: the home's buttons on the screen - the room you are in first, then Right now, the scenes, the other rooms and the whole house, swiped; tap to turn things on and off. Can be a screensaver. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}

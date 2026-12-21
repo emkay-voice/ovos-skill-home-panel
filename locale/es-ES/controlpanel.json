@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Venir solo como salvapantallas",
   "homepanel.screensaver_hint": "Cuando lleva un rato en silencio, los botones vienen en lugar de otro salvapantallas. Desactivado hasta que lo actives.",
   "homepanel.idle_minutes": "Minutos de silencio antes de que vengan",
-  "homepanel.err.no_home": "La casa no responde."
+  "homepanel.err.no_home": "La casa no responde.",
+  "homepanel.now_people": "Quién está en casa (cuando la casa conoce al menos a dos)",
+  "homepanel.people_hint": "Del escáner de red de la casa y del hogar (p. ej. personas de Home Assistant). Solo en casa o fuera, nunca dónde.",
+  "homepanel.gauges": "Indicadores en Ahora",
+  "homepanel.no_gauges": "El hogar aún no tiene medidas (temperatura, humedad, CO₂, carga de un coche).",
+  "homepanel.gauge_yes": "Mostrado como indicador",
+  "homepanel.gauge_no": "El resto",
+  "homepanel.gauge_on": "Mostrar como indicador",
+  "homepanel.gauge_off": "Quitar el indicador",
+  "homepanel.pages": "Páginas",
+  "homepanel.pages_intro": "Desactiva las páginas que no uses. La habitación de la pantalla siempre está.",
+  "homepanel.page_now": "Ahora",
+  "homepanel.page_scenes": "Escenas",
+  "homepanel.page_heat": "Calefacción (con dos o más termostatos)",
+  "homepanel.page_rooms": "Las otras habitaciones",
+  "homepanel.page_all": "Toda la casa"
 }

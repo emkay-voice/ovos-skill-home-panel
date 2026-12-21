@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Vir só como protector de pantalla",
   "homepanel.screensaver_hint": "Cando leva un anaco en silencio, os botóns veñen no canto doutro protector de pantalla. Desactivado ata que o actives.",
   "homepanel.idle_minutes": "Minutos de silencio antes de que veñan",
-  "homepanel.err.no_home": "A casa non responde."
+  "homepanel.err.no_home": "A casa non responde.",
+  "homepanel.now_people": "Quen está na casa (cando a casa coñece polo menos dous)",
+  "homepanel.people_hint": "Do escáner de rede da casa e do fogar (p. ex. persoas de Home Assistant). Só na casa ou fóra, nunca onde.",
+  "homepanel.gauges": "Indicadores en Agora",
+  "homepanel.no_gauges": "O fogar aínda non ten medidas (temperatura, humidade, CO₂, carga dun coche).",
+  "homepanel.gauge_yes": "Amosado como indicador",
+  "homepanel.gauge_no": "O resto",
+  "homepanel.gauge_on": "Amosar como indicador",
+  "homepanel.gauge_off": "Quitar o indicador",
+  "homepanel.pages": "Páxinas",
+  "homepanel.pages_intro": "Desactiva as páxinas que non uses. A habitación da pantalla sempre está.",
+  "homepanel.page_now": "Agora",
+  "homepanel.page_scenes": "Escenas",
+  "homepanel.page_heat": "Calefacción (con dous termóstatos ou máis)",
+  "homepanel.page_rooms": "As outras habitacións",
+  "homepanel.page_all": "Toda a casa"
 }

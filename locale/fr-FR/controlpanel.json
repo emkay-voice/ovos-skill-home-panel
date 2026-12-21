@@ -31,5 +31,20 @@
   "homepanel.screensaver": "Venir tout seul comme économiseur d'écran",
   "homepanel.screensaver_hint": "Après un moment de calme, les boutons viennent à la place d'un autre économiseur d'écran. Désactivé tant que tu ne l'actives pas.",
   "homepanel.idle_minutes": "Minutes de calme avant qu'ils viennent",
-  "homepanel.err.no_home": "La maison ne répond pas."
+  "homepanel.err.no_home": "La maison ne répond pas.",
+  "homepanel.now_people": "Qui est à la maison (quand la maison en connaît au moins deux)",
+  "homepanel.people_hint": "Du scanner réseau de la maison et du logement (p. ex. les personnes de Home Assistant). Seulement présent ou absent – jamais où.",
+  "homepanel.gauges": "Jauges sur En ce moment",
+  "homepanel.no_gauges": "Le logement n'a pas encore de mesures (température, humidité, CO₂, charge d'une voiture).",
+  "homepanel.gauge_yes": "Affiché en jauge",
+  "homepanel.gauge_no": "Le reste",
+  "homepanel.gauge_on": "Afficher en jauge",
+  "homepanel.gauge_off": "Retirer la jauge",
+  "homepanel.pages": "Pages",
+  "homepanel.pages_intro": "Désactivez les pages que vous n'utilisez pas. La pièce de l'écran est toujours là.",
+  "homepanel.page_now": "En ce moment",
+  "homepanel.page_scenes": "Scènes",
+  "homepanel.page_heat": "Chauffage (avec deux thermostats ou plus)",
+  "homepanel.page_rooms": "Les autres pièces",
+  "homepanel.page_all": "Toute la maison"
 }
