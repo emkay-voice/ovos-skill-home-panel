@@ -221,8 +221,8 @@ def gauge_options(home: dict, words: dict) -> list:
             fields += [f for f in ("temperature", "humidity", "co2", "price") if f in have]
         if "battery" in have and is_car(dev):
             fields.append("battery")
-        if "power" in have and dev.get("kind") == "sensor" and not dev.get("room"):
-            fields.append("power")                 # the house's own use (a meter in no room), not a lamp's
+        if "power" in have and dev.get("kind") == "sensor":
+            fields.append("power")
         for field in fields:
             value = state.get(field)
             if value is None:
@@ -275,8 +275,12 @@ def default_gauges(options: list, home: dict) -> list:
         dev = devices.get(g["id"], {})
         if dev.get("kind") == "weather":
             return 0 if g["field"] == "temperature" else None
-        if g["field"] in ("battery", "price", "power"):
-            return {"battery": 1, "price": 2, "power": 3}[g["field"]]
+        if g["field"] == "power":
+            # the house's own use: a meter in no room, or one that also counts the energy (an electricity
+            # meter, wherever the hub put it) – not a lamp's plug
+            return 3 if not dev.get("room") or "energy" in caps(dev) else None
+        if g["field"] in ("battery", "price"):
+            return {"battery": 1, "price": 2}[g["field"]]
         if g["field"] == "temperature" and not dev.get("room"):
             return 4
         return None
