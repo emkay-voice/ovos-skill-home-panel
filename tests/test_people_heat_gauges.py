@@ -135,3 +135,13 @@ def test_the_plants_page_can_be_turned_off(home, da):
     home = add_more(home)
     assert "plants" in [p["id"] for p in panel.pages(home, "home:kitchen", da)]
     assert "plants" not in [p["id"] for p in panel.pages(home, "home:kitchen", da, None, {"page_plants": False})]
+
+
+def test_the_house_s_meter_in_a_room_is_still_the_house_s(home, da):
+    home["devices"].append({"id": "demo:ams", "name": "Strøm", "room": "home:kitchen", "kind": "sensor",
+                            "capabilities": {"power": {}, "energy": {}}, "state": {"power": 371, "energy": 8.97}})
+    home["devices"].append({"id": "demo:lamp-w", "name": "Bordlamper", "room": "home:kitchen", "kind": "sensor",
+                            "capabilities": {"power": {}}, "state": {"power": 6.9}})
+    keys = [g["key"] for g in now(home, da)["gauges"]]
+    assert keys == ["demo:ams|power"]
+    assert "demo:lamp-w|power" in {g["key"] for g in panel.gauge_options(home, da)}   # can be chosen
