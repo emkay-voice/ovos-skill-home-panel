@@ -256,3 +256,10 @@ def test_taken_out_the_button_goes(skill):
     skill.handle_available_get(Message("ovos.homepanel.available.get", {}))
     skill.shutdown()
     assert [m.data for m in skill.emitted if m.msg_type == "ovos.homepanel.available"][-1] == {"available": False}
+
+
+def test_a_screen_s_button_takes_them_away_again(skill):
+    skill.handle_show(Message("intent", {}))
+    skill.handle_panel_hide(Message("ovos.homepanel.hide", {}))
+    assert skill.released == 1 and skill._shown is None
+    assert skill.emitted[-1].msg_type == "ovos.homepanel.hidden"

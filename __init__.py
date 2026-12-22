@@ -131,7 +131,8 @@ class HomePanelSkill(OVOSSkill):
                                   ("rooms", self.handle_panel_rooms), ("show", self.handle_panel_show),
                                   ("gauges", self.handle_panel_gauges), ("gauge_on", self.handle_panel_gauge_on),
                                   ("gauge_off", self.handle_panel_gauge_off),
-                                  ("available.get", self.handle_available_get)):
+                                  ("available.get", self.handle_available_get),
+                                  ("hide", self.handle_panel_hide)):
             self.add_event(BUS + msg_type, handler)
         self.settings_change_callback = self._settings_changed
         self._later(CHECK_SECONDS, self._check)
@@ -158,6 +159,10 @@ class HomePanelSkill(OVOSSkill):
         if available != self._available:
             self._available = available
             self.bus.emit(Message(BUS + "available", {"available": available}))
+
+    def handle_panel_hide(self, message):
+        """Off the screen again – a screen's button for the house's buttons, tapped while they are shown."""
+        self._hide()
 
     def handle_available_get(self, message):
         home = self._get_home()
