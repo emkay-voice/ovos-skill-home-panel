@@ -5,7 +5,8 @@
     "all": "Hele huis",
     "pick": "In welke kamer sta ik?",
     "heat": "Verwarming",
-    "plants": "Planten"
+    "plants": "Planten",
+    "more": "Meer"
   },
   "notes": {
     "pick": "Tik op de kamer waar dit scherm staat – het wordt onthouden.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "per kWh"
+  },
+  "more": {
+    "on": "{n} aan"
   }
 }

@@ -90,6 +90,20 @@ def test_a_tab_and_a_swipe(skill):
     assert skill._index == 1
 
 
+def test_a_room_from_more_and_back_with_the_pin(skill):
+    skill.handle_show(Message("intent", {}))
+    skill.handle_view(Message(f"{skill.skill_id}.view", {"page": "home:living-room"}))
+    assert skill.gui["p0"]["id"] == "home:living-room" and skill.shown[-1][1] == 0
+    assert skill.gui["p0"]["tabs"][0]["index"] == -1
+    skill.handle_go(Message(f"{skill.skill_id}.go", {"index": -1}))
+    assert skill.gui["p0"]["id"] == "home:kitchen"
+    # next time the screen shows them, the room here is first again
+    skill.handle_view(Message(f"{skill.skill_id}.view", {"page": "home:living-room"}))
+    skill._hide()
+    skill.handle_show(Message("intent", {}))
+    assert skill.gui["p0"]["id"] == "home:kitchen"
+
+
 def test_the_pages_follow_the_house(skill):
     skill.handle_show(Message("intent", {}))
     shows = len(skill.shown)

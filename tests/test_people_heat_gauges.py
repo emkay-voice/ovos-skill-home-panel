@@ -85,8 +85,9 @@ def test_the_heat_page_with_two_thermostats(home, da):
 
 def test_pages_turned_off(home, da):
     home = add_house(home)
-    ids = [p["id"] for p in panel.pages(home, "home:kitchen", da, now(home, da))]
-    assert ids[:4] == ["home:kitchen", "now", "scenes", "heat"] and ids[-1] == "all"
+    pages = panel.pages(home, "home:kitchen", da, now(home, da))
+    assert [p["id"] for p in pages] == ["home:kitchen", "now", "scenes", "more"]
+    assert "heat" in [p["id"] for p in pages[-1]["places"]]
     off = {"page_now": False, "page_scenes": False, "page_heat": False, "page_rooms": False, "page_all": False}
     assert [p["id"] for p in panel.pages(home, "home:kitchen", da, now(home, da), off)] == ["home:kitchen"]
     # nothing else on: still one page to show
@@ -133,8 +134,9 @@ def test_a_thirsty_plant_is_a_line_on_right_now(home, da):
 
 def test_the_plants_page_can_be_turned_off(home, da):
     home = add_more(home)
-    assert "plants" in [p["id"] for p in panel.pages(home, "home:kitchen", da)]
-    assert "plants" not in [p["id"] for p in panel.pages(home, "home:kitchen", da, None, {"page_plants": False})]
+    places = lambda settings=None: [p["id"] for p in panel.pages(home, "home:kitchen", da, None, settings)[-1]["places"]]
+    assert "plants" in places()
+    assert "plants" not in places({"page_plants": False})
 
 
 def test_the_house_s_meter_in_a_room_is_still_the_house_s(home, da):

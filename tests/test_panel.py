@@ -13,24 +13,48 @@ def by_id(pages):
     return {p["id"]: p for p in pages}
 
 
-def test_the_pages_in_the_order_they_are_swiped(home, da):
+def test_few_pages_to_swipe_and_the_rest_on_more(home, da):
     now = {"kind": "now", "id": "now", "title": "Lige nu", "tab": "Lige nu", "tiles": [], "heat": [],
            "readings": [{"value": "Åben", "name": "Hoveddør"}], "rooms": [], "note": "", "all_off": ""}
     pages = panel.pages(home, "home:kitchen", da, now)
-    assert [p["id"] for p in pages] == ["home:kitchen", "now", "scenes", "home:bedroom", "home:living-room", "all"]
-    assert pages[0]["kind"] == "here" and pages[0]["tab"] == "📍 Køkken"
+    assert [p["id"] for p in pages] == ["home:kitchen", "now", "scenes", "more"]
+    assert pages[0]["kind"] == "here" and pages[0]["tab"] == "📌 Køkken"
+    assert pages[-1]["tab"] == "Mere ▾"
     # every page has every tab, its own lit
     for i, page in enumerate(pages):
         assert [t["index"] for t in page["tabs"]] == list(range(len(pages)))
         assert [t["current"] for t in page["tabs"]] == [j == i for j in range(len(pages))]
-    # a room with nothing in it is left out
-    assert "home:attic" not in by_id(pages)
+    # "More": the room here first (📌, lit), the other rooms with something in them, then the whole house
+    places = pages[-1]["places"]
+    assert [p["id"] for p in places] == ["home:kitchen", "home:bedroom", "home:living-room", "all"]
+    assert places[0]["name"] == "📌 Køkken" and places[0]["on"]
+    assert "home:attic" not in [p["id"] for p in places]
+
+
+def test_a_room_chosen_on_more_comes_first_with_a_way_back(home, da):
+    pages = panel.pages(home, "home:kitchen", da, None, None, viewing="home:living-room")
+    assert [p["id"] for p in pages] == ["home:living-room", "scenes", "more"]
+    tabs = pages[0]["tabs"]
+    assert tabs[0] == {"index": -1, "name": "📌", "current": False}
+    assert [t["name"] for t in tabs[1:]] == ["Stue", "Scener", "Mere ▾"] and tabs[1]["current"]
+    assert [p["id"] for p in pages[-1]["places"] if p["on"]] == ["home:living-room"]
+    # the whole house, or a page that isn't there (any more), the same way
+    assert panel.pages(home, "home:kitchen", da, None, None, viewing="all")[0]["id"] == "all"
+    assert panel.pages(home, "home:kitchen", da, None, None, viewing="nowhere")[0]["id"] == "home:kitchen"
+
+
+def test_more_counts_what_is_on(home, da):
+    home["devices"].append({"id": "demo:x", "name": "Lampe", "room": "home:bedroom", "kind": "light",
+                            "capabilities": {"on_off": {}}, "state": {"on": True}})
+    places = {p["id"]: p for p in panel.pages(home, "home:kitchen", da)[-1]["places"]}
+    assert places["home:bedroom"]["sub"].startswith(str(panel.lit(home, "home:bedroom")))
+    assert places["home:bedroom"]["sub"].endswith("tændt")
 
 
 def test_no_now_and_no_scenes_leave_their_pages_out(home, words):
     home["scenes"] = []
     pages = panel.pages(home, "home:kitchen", words, None)
-    assert [p["kind"] for p in pages] == ["here", "room", "room", "all"]
+    assert [p["kind"] for p in pages] == ["here", "more"]
 
 
 def test_a_device_whose_room_is_not_known_asks(home, words):
@@ -38,17 +62,18 @@ def test_a_device_whose_room_is_not_known_asks(home, words):
     assert pages[0]["kind"] == "pick"
     assert pages[0]["note"] == words["notes"]["pick"]
     assert [r["name"] for r in pages[0]["rooms"]] == ["Køkken", "Loft", "Soveværelse", "Stue"]
-    # no room is "here": the kitchen gets a page like the others
-    assert "home:kitchen" in by_id(pages)
+    # no room is "here": the kitchen is on "More" like the others
+    assert "home:kitchen" in [p["id"] for p in pages[-1]["places"]]
 
 
-def test_no_more_pages_than_the_screen_has_files(home, words):
+def test_never_more_pages_than_the_screen_has_files(home, words):
     home["rooms"] += [{"id": f"home:r{i}", "name": f"Rum {i:02}"} for i in range(30)]
     home["devices"] += [{"id": f"demo:l{i}", "name": "Lampe", "room": f"home:r{i}", "kind": "light",
                          "capabilities": {"on_off": {}}, "state": {"on": False}} for i in range(30)]
-    pages = panel.pages(home, "home:kitchen", words)
+    now = {"kind": "now", "id": "now", "title": "x", "tab": "x"}
+    pages = panel.pages(home, "home:kitchen", words, now)
     assert len(pages) == panel.MAX_PAGES
-    assert pages[-1]["id"] == "all"
+    assert len(pages[-1]["places"]) > 30, "every room is on More"
     assert len(list((ROOT / "gui" / "web").glob("home_*.json"))) == panel.MAX_PAGES
     assert len(list((ROOT / "gui" / "qt5").glob("home_*.qml"))) == panel.MAX_PAGES
 
@@ -213,7 +238,7 @@ def test_the_web_pages_send_what_the_skill_hears():
             for v in node:
                 walk(v)
     walk(load(ROOT / "gui" / "web" / "home_0.json"))
-    assert events == {"go", "tap", "heat", "here", "all_off"}
+    assert events == {"go", "tap", "heat", "here", "view", "all_off"}
     qml = (ROOT / "gui" / "qt5" / "HomePage.qml").read_text()
     for event in events:
         assert f'root.send("{event}"' in qml

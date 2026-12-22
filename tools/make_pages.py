@@ -2,8 +2,8 @@
 
     python tools/make_pages.py
 
-The skill shows its pages as home_0 … home_15 (panel.MAX_PAGES), each reading its
-own part of the skill's data, p0 … p15. Every page looks the same, so the files
+The skill shows its pages as home_0 … home_3 (panel.MAX_PAGES), each reading its
+own part of the skill's data, p0 … p3. Every page looks the same, so the files
 are made here from one description:
 
 * gui/web/home_<n>.json – ovos-gui-web (ovos-page/1, its docs/PAGES.md);
@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_PAGES = 16          # panel.MAX_PAGES – tests/test_panel.py checks they agree
+MAX_PAGES = 4          # panel.MAX_PAGES – tests/test_panel.py checks they agree
 
 
 def web_page(p: str) -> dict:
@@ -22,8 +22,8 @@ def web_page(p: str) -> dict:
         "format": "ovos-page/1",
         "align": "top",
         "children": [
-            # every page's name; tapped to go there (the screen's own swipe and dots do the same)
-            {"type": "list", "style": "tiles", "each": f"{{{{{p}.tabs}}}}",
+            # the few pages' names, in one line; tapped to go there (the screen's own swipe does the same)
+            {"type": "list", "style": "tabs", "each": f"{{{{{p}.tabs}}}}",
              "item": {"title": "{{.name}}", "on": "{{.current}}", "event": "go", "data": {"index": "{{.index}}"}}},
             {"type": "heading", "text": f"{{{{{p}.title}}}}"},
             {"type": "text", "text": f"{{{{{p}.note}}}}", "muted": True, "if": f"{{{{{p}.note}}}}"},
@@ -45,6 +45,10 @@ def web_page(p: str) -> dict:
             # what is only read
             {"type": "list", "style": "tiles", "each": f"{{{{{p}.readings}}}}", "if": f"{{{{{p}.readings}}}}",
              "item": {"title": "{{.value}}", "subtitle": "{{.name}}"}},
+            # "More": every room and page, tapped to open it in the first place
+            {"type": "list", "style": "tiles", "each": f"{{{{{p}.places}}}}", "if": f"{{{{{p}.places}}}}",
+             "item": {"title": "{{.name}}", "subtitle": "{{.sub}}", "on": "{{.on}}", "event": "view",
+                      "data": {"page": "{{.id}}"}}},
             # "which room am I in?"
             {"type": "list", "style": "grid", "each": f"{{{{{p}.rooms}}}}", "if": f"{{{{{p}.rooms}}}}",
              "item": {"title": "{{.name}}", "event": "here", "data": {"room": "{{.id}}"}}},

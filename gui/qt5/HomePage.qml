@@ -298,6 +298,46 @@ Mycroft.Delegate {
                 }
             }
 
+            // "More": every room and page, tapped to open it in the first place
+            GridLayout {
+                Layout.fillWidth: true
+                visible: (page.places || []).length > 0
+                columns: Math.max(2, Math.floor(column.width / 220))
+                columnSpacing: 12
+                rowSpacing: 12
+                Repeater {
+                    model: page.places || []
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 88
+                        radius: 16
+                        color: modelData.on ? "#1478c8" : "#141b24"
+                        border.color: "#2c3846"
+                        Column {
+                            anchors.centerIn: parent
+                            spacing: 4
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.name
+                                color: "white"
+                                font.pixelSize: 22
+                            }
+                            Label {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                visible: !!modelData.sub
+                                text: modelData.sub || ""
+                                color: "#c7d0dc"
+                                font.pixelSize: 16
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("view", {"page": modelData.id})
+                        }
+                    }
+                }
+            }
+
             // "which room am I in?"
             GridLayout {
                 Layout.fillWidth: true

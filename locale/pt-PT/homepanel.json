@@ -5,7 +5,8 @@
     "all": "Casa toda",
     "pick": "Em que divisão estou?",
     "heat": "Aquecimento",
-    "plants": "Plantas"
+    "plants": "Plantas",
+    "more": "Mais"
   },
   "notes": {
     "pick": "Toca na divisão onde está este ecrã – fica guardado.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "por kWh"
+  },
+  "more": {
+    "on": "{n} ligados"
   }
 }

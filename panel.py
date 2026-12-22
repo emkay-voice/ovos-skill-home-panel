@@ -6,14 +6,15 @@ pages and the rules of "Right now" are tested on their own.
 
 A page is a dict the screen draws (gui/web/home_<n>.json, gui/qt5/home_<n>.qml):
 
-    {"kind", "id", "title", "tab", "note", "tiles", "heat", "readings", "rooms", "all_off", "tabs"}
+    {"kind", "id", "title", "tab", "note", "tiles", "heat", "readings", "rooms", "places", "all_off", "tabs"}
 
 * ``tiles``: things to tap – a light, a plug, a blind, a scene – lit when on, with the icon Home
   Assistant shows for it (Material Design Icons, mdi.py) and an emoji for a screen that can't draw it;
 * ``heat``: − and + for each thing with a target temperature;
 * ``readings``: what can only be read – temperatures, a door that is open;
 * ``rooms``: only on the page that asks which room the device stands in;
-* ``tabs``: every page's name, the current one lit – tapped to go there.
+* ``places``: only on "More" – every room and page, tapped to open it in the first place;
+* ``tabs``: every page's name, the current one lit – tapped to go there (index -1: back to the room here).
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ from typing import Optional
 from .mdi import PATHS as MDI
 
 #: no more pages than this (the screen has a file for each)
-MAX_PAGES = 16
+MAX_PAGES = 4
 #: no more on "Right now" than this
 NOW_TILES = 9
 NOW_READINGS = 6
@@ -435,7 +436,7 @@ def in_room(home: dict, room_id: str) -> list:
 
 def _page(kind, pid, title, tab, **parts) -> dict:
     page = {"kind": kind, "id": pid, "title": title, "tab": tab, "note": "", "tiles": [], "heat": [],
-            "readings": [], "rooms": [], "all_off": "", "gauges": [], "people": []}
+            "readings": [], "rooms": [], "all_off": "", "gauges": [], "people": [], "places": []}
     page.update(parts)
     return page
 
@@ -489,39 +490,91 @@ def pick_page(home: dict, words: dict) -> dict:
     return _page("pick", "pick", t, t, note=words["notes"]["pick"], rooms=rooms)
 
 
+def lit(home: dict, room_id: Optional[str] = None) -> int:
+    """How many things are on, in a room or the whole house."""
+    return sum(1 for d in home.get("devices") or []
+               if (room_id is None or d.get("room") == room_id) and tappable(d) and is_on(d))
+
+
+def _others(home: dict, here: Optional[str]) -> list:
+    """The rooms with something in them, here first."""
+    used = {d.get("room") for d in home.get("devices") or []} | {s.get("room") for s in home.get("scenes") or []}
+    rooms = sorted((r for r in home.get("rooms") or [] if r["id"] in used or r["id"] == here),
+                   key=lambda r: (r["id"] != here, plain(r.get("name") or "")))
+    return rooms
+
+
+def more_pages(home: dict, here: Optional[str], words: dict, settings: dict) -> dict:
+    """What "More" leads to, page id -> the page: the rooms, heat, plants, the whole house – those the
+    settings haven't turned off."""
+    out = {}
+    if flag(settings, "page_rooms"):
+        for r in _others(home, here):
+            out[r["id"]] = room_page(home, r["id"], words)
+    warm = heat_page(home, words) if flag(settings, "page_heat") else None
+    if warm:
+        out["heat"] = warm
+    green = plants_page(home, words) if flag(settings, "page_plants") else None
+    if green:
+        out["plants"] = green
+    if flag(settings, "page_all"):
+        out["all"] = all_page(home, words)
+    return out
+
+
+def more_page(home: dict, here: Optional[str], words: dict, choices: dict, viewing: Optional[str]) -> dict:
+    """ "More": a tile for each room and each page there, to open in the first place."""
+    w = words["pages"]
+    on_text = words.get("more", {}).get("on", "{n} on")
+    places = []
+    for pid, page in choices.items():
+        if page["kind"] == "room":
+            n = lit(home, pid)
+            name = f"📌 {page['title']}" if pid == here else page["title"]
+            places.append({"id": pid, "name": name, "sub": on_text.format(n=n) if n else "",
+                           "on": pid == viewing or (viewing is None and pid == here)})
+        else:
+            n = lit(home) if pid == "all" else 0
+            places.append({"id": pid, "name": page["title"], "sub": on_text.format(n=n) if n else "",
+                           "on": pid == viewing})
+    t = w.get("more", "More")
+    return _page("more", "more", t, f"{t} ▾", places=places)
+
+
 def pages(home: dict, here: Optional[str], words: dict, now: Optional[dict] = None,
-          settings: Optional[dict] = None) -> list:
-    """Every page, in the order they are swiped: here (or "which room?"), right now, scenes, heat, the
-    other rooms, the whole house – those the settings haven't turned off. Each with the tabs of them all."""
+          settings: Optional[dict] = None, viewing: Optional[str] = None) -> list:
+    """The pages swiped between – few, so the tabs stay one line: the room here (📌), or another room or
+    page chosen on "More" in its place; right now; scenes; and "More", where every room, the heat, the
+    plants and the whole house are. Each page carries the tabs; with another room in front, a 📌 tab
+    goes back to the room here."""
     settings = settings or {}
     rooms = {r["id"] for r in home.get("rooms") or []}
+    choices = more_pages(home, here, words, settings)
     out = []
-    if here in rooms:
-        out.append(room_page(home, here, words, kind="here", tab=f"📍 {room_name(home, here)}"))
+    if viewing and viewing != here and viewing in choices:
+        out.append(dict(choices[viewing]))
+    elif here in rooms:
+        viewing = None
+        out.append(room_page(home, here, words, kind="here", tab=f"📌 {room_name(home, here)}"))
     elif rooms:
+        viewing = None
         out.append(pick_page(home, words))
+    else:
+        viewing = None
     if now and flag(settings, "page_now"):
         out.append(now)
     scenes = scenes_page(home, words) if flag(settings, "page_scenes") else None
     if scenes:
         out.append(scenes)
-    warm = heat_page(home, words) if flag(settings, "page_heat") else None
-    if warm:
-        out.append(warm)
-    green = plants_page(home, words) if flag(settings, "page_plants") else None
-    if green:
-        out.append(green)
-    show_all = flag(settings, "page_all")
-    if flag(settings, "page_rooms"):
-        used = {d.get("room") for d in home.get("devices") or []} | {s.get("room") for s in home.get("scenes") or []}
-        others = sorted((r for r in home.get("rooms") or [] if r["id"] != here and r["id"] in used),
-                        key=lambda r: plain(r.get("name") or ""))
-        room_space = MAX_PAGES - len(out) - (1 if show_all else 0)
-        out += [room_page(home, r["id"], words) for r in others[:room_space]]
-    if show_all or not out:
+    if choices:
+        out.append(more_page(home, here, words, choices, viewing))
+    if not out:
         out.append(all_page(home, words))
+    back = viewing is not None and here in rooms
     for i, page in enumerate(out):
-        page["tabs"] = [{"index": j, "name": p["tab"], "current": i == j} for j, p in enumerate(out)]
+        # just the pin: the tabs stay one line on a phone
+        tabs = [{"index": -1, "name": "📌", "current": False}] if back else []
+        page["tabs"] = tabs + [{"index": j, "name": p["tab"], "current": i == j} for j, p in enumerate(out)]
     return out
 
 
