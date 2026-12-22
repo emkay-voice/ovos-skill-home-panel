@@ -119,3 +119,5 @@ listens:
   ovos.homepanel.available.get:
     does: whether there is a home with things to show (a screen asks when it starts)
     reply: '{available: true or false}'
+  ovos.homepanel.hide:
+    does: takes the house's buttons off the screen – a screen's own button for them, tapped while they are shown
