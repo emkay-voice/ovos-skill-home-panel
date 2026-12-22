@@ -236,3 +236,23 @@ def test_who_is_home_comes_from_the_house_s_scanner(skill):
     skill.handle_presence(Message("ovos.presence.arrived", {"name": "Far"}))
     now = next(p for p in skill._pages if p["id"] == "now")
     assert [p["home"] for p in now["people"]] == [True, True]
+
+
+def test_a_screen_is_told_when_there_is_something_to_show(skill):
+    skill.handle_available_get(Message("ovos.homepanel.available.get", {}))
+    said = [m.data for m in skill.emitted if m.msg_type == "ovos.homepanel.available"]
+    assert said == [{"available": True}]
+    assert responses(skill)[-1].data == {"available": True}
+    # asked again: said only when it changes
+    skill.handle_available_get(Message("ovos.homepanel.available.get", {}))
+    assert len([m for m in skill.emitted if m.msg_type == "ovos.homepanel.available"]) == 1
+    # the house took its things away: the button goes
+    skill.home.data["devices"], skill.home.data["scenes"] = [], []
+    skill.handle_home_updated(Message("ovos.home.updated", {}))
+    assert [m.data for m in skill.emitted if m.msg_type == "ovos.homepanel.available"][-1] == {"available": False}
+
+
+def test_taken_out_the_button_goes(skill):
+    skill.handle_available_get(Message("ovos.homepanel.available.get", {}))
+    skill.shutdown()
+    assert [m.data for m in skill.emitted if m.msg_type == "ovos.homepanel.available"][-1] == {"available": False}

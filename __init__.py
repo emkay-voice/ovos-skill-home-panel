@@ -55,6 +55,8 @@ DEFAULTS = {
 }
 #: how often the skill looks whether it is quiet enough, and freshens "Right now" (s)
 CHECK_SECONDS = 20
+#: a while after loading: whether there is a home with things to show, said on the bus
+AVAILABLE_FIRST = 10
 #: how often the house's scanner is asked who is home
 PRESENCE_SECONDS = 60
 #: shown when asked: back to the face after this long without a touch (s)
@@ -92,6 +94,7 @@ class HomePanelSkill(OVOSSkill):
         self._pages = []                         # the pages on the screen now
         self._index = 0                          # the page on the screen now
         self._viewing = None                     # a room or page chosen on "More", in the room here's place
+        self._available = None                   # whether there is a home with things to show (said on the bus)
         self._shown = None                       # "idle" or "asked" while on the screen
         self._touched = 0.0                      # last tap, while asked
         self._quiet_since = time.monotonic()
@@ -127,15 +130,39 @@ class HomePanelSkill(OVOSSkill):
                                   ("now", self.handle_panel_now), ("forget", self.handle_panel_forget),
                                   ("rooms", self.handle_panel_rooms), ("show", self.handle_panel_show),
                                   ("gauges", self.handle_panel_gauges), ("gauge_on", self.handle_panel_gauge_on),
-                                  ("gauge_off", self.handle_panel_gauge_off)):
+                                  ("gauge_off", self.handle_panel_gauge_off),
+                                  ("available.get", self.handle_available_get)):
             self.add_event(BUS + msg_type, handler)
         self.settings_change_callback = self._settings_changed
         self._later(CHECK_SECONDS, self._check)
+        # whether there is something to show: a screen's button for the house's buttons comes and goes by it
+        self._later(AVAILABLE_FIRST, lambda: self._announce(self._get_home()))
 
     def shutdown(self):
         if self._timer:
             self._timer.cancel()
+        if self._available:
+            self.bus.emit(Message(BUS + "available", {"available": False}))   # taken out: the button goes
         super().shutdown()
+
+    # -- there is something to show ------------------------------------------------
+
+    @staticmethod
+    def _has_things(home):
+        return bool(home and (home.get("devices") or home.get("scenes")))
+
+    def _announce(self, home):
+        """Say on the bus when it changes whether there is a home with things to show
+        (ovos.homepanel.available), so a screen can show a button for the house's buttons only then."""
+        available = self._has_things(home)
+        if available != self._available:
+            self._available = available
+            self.bus.emit(Message(BUS + "available", {"available": available}))
+
+    def handle_available_get(self, message):
+        home = self._get_home()
+        self._announce(home)
+        self.bus.emit(message.response({"available": self._has_things(home)}))
 
     # -- settings and texts -------------------------------------------------
 
@@ -183,6 +210,7 @@ class HomePanelSkill(OVOSSkill):
         with self._lock:
             self._home = home
             panel.note_on(self._on_since, home, self._clock())
+        self._announce(home)
         return home
 
     def _here(self, home):
