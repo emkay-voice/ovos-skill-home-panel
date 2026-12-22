@@ -91,6 +91,7 @@ class HomePanelSkill(OVOSSkill):
         self._habits = None                      # read from the skill's folder when first needed
         self._pages = []                         # the pages on the screen now
         self._index = 0                          # the page on the screen now
+        self._viewing = None                     # a room or page chosen on "More", in the room here's place
         self._shown = None                       # "idle" or "asked" while on the screen
         self._touched = 0.0                      # last tap, while asked
         self._quiet_since = time.monotonic()
@@ -117,7 +118,8 @@ class HomePanelSkill(OVOSSkill):
             self.add_event(msg_type, self.handle_presence)
         # a tap on the screen (gui/web/home_<n>.json, gui/qt5/HomePage.qml)
         for event, handler in (("tap", self.handle_tap), ("heat", self.handle_heat), ("go", self.handle_go),
-                               ("here", self.handle_here), ("all_off", self.handle_all_off)):
+                               ("here", self.handle_here), ("view", self.handle_view),
+                               ("all_off", self.handle_all_off)):
             self.add_event(f"{self.skill_id}.{event}", handler)
         # the control panel's page (controlpanel.json)
         for msg_type, handler in (("devices", self.handle_panel_devices), ("pin", self.handle_panel_pin),
@@ -270,7 +272,7 @@ class HomePanelSkill(OVOSSkill):
         settings = dict(self.settings)
         now = panel.now_page(home, words, settings, self._on_since, list(self._events),
                              self._load_habits(), self._now(), self._clock(), self._who_is_home())
-        return panel.pages(home, self._here(home), words, now, settings)
+        return panel.pages(home, self._here(home), words, now, settings, self._viewing)
 
     def _who_is_home(self, fresh=False):
         """The house's network scanner's answer (who is home), asked at most once a minute – or None
@@ -331,6 +333,7 @@ class HomePanelSkill(OVOSSkill):
             if self._shown is None:
                 return
             self._shown = None
+            self._viewing = None                   # next time, the room here first
             self.gui.release()
         self.bus.emit(Message(BUS + "hidden", {}))
 
@@ -404,14 +407,25 @@ class HomePanelSkill(OVOSSkill):
             self._redraw()
 
     def handle_go(self, message):
-        """A tab tapped: that page."""
+        """A tab tapped: that page – or, the 📌 tab (-1), back to the room here."""
         self._touched = self._clock()
         try:
             index = int(message.data.get("index"))
         except (TypeError, ValueError):
             return
-        if 0 <= index < len(self._pages):
+        if index == -1:
+            self._viewing = None
+            self._show(self._shown or "asked")
+        elif 0 <= index < len(self._pages):
             self._show(self._shown or "asked", self._pages[index]["id"])
+
+    def handle_view(self, message):
+        """A room or page tapped on "More": in the first place, in front."""
+        page_id = message.data.get("page")
+        if not page_id:
+            return
+        self._viewing = page_id
+        self._show(self._shown or "asked")
 
     def handle_focus(self, message):
         """The screen turned to another page (a swipe): kept, so a redraw stays there."""
@@ -429,7 +443,8 @@ class HomePanelSkill(OVOSSkill):
             return
         self.settings["room"] = room
         self.settings.store()
-        self._show(self._shown or "asked", room)
+        self._viewing = None
+        self._show(self._shown or "asked")
 
     def handle_all_off(self, message):
         self._touched = self._clock()
@@ -451,7 +466,8 @@ class HomePanelSkill(OVOSSkill):
         room = panel.find_room(home, said)
         if room is None:
             return self._say("no_room", room=said)
-        self._show("asked", room)
+        self._viewing = room
+        self._show("asked")
 
     def can_stop(self, message=None) -> bool:
         return self._shown is not None
@@ -491,11 +507,13 @@ class HomePanelSkill(OVOSSkill):
             self._holding[source] = self._clock() + keep
         self._quiet_since = self._clock()
         self._shown = None                        # it took the screen
+        self._viewing = None
 
     def handle_page_closed(self, message):
         source = message.data.get("skill_id")
         if source == self.skill_id:
             self._shown = None
+            self._viewing = None
             return
         self._holding.pop(source, None)
         self._quiet_since = self._clock()

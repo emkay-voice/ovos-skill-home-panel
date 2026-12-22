@@ -15,16 +15,24 @@ Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
 ## The pages
 
-<img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/docs/screen-room.png" alt="A room's page on a landscape screen: the blind and the floor lamp to tap, − and + for the heat, the door that is open" width="560"> <img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/docs/screen-now.png" alt="Right now on a phone: the lamp you usually turn on now, the light that has been on for four hours, the front door that is open" width="180">
+<img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/docs/screen-room.png" alt="A room's page on a landscape screen: the blind and the floor lamp to tap, − and + for the heat, the door that is open" width="560"> <img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/docs/screen-now.png" alt="Right now on a phone: the lamp you usually turn on now, the light that has been on for four hours, the front door that is open" width="180"> <img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-panel/main/docs/screen-more.png" alt="More on a phone: every room with how many things are on, the room here first with a pin, then the heat and the whole house" width="180">
+
+At the top, one line that never wraps: **📌 the room here · Right now · Scenes · More ▾**. Those few are swiped between; everything else is one tap away on *More*.
 
 | Page | What is on it |
 |---|---|
-| 📍 **Here** | The room this screen stands in: its lights, plugs and blinds to tap, − and + for the heat, and what can only be read (temperatures, a door that is open). |
+| 📌 **Here** | The room this screen stands in: its lights, plugs and blinds to tap, − and + for the heat, and what can only be read (temperatures, a door that is open). A room or page chosen on *More* takes its place, with a 📌 tab back to the room here; the next time the buttons are shown, the room here is first again. |
 | **Right now** | What is worth a look at this moment – see below. Left out when there is nothing. |
 | **Scenes** | The home's scenes, one tap each. Left out when there are none. |
+| **More ▾** | Every room with something in it (the room here first, with 📌), how many things are on in each, and the pages below – tap one to open it in the first place. |
+
+On *More*:
+
+| Page | What is on it |
+|---|---|
+| **The rooms** | One page each, A to Z. A room with nothing in it is left out. |
 | **Heat** | Every thermostat at once: its temperature as a meter, and − and + for each. Only with two or more. |
 | **Plants** | The home's plants, the thirsty ones first, each with its soil as a meter. Only when there are plants. |
-| **The other rooms** | One page each, A to Z. A room with nothing in it is left out. |
 | **Whole house** | Only what is on or open, everywhere – and a button to turn every light off. |
 
 Every page but *Here* can be turned off on the control panel's page.
@@ -90,11 +98,11 @@ on the house and on a device that borrows the house's home
 ([ovos-PHAL-plugin-peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers)). A device that may only look at
 the home sees the buttons and is told so when it taps one.
 
-The pages are `home_0` … `home_15`, one per page, so the screen swipes between them as between any skill's pages:
+The pages are `home_0` … `home_3`, one per page, so the screen swipes between them as between any skill's pages:
 
 | Screen | Draws |
 |---|---|
-| [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web) (Emkay) | [gui/web/home_&lt;n&gt;.json](https://github.com/emkay-voice/ovos-skill-home-panel/blob/main/gui/web/home_0.json) – pages as data (`ovos-page/1`). Swiping between them needs ovos-gui-web 0.2.0a65 or later. |
+| [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web) (Emkay) | [gui/web/home_&lt;n&gt;.json](https://github.com/emkay-voice/ovos-skill-home-panel/blob/main/gui/web/home_0.json) – pages as data (`ovos-page/1`). Swiping between them needs ovos-gui-web 0.2.0a65 or later, the tabs in one line 0.2.0a84. |
 | ovos-shell (Qt) | [gui/qt5/HomePage.qml](https://github.com/emkay-voice/ovos-skill-home-panel/blob/main/gui/qt5/HomePage.qml), through `home_<n>.qml` |
 | No screen | The control panel's page |
 

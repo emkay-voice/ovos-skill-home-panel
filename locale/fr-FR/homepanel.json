@@ -5,7 +5,8 @@
     "all": "Toute la maison",
     "pick": "Dans quelle pièce suis-je ?",
     "heat": "Chauffage",
-    "plants": "Plantes"
+    "plants": "Plantes",
+    "more": "Plus"
   },
   "notes": {
     "pick": "Touche la pièce où se trouve cet écran – elle sera retenue.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "par kWh"
+  },
+  "more": {
+    "on": "{n} allumé(s)"
   }
 }

@@ -4,7 +4,7 @@
   "children": [
     {
       "type": "list",
-      "style": "tiles",
+      "style": "tabs",
       "each": "{{p2.tabs}}",
       "item": {
         "title": "{{.name}}",
@@ -90,6 +90,21 @@
       "item": {
         "title": "{{.value}}",
         "subtitle": "{{.name}}"
+      }
+    },
+    {
+      "type": "list",
+      "style": "tiles",
+      "each": "{{p2.places}}",
+      "if": "{{p2.places}}",
+      "item": {
+        "title": "{{.name}}",
+        "subtitle": "{{.sub}}",
+        "on": "{{.on}}",
+        "event": "view",
+        "data": {
+          "page": "{{.id}}"
+        }
       }
     },
     {

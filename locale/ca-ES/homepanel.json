@@ -5,7 +5,8 @@
     "all": "Tota la casa",
     "pick": "En quina habitació soc?",
     "heat": "Calefacció",
-    "plants": "Plantes"
+    "plants": "Plantes",
+    "more": "Més"
   },
   "notes": {
     "pick": "Toca l'habitació on és aquesta pantalla – es recordarà.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "per kWh"
+  },
+  "more": {
+    "on": "{n} encesos"
   }
 }

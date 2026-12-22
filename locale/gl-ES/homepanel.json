@@ -5,7 +5,8 @@
     "all": "Toda a casa",
     "pick": "En que habitación estou?",
     "heat": "Calefacción",
-    "plants": "Plantas"
+    "plants": "Plantas",
+    "more": "Máis"
   },
   "notes": {
     "pick": "Toca a habitación onde está esta pantalla – lembrarase.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "por kWh"
+  },
+  "more": {
+    "on": "{n} acendidos"
   }
 }

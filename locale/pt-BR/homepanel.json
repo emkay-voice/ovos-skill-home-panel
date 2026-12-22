@@ -5,7 +5,8 @@
     "all": "Casa toda",
     "pick": "Em que cômodo eu estou?",
     "heat": "Aquecimento",
-    "plants": "Plantas"
+    "plants": "Plantas",
+    "more": "Mais"
   },
   "notes": {
     "pick": "Toque no cômodo onde esta tela está – ele fica guardado.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "por kWh"
+  },
+  "more": {
+    "on": "{n} ligados"
   }
 }

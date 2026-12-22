@@ -5,7 +5,8 @@
     "all": "Hela huset",
     "pick": "Vilket rum står jag i?",
     "heat": "Värme",
-    "plants": "Växter"
+    "plants": "Växter",
+    "more": "Mer"
   },
   "notes": {
     "pick": "Tryck på rummet som skärmen står i – det kommer ihåg det.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "per kWh"
+  },
+  "more": {
+    "on": "{n} tända"
   }
 }

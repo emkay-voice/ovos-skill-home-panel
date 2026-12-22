@@ -5,7 +5,8 @@
     "all": "Ganzes Haus",
     "pick": "In welchem Raum bin ich?",
     "heat": "Heizung",
-    "plants": "Pflanzen"
+    "plants": "Pflanzen",
+    "more": "Mehr"
   },
   "notes": {
     "pick": "Tippe auf den Raum, in dem dieser Bildschirm steht – er wird gemerkt.",
@@ -75,5 +76,8 @@
   },
   "price": {
     "per_kwh": "pro kWh"
+  },
+  "more": {
+    "on": "{n} an"
   }
 }
