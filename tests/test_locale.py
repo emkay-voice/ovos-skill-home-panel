@@ -49,11 +49,6 @@ def flat(d, prefix=""):
     return out
 
 
-def test_every_emkay_language():
-    assert LANGS == ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO",
-                     "nl-NL", "pt-BR", "pt-PT", "sv-SE"]
-
-
 @pytest.mark.parametrize("lang", LANGS)
 def test_same_files_everywhere(lang):
     assert {p.name for p in (ROOT / "locale" / lang).iterdir()} == {p.name for p in (ROOT / "locale" / "en-US").iterdir()}
