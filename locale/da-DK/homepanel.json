@@ -6,12 +6,14 @@
     "pick": "Hvilket rum står jeg i?",
     "heat": "Varme",
     "plants": "Planter",
-    "more": "Mere"
+    "more": "Mere",
+    "none": "Ingen knapper endnu"
   },
   "notes": {
     "pick": "Tryk på det rum, skærmen står i – det bliver husket.",
     "empty_room": "Der er ikke noget at trykke på i dette rum.",
-    "nothing_on": "Alt er slukket og lukket."
+    "nothing_on": "Alt er slukket og lukket.",
+    "none": "Der er ikke forbundet noget smart home endnu. Forbind et under indstillingerne – med Home Assistant er det ét login (på en Emkay: ⚙ → Hvor Emkay tænker)."
   },
   "state": {
     "on": "Tændt",

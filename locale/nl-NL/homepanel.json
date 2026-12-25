@@ -6,12 +6,14 @@
     "pick": "In welke kamer sta ik?",
     "heat": "Verwarming",
     "plants": "Planten",
-    "more": "Meer"
+    "more": "Meer",
+    "none": "Nog geen knoppen"
   },
   "notes": {
     "pick": "Tik op de kamer waar dit scherm staat – het wordt onthouden.",
     "empty_room": "Niets om op te drukken in deze kamer.",
-    "nothing_on": "Alles is uit en dicht."
+    "nothing_on": "Alles is uit en dicht.",
+    "none": "Er is nog geen smart home verbonden. Verbind er een in de instellingen – met Home Assistant is het één keer inloggen (op een Emkay: ⚙ → Waar Emkay denkt)."
   },
   "state": {
     "on": "Aan",

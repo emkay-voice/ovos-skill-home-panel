@@ -6,12 +6,14 @@
     "pick": "¿En qué habitación estoy?",
     "heat": "Calefacción",
     "plants": "Plantas",
-    "more": "Más"
+    "more": "Más",
+    "none": "Aún no hay botones"
   },
   "notes": {
     "pick": "Toca la habitación donde está esta pantalla – se recordará.",
     "empty_room": "No hay nada que pulsar en esta habitación.",
-    "nothing_on": "Todo está apagado y cerrado."
+    "nothing_on": "Todo está apagado y cerrado.",
+    "none": "Todavía no hay ningún hogar inteligente conectado. Conecta uno en los ajustes – con Home Assistant es iniciar sesión una vez (en un Emkay: ⚙ → Dónde piensa Emkay)."
   },
   "state": {
     "on": "Encendido",

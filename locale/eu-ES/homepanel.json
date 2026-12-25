@@ -6,12 +6,14 @@
     "pick": "Zein gelatan nago?",
     "heat": "Berogailua",
     "plants": "Landareak",
-    "more": "Gehiago"
+    "more": "Gehiago",
+    "none": "Oraindik ez dago botoirik"
   },
   "notes": {
     "pick": "Ukitu pantaila hau dagoen gela – gogoratuko da.",
     "empty_room": "Gela honetan ez dago ezer sakatzeko.",
-    "nothing_on": "Dena itzalita eta itxita dago."
+    "nothing_on": "Dena itzalita eta itxita dago.",
+    "none": "Ez dago etxe adimendunik konektatuta oraindik. Konektatu bat ezarpenetan – Home Assistantekin saio-hasiera bat da (Emkay batean: ⚙ → Non pentsatzen du Emkayk)."
   },
   "state": {
     "on": "Piztuta",

@@ -6,12 +6,14 @@
     "pick": "In welchem Raum bin ich?",
     "heat": "Heizung",
     "plants": "Pflanzen",
-    "more": "Mehr"
+    "more": "Mehr",
+    "none": "Noch keine Knöpfe"
   },
   "notes": {
     "pick": "Tippe auf den Raum, in dem dieser Bildschirm steht – er wird gemerkt.",
     "empty_room": "In diesem Raum gibt es nichts zu drücken.",
-    "nothing_on": "Alles ist aus und zu."
+    "nothing_on": "Alles ist aus und zu.",
+    "none": "Noch ist kein Smart Home verbunden. Verbinde eines in den Einstellungen – mit Home Assistant ist es eine Anmeldung (auf einem Emkay: ⚙ → Wo Emkay denkt)."
   },
   "state": {
     "on": "An",

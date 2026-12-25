@@ -6,12 +6,14 @@
     "pick": "Em que cômodo eu estou?",
     "heat": "Aquecimento",
     "plants": "Plantas",
-    "more": "Mais"
+    "more": "Mais",
+    "none": "Ainda sem botões"
   },
   "notes": {
     "pick": "Toque no cômodo onde esta tela está – ele fica guardado.",
     "empty_room": "Não há nada para apertar neste cômodo.",
-    "nothing_on": "Está tudo desligado e fechado."
+    "nothing_on": "Está tudo desligado e fechado.",
+    "none": "Ainda não há nenhuma casa inteligente conectada. Conecte uma nas configurações – com o Home Assistant é um login (num Emkay: ⚙ → Onde o Emkay pensa)."
   },
   "state": {
     "on": "Ligado",

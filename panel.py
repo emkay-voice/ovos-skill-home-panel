@@ -548,6 +548,12 @@ def pages(home: dict, here: Optional[str], words: dict, now: Optional[dict] = No
     plants and the whole house are. Each page carries the tabs; with another room in front, a 📌 tab
     goes back to the room here."""
     settings = settings or {}
+    if not (home.get("devices") or home.get("scenes")):
+        # no smart home yet: say how to get one, rather than an empty page
+        t = words["pages"].get("none", "No buttons yet")
+        page = _page("none", "none", t, t, note=words["notes"].get("none", ""))
+        page["tabs"] = [{"index": 0, "name": t, "current": True}]
+        return [page]
     rooms = {r["id"] for r in home.get("rooms") or []}
     choices = more_pages(home, here, words, settings)
     out = []

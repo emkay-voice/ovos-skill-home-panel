@@ -6,12 +6,14 @@
     "pick": "Hvilket rom står jeg i?",
     "heat": "Varme",
     "plants": "Planter",
-    "more": "Mer"
+    "more": "Mer",
+    "none": "Ingen knapper ennå"
   },
   "notes": {
     "pick": "Trykk på rommet skjermen står i – det blir husket.",
     "empty_room": "Det er ikke noe å trykke på i dette rommet.",
-    "nothing_on": "Alt er av og lukket."
+    "nothing_on": "Alt er av og lukket.",
+    "none": "Ingen smarthus er koblet til ennå. Koble til ett i innstillingene – med Home Assistant er det én innlogging (på en Emkay: ⚙ → Hvor Emkay tenker)."
   },
   "state": {
     "on": "På",

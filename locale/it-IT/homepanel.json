@@ -6,12 +6,14 @@
     "pick": "In che stanza sono?",
     "heat": "Riscaldamento",
     "plants": "Piante",
-    "more": "Altro"
+    "more": "Altro",
+    "none": "Ancora nessun pulsante"
   },
   "notes": {
     "pick": "Tocca la stanza in cui si trova questo schermo – verrà ricordata.",
     "empty_room": "Niente da premere in questa stanza.",
-    "nothing_on": "Tutto è spento e chiuso."
+    "nothing_on": "Tutto è spento e chiuso.",
+    "none": "Non è ancora collegata nessuna casa intelligente. Collegane una nelle impostazioni – con Home Assistant basta un accesso (su un Emkay: ⚙ → Dove pensa Emkay)."
   },
   "state": {
     "on": "Acceso",

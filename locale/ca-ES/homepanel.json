@@ -6,12 +6,14 @@
     "pick": "En quina habitació soc?",
     "heat": "Calefacció",
     "plants": "Plantes",
-    "more": "Més"
+    "more": "Més",
+    "none": "Encara no hi ha botons"
   },
   "notes": {
     "pick": "Toca l'habitació on és aquesta pantalla – es recordarà.",
     "empty_room": "No hi ha res a prémer en aquesta habitació.",
-    "nothing_on": "Tot està apagat i tancat."
+    "nothing_on": "Tot està apagat i tancat.",
+    "none": "Encara no hi ha cap casa intel·ligent connectada. Connecta'n una a la configuració – amb Home Assistant és iniciar la sessió un cop (en un Emkay: ⚙ → On pensa Emkay)."
   },
   "state": {
     "on": "Encès",

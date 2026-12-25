@@ -6,12 +6,14 @@
     "pick": "Em que divisão estou?",
     "heat": "Aquecimento",
     "plants": "Plantas",
-    "more": "Mais"
+    "more": "Mais",
+    "none": "Ainda sem botões"
   },
   "notes": {
     "pick": "Toca na divisão onde está este ecrã – fica guardado.",
     "empty_room": "Não há nada para carregar nesta divisão.",
-    "nothing_on": "Está tudo desligado e fechado."
+    "nothing_on": "Está tudo desligado e fechado.",
+    "none": "Ainda não há nenhuma casa inteligente ligada. Ligue uma nas definições – com o Home Assistant é uma sessão (num Emkay: ⚙ → Onde o Emkay pensa)."
   },
   "state": {
     "on": "Ligado",

@@ -6,12 +6,14 @@
     "pick": "Dans quelle pièce suis-je ?",
     "heat": "Chauffage",
     "plants": "Plantes",
-    "more": "Plus"
+    "more": "Plus",
+    "none": "Pas encore de boutons"
   },
   "notes": {
     "pick": "Touche la pièce où se trouve cet écran – elle sera retenue.",
     "empty_room": "Rien à appuyer dans cette pièce.",
-    "nothing_on": "Tout est éteint et fermé."
+    "nothing_on": "Tout est éteint et fermé.",
+    "none": "Aucune maison connectée pour l'instant. Connectez-en une dans les réglages – avec Home Assistant, c'est une connexion (sur un Emkay : ⚙ → Où Emkay réfléchit)."
   },
   "state": {
     "on": "Allumé",

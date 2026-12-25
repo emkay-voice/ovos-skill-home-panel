@@ -269,3 +269,10 @@ def test_fills_the_screen_unless_turned_off(skill):
     assert skill._flag("fullscreen") is True
     skill.settings["fullscreen"] = False
     assert skill._flag("fullscreen") is False
+
+
+def test_no_smart_home_says_how():
+    from ovos_skill_home_panel import panel
+    words = {"pages": {"none": "No buttons yet"}, "notes": {"none": "Connect one"}}
+    out = panel.pages({"rooms": [], "devices": [], "scenes": []}, None, words)
+    assert len(out) == 1 and out[0]["kind"] == "none" and out[0]["note"] == "Connect one"

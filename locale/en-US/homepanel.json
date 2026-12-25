@@ -6,12 +6,14 @@
     "pick": "Which room am I in?",
     "heat": "Heat",
     "plants": "Plants",
-    "more": "More"
+    "more": "More",
+    "none": "No buttons yet"
   },
   "notes": {
     "pick": "Tap the room this screen stands in – it is remembered.",
     "empty_room": "Nothing to press in this room.",
-    "nothing_on": "Everything is off and closed."
+    "nothing_on": "Everything is off and closed.",
+    "none": "No smart home is connected yet. Connect one in the settings – with Home Assistant it is one login (on an Emkay: ⚙ → Where Emkay thinks)."
   },
   "state": {
     "on": "On",
