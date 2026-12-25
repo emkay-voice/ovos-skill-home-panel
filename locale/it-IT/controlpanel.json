@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "Le altre stanze",
   "homepanel.page_all": "Tutta la casa",
   "homepanel.now_plants": "Piante che hanno bisogno d'acqua",
-  "homepanel.page_plants": "Piante"
+  "homepanel.page_plants": "Piante",
+  "homepanel.fullscreen": "Riempire lo schermo",
+  "homepanel.fullscreen_hint": "I pulsanti occupano tutto lo schermo e il volto si fa da parte; un tocco lo mostra piccolo per un attimo."
 }

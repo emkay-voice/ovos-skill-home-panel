@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "Beste gelak",
   "homepanel.page_all": "Etxe osoa",
   "homepanel.now_plants": "Ura behar duten landareak",
-  "homepanel.page_plants": "Landareak"
+  "homepanel.page_plants": "Landareak",
+  "homepanel.fullscreen": "Pantaila osoa bete",
+  "homepanel.fullscreen_hint": "Botoiek pantaila osoa betetzen dute eta aurpegia alde batera doa; ukitu batek txiki erakusten du une batez."
 }

@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "As outras divisões",
   "homepanel.page_all": "A casa toda",
   "homepanel.now_plants": "Plantas que precisam de água",
-  "homepanel.page_plants": "Plantas"
+  "homepanel.page_plants": "Plantas",
+  "homepanel.fullscreen": "Encher o ecrã",
+  "homepanel.fullscreen_hint": "Os botões ocupam o ecrã todo e o rosto sai do caminho; um toque mostra-o pequeno por um momento."
 }

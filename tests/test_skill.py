@@ -263,3 +263,9 @@ def test_a_screen_s_button_takes_them_away_again(skill):
     skill.handle_panel_hide(Message("ovos.homepanel.hide", {}))
     assert skill.released == 1 and skill._shown is None
     assert skill.emitted[-1].msg_type == "ovos.homepanel.hidden"
+
+
+def test_fills_the_screen_unless_turned_off(skill):
+    assert skill._flag("fullscreen") is True
+    skill.settings["fullscreen"] = False
+    assert skill._flag("fullscreen") is False

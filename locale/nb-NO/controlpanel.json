@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "De andre rommene",
   "homepanel.page_all": "Hele huset",
   "homepanel.now_plants": "Planter som trenger vann",
-  "homepanel.page_plants": "Planter"
+  "homepanel.page_plants": "Planter",
+  "homepanel.fullscreen": "Fyll hele skjermen",
+  "homepanel.fullscreen_hint": "Knappene fyller hele skjermen og ansiktet går til side; et trykk viser det lite et øyeblikk."
 }

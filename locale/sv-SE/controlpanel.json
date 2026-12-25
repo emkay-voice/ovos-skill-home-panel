@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "De andra rummen",
   "homepanel.page_all": "Hela huset",
   "homepanel.now_plants": "Växter som behöver vatten",
-  "homepanel.page_plants": "Växter"
+  "homepanel.page_plants": "Växter",
+  "homepanel.fullscreen": "Fyll hela skärmen",
+  "homepanel.fullscreen_hint": "Knapparna fyller hela skärmen och ansiktet kliver åt sidan; en tryckning visar det litet en stund."
 }

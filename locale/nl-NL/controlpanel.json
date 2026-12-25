@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "De andere kamers",
   "homepanel.page_all": "Het hele huis",
   "homepanel.now_plants": "Planten die water nodig hebben",
-  "homepanel.page_plants": "Planten"
+  "homepanel.page_plants": "Planten",
+  "homepanel.fullscreen": "Het hele scherm vullen",
+  "homepanel.fullscreen_hint": "De knoppen vullen het hele scherm en het gezicht gaat opzij; een tik toont het even klein."
 }

@@ -50,6 +50,7 @@ SITE_FOR = 60.0
 DEFAULTS = {
     "room": "",               # "" is the room the home says the device stands in
     "screensaver": False,     # come by itself when it is quiet, as a screensaver
+    "fullscreen": True,       # fill the screen, the face out of the way (ovos-gui-web: "fullscreen")
     "idle_minutes": 5,
     **panel.NOW_DEFAULTS,
 }
@@ -333,6 +334,7 @@ class HomePanelSkill(OVOSSkill):
             self._shown, self._touched = how, self._clock()
             for i, page in enumerate(built):
                 self.gui[f"p{i}"] = page
+            self.gui["fullscreen"] = self._flag("fullscreen")
             self.gui.show_pages([f"home_{i}" for i in range(len(built))], self._index,
                                 override_idle=True if how == "idle" else ASKED_SECONDS)
         self.bus.emit(Message(BUS + "shown", {"pages": [p["id"] for p in built], "asked": how == "asked"}))

@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "Las otras habitaciones",
   "homepanel.page_all": "Toda la casa",
   "homepanel.now_plants": "Plantas que necesitan agua",
-  "homepanel.page_plants": "Plantas"
+  "homepanel.page_plants": "Plantas",
+  "homepanel.fullscreen": "Llenar la pantalla",
+  "homepanel.fullscreen_hint": "Los botones ocupan toda la pantalla y la cara se aparta; un toque la muestra pequeña un momento."
 }

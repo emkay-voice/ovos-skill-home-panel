@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "Les altres habitacions",
   "homepanel.page_all": "Tota la casa",
   "homepanel.now_plants": "Plantes que necessiten aigua",
-  "homepanel.page_plants": "Plantes"
+  "homepanel.page_plants": "Plantes",
+  "homepanel.fullscreen": "Omplir la pantalla",
+  "homepanel.fullscreen_hint": "Els botons ocupen tota la pantalla i la cara s'aparta; un toc la mostra petita un moment."
 }

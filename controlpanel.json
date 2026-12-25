@@ -255,6 +255,13 @@
           }
         },
         {
+          "name": "fullscreen",
+          "label": "homepanel.fullscreen",
+          "type": "checkbox",
+          "default": true,
+          "hint": "homepanel.fullscreen_hint"
+        },
+        {
           "name": "screensaver",
           "label": "homepanel.screensaver",
           "type": "checkbox",

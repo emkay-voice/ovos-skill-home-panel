@@ -48,5 +48,7 @@
   "homepanel.page_rooms": "Die anderen Räume",
   "homepanel.page_all": "Das ganze Haus",
   "homepanel.now_plants": "Pflanzen, die Wasser brauchen",
-  "homepanel.page_plants": "Pflanzen"
+  "homepanel.page_plants": "Pflanzen",
+  "homepanel.fullscreen": "Den ganzen Bildschirm füllen",
+  "homepanel.fullscreen_hint": "Die Knöpfe füllen den ganzen Bildschirm, und das Gesicht tritt zur Seite; eine Berührung zeigt es kurz klein."
 }
