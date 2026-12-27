@@ -89,6 +89,46 @@ On the **Home buttons** page in the control panel (under Home):
 - the room this screen stands in;
 - whether it comes as a screensaver, and after how many quiet minutes.
 
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-home-panel.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `now_long_on` | `true` | *Right now* shows things that have been on for a long time |
+| `long_on_hours` | `3` | Hours before it is a long time, 1–24 |
+| `now_open` | `true` | *Right now* shows doors and windows that are open |
+| `now_habits` | `true` | *Right now* shows what you usually press at this time of day. Counted on the device only |
+| `habit_days` | `3` | Days before it is a habit, 1–14 |
+| `now_events` | `true` | *Right now* shows what just happened in the house |
+| `events_minutes` | `30` | Minutes it stays, 5–180 |
+| `now_people` | `true` | *Right now* shows who is home, when the house knows two or more |
+| `now_plants` | `true` | *Right now* shows plants that need water |
+| `page_now` | `true` | The page *Right now* |
+| `page_scenes` | `true` | The page *Scenes* |
+| `page_heat` | `true` | The page *Heat* (with two or more thermostats) |
+| `page_plants` | `true` | The page *Plants* |
+| `page_rooms` | `true` | The pages of the other rooms |
+| `page_all` | `true` | The page *The whole house* |
+| `room` | `""` | The room this screen stands in. `""` is the room the home says |
+| `fullscreen` | `true` | Fill the screen; a touch shows the face small for a moment |
+| `screensaver` | `false` | Come by itself when it has been quiet for a while |
+| `idle_minutes` | `5` | Quiet minutes before it comes, 1–60 |
+
+For example, the kitchen's buttons as a screensaver:
+
+```json
+{
+  "room": "Kitchen",
+  "screensaver": true
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work at once.
+
+The skill keeps `pinned` and `gauges` here too; leave them be.
+
 ## On every OpenVoiceOS
 
 The skill only talks to **[ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home)**
