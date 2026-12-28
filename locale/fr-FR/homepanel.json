@@ -81,5 +81,13 @@
   },
   "more": {
     "on": "{n} allumé(s)"
+  },
+  "player": {
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "stop": "Arrêter",
+    "quieter": "Moins fort",
+    "louder": "Plus fort",
+    "paused": "en pause"
   }
 }

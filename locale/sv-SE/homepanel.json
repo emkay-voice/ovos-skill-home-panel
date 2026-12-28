@@ -81,5 +81,13 @@
   },
   "more": {
     "on": "{n} tända"
+  },
+  "player": {
+    "pause": "Pausa",
+    "resume": "Fortsätt",
+    "stop": "Stopp",
+    "quieter": "Lägre",
+    "louder": "Högre",
+    "paused": "pausad"
   }
 }

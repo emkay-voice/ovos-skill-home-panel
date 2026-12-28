@@ -238,7 +238,7 @@ def test_the_web_pages_send_what_the_skill_hears():
             for v in node:
                 walk(v)
     walk(load(ROOT / "gui" / "web" / "home_0.json"))
-    assert events == {"go", "tap", "heat", "here", "view", "all_off"}
+    assert events == {"go", "tap", "heat", "play", "here", "view", "all_off"}
     qml = (ROOT / "gui" / "qt5" / "HomePage.qml").read_text()
     for event in events:
         assert f'root.send("{event}"' in qml

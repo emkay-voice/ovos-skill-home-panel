@@ -38,6 +38,23 @@
     },
     {
       "type": "list",
+      "style": "grid",
+      "each": "{{p1.players}}",
+      "if": "{{p1.players}}",
+      "item": {
+        "image": "{{.image}}",
+        "label": "{{.name}}",
+        "subtitle": "{{.state}}",
+        "on": "{{.on}}",
+        "event": "play",
+        "data": {
+          "id": "{{.id}}",
+          "do": "{{.do}}"
+        }
+      }
+    },
+    {
+      "type": "list",
       "style": "gauges",
       "each": "{{p1.gauges}}",
       "if": "{{p1.gauges}}",

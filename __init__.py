@@ -89,6 +89,7 @@ class HomePanelSkill(OVOSSkill):
         self._site = (None, -1e9)                # (the room the home says, when it was asked)
         self._on_since = {}                      # device id -> when it was turned on (clock)
         self._events = collections.deque(maxlen=50)   # (clock, wall time, event data)
+        self._outputs = []                       # the house's speakers and screens (ovos.media.output)
         self._presence = None                    # the house's scanner: who is home (ovos.netscan)
         self._presence_at = -1e9
         self._habits = None                      # read from the skill's folder when first needed
@@ -118,10 +119,14 @@ class HomePanelSkill(OVOSSkill):
         self.add_event("ovos.home.updated", self.handle_home_updated)
         self.add_event("ovos.home.event", self.handle_home_event)
         self.add_event("ovos.home.set", self.handle_home_set)
+        # what plays on the house's speakers and screens: asked when the pages come, never waited for
+        self.add_event("ovos.media.output.get.response", self.handle_outputs)
+        self.add_event("ovos.media.output.changed", self.handle_outputs)
         for msg_type in ("ovos.presence.arrived", "ovos.presence.left"):
             self.add_event(msg_type, self.handle_presence)
         # a tap on the screen (gui/web/home_<n>.json, gui/qt5/HomePage.qml)
-        for event, handler in (("tap", self.handle_tap), ("heat", self.handle_heat), ("go", self.handle_go),
+        for event, handler in (("tap", self.handle_tap), ("heat", self.handle_heat),
+                               ("play", self.handle_play), ("go", self.handle_go),
                                ("here", self.handle_here), ("view", self.handle_view),
                                ("all_off", self.handle_all_off)):
             self.add_event(f"{self.skill_id}.{event}", handler)
@@ -238,6 +243,19 @@ class HomePanelSkill(OVOSSkill):
         except Exception:  # noqa: BLE001 - no session yet
             return None
 
+    def _ask_outputs(self):
+        """Ask what the house's speakers and screens do. The answer comes as an event (handle_outputs), so a
+        house without any costs no waiting."""
+        self.bus.emit(Message("ovos.media.output.get", {}, {"skill_id": self.skill_id}))
+
+    def handle_outputs(self, message):
+        """The speakers and screens, and what they play: the pages follow."""
+        outputs = message.data.get("outputs")
+        if not isinstance(outputs, list):
+            return
+        self._outputs = [dict(o) for o in outputs if isinstance(o, dict) and o.get("id")]
+        self._redraw()
+
     def handle_home_changed(self, message):
         """Things changed: kept, and the pages follow."""
         with self._lock:
@@ -302,6 +320,7 @@ class HomePanelSkill(OVOSSkill):
         home = home or self._get_home()
         if home is None:
             return None
+        home = dict(home, outputs=self._outputs)
         words = self._words()
         settings = dict(self.settings)
         now = panel.now_page(home, words, settings, self._on_since, list(self._events),
@@ -328,6 +347,7 @@ class HomePanelSkill(OVOSSkill):
         built = self._build(self._get_home(fresh=True))
         if built is None:
             return False
+        self._ask_outputs()
         index = panel.index_of(built, page_id) if page_id else 0
         with self._lock:
             self._pages, self._index = built, index or 0
@@ -440,6 +460,27 @@ class HomePanelSkill(OVOSSkill):
             with self._lock:
                 dev.setdefault("state", {})["target_temperature"] = target
             self._redraw()
+
+    def handle_play(self, message):
+        """Pause, continue, stop, quieter or louder tapped, for one that plays."""
+        self._touched = self._clock()
+        out = next((o for o in self._outputs if o["id"] == message.data.get("id")), None)
+        do = message.data.get("do")
+        if out is None:
+            return
+        if do in ("quieter", "louder"):
+            now = float(out.get("volume") or 0)
+            level = round(max(0.0, min(1.0, now + (panel.VOLUME_STEP if do == "louder" else -panel.VOLUME_STEP))), 2)
+            out["volume"] = level                 # shown at once; the speaker's own answer follows
+            msg_type, data = "volume", {"output": out["id"], "volume": level}
+        elif do in ("pause", "resume", "stop"):
+            out["state"] = {"pause": "paused", "resume": "playing", "stop": "idle"}[do]
+            msg_type, data = do, {"output": out["id"]}
+        else:
+            return
+        self.bus.emit(Message(f"ovos.media.output.{msg_type}", data, {"skill_id": self.skill_id}))
+        self._redraw()
+        self._later(2, self._ask_outputs)         # what it really did
 
     def handle_go(self, message):
         """A tab tapped: that page – or, the 📌 tab (-1), back to the room here."""
@@ -562,6 +603,7 @@ class HomePanelSkill(OVOSSkill):
             if self._shown == "asked" and self._clock() - self._touched > ASKED_SECONDS:
                 self._hide()
             elif self._shown:
+                self._ask_outputs()
                 self._redraw()                    # "Right now" moves with the clock
             elif self._quiet_enough():
                 self._show("idle")

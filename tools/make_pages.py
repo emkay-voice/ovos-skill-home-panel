@@ -30,6 +30,10 @@ def web_page(p: str) -> dict:
             # who is home ("Right now", with two or more people): lit when home
             {"type": "list", "style": "tiles", "each": f"{{{{{p}.people}}}}", "if": f"{{{{{p}.people}}}}",
              "item": {"title": "{{.name}}", "subtitle": "{{.text}}", "on": "{{.home}}"}},
+            # what plays on the speakers and screens: pause, stop, the volume
+            {"type": "list", "style": "grid", "each": f"{{{{{p}.players}}}}", "if": f"{{{{{p}.players}}}}",
+             "item": {"image": "{{.image}}", "label": "{{.name}}", "subtitle": "{{.state}}", "on": "{{.on}}",
+                      "event": "play", "data": {"id": "{{.id}}", "do": "{{.do}}"}}},
             # meters: a temperature, a car's charge
             {"type": "list", "style": "gauges", "each": f"{{{{{p}.gauges}}}}", "if": f"{{{{{p}.gauges}}}}",
              "item": {"value": "{{.value}}", "min": "{{.min}}", "max": "{{.max}}", "title": "{{.text}}",

@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 #: the icons panel.py uses (panel.MDI_KIND)
 WANTED = ["lightbulb", "lightbulb-outline", "power-plug", "power-plug-off", "toggle-switch-variant",
           "toggle-switch-variant-off", "blinds-open", "blinds", "thermostat", "fan", "fan-off", "air-purifier",
-          "robot-vacuum", "eye", "gesture-tap-button", "devices", "palette"]
+          "robot-vacuum", "eye", "gesture-tap-button", "devices", "palette",
+          "speaker", "television", "play", "pause", "stop", "volume-minus", "volume-plus"]
 
 
 def main(svg_dir: str):
