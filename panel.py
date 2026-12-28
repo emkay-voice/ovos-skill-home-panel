@@ -6,10 +6,12 @@ pages and the rules of "Right now" are tested on their own.
 
 A page is a dict the screen draws (gui/web/home_<n>.json, gui/qt5/home_<n>.qml):
 
-    {"kind", "id", "title", "tab", "note", "tiles", "heat", "readings", "rooms", "places", "all_off", "tabs"}
+    {"kind", "id", "title", "tab", "note", "players", "tiles", "heat", "readings", "rooms", "places", "all_off",
+     "tabs"}
 
 * ``tiles``: things to tap – a light, a plug, a blind, a scene – lit when on, with the icon Home
   Assistant shows for it (Material Design Icons, mdi.py) and an emoji for a screen that can't draw it;
+* ``players``: what plays on the room's speakers and screens – pause, stop and the volume; nothing while they are quiet;
 * ``heat``: − and + for each thing with a target temperature;
 * ``readings``: what can only be read – temperatures, a door that is open;
 * ``rooms``: only on the page that asks which room the device stands in;
@@ -33,7 +35,8 @@ NOW_TILES = 9
 NOW_READINGS = 6
 
 ICONS = {"light": "💡", "outlet": "🔌", "switch": "🔘", "blind": "🪟", "climate": "🌡️",
-         "air_purifier": "🍃", "fan": "🌀", "sensor": "📟", "button": "🔲", "vacuum": "🧹",
+         "air_purifier": "🍃", "fan": "🌀", "sensor": "📟", "button": "🔲", "vacuum": "🧹", "speaker": "🔊", "screen": "📺", "pause": "⏸️", "resume": "▶️", "stop": "⏹️",
+         "quieter": "🔉", "louder": "🔊",
          "other": "⚙️", "scene": "🎬"}
 #: the icon Home Assistant shows for each kind of thing (Material Design Icons): (on, off)
 MDI_KIND = {"light": ("lightbulb", "lightbulb-outline"), "outlet": ("power-plug", "power-plug-off"),
@@ -41,7 +44,11 @@ MDI_KIND = {"light": ("lightbulb", "lightbulb-outline"), "outlet": ("power-plug"
             "climate": ("thermostat", "thermostat"), "fan": ("fan", "fan-off"),
             "air_purifier": ("air-purifier", "air-purifier"), "vacuum": ("robot-vacuum", "robot-vacuum"),
             "sensor": ("eye", "eye"), "button": ("gesture-tap-button", "gesture-tap-button"),
-            "other": ("devices", "devices"), "scene": ("palette", "palette")}
+            "other": ("devices", "devices"), "scene": ("palette", "palette"),
+            # a speaker or a screen that plays, and what can be done with it
+            "speaker": ("speaker", "speaker"), "screen": ("television", "television"), "pause": ("pause", "pause"),
+            "resume": ("play", "play"), "stop": ("stop", "stop"), "quieter": ("volume-minus", "volume-minus"),
+            "louder": ("volume-plus", "volume-plus")}
 #: a light that is on is yellow, as in Home Assistant; anything else that is on, Emkay's blue
 COLOR_LIGHT, COLOR_ON, COLOR_OFF, COLOR_GONE = "#FDD835", "#22a7f0", "#c7d0dc", "#555555"
 #: what is "on" in the sense of "left on" – and so goes on "Right now" when on for long
@@ -66,6 +73,10 @@ GAUGE_RANGE = {"temperature": (0, 30), "humidity": (0, 100), "battery": (0, 100)
                "soil_moisture": (0, 100), "power": (0, 5000), "price": (0, 5)}
 #: no more meters on "Right now" than this
 NOW_GAUGES = 4
+#: no more speakers and screens that play on a page than this
+MAX_PLAYERS = 3
+#: one tap on "quieter" or "louder"
+VOLUME_STEP = 0.1
 #: someone came home or left – lines on "Right now" too
 PEOPLE_EVENTS = ("person.arrived", "person.left")
 
@@ -199,6 +210,44 @@ def readings(dev: dict, words: dict) -> list:
         else:
             text = w["motion"] if cap == "motion" else w["detected"]
         out.append({"value": text, "name": name})
+    return out
+
+
+# ---- what plays ---------------------------------------------------------------------
+
+def playing(home: dict, room_id: Optional[str] = None) -> list:
+    """The house's speakers and screens that play or are paused (``ovos.media.output.get``'s outputs), in a
+    room or everywhere. A quiet one is left out: there is nothing to do with it."""
+    found = [o for o in home.get("outputs") or [] if o.get("state") in ("playing", "paused")]
+    if room_id is not None:
+        found = [o for o in found if find_room(home, o.get("room") or "") == room_id]
+    return sorted(found, key=lambda o: (o["state"] != "playing", plain(o.get("room") or ""), plain(o.get("name") or "")))
+
+
+def players(home: dict, words: dict, room_id: Optional[str] = None) -> list:
+    """Tiles for each one that plays: what it is, pause or continue, stop, and the volume down and up."""
+    w, out = words.get("player") or {}, []
+    for o in playing(home, room_id)[:MAX_PLAYERS]:
+        on, volume = o["state"] == "playing", o.get("volume")
+        kind = "screen" if o.get("video") or o.get("tv") else "speaker"
+        name = o.get("name") or o["id"]
+        where = [] if room_id is not None else [o.get("room") or ""]
+        sub = where + ([name] if o.get("title") else [])
+        if not on:
+            sub.append(w.get("paused", "paused"))
+
+        def button(do, label, state="", icon=None, lit=False):
+            icon = icon or do
+            return {"id": o["id"], "do": do, "name": label, "state": state, "icon": ICONS[icon],
+                    "image": image(icon, lit), "on": lit}
+        hold = "pause" if on else "resume"
+        out.append(button(hold, o.get("title") or name, " · ".join(x for x in sub if x), kind, on))
+        out.append(button(hold, w.get(hold, hold)))
+        out.append(button("stop", w.get("stop", "stop")))
+        if volume is not None:                      # one that doesn't tell its volume can't be turned up
+            level = f"{number(float(volume) * 100, words, 0)} %"
+            out.append(button("quieter", w.get("quieter", "−"), level))
+            out.append(button("louder", w.get("louder", "+"), level))
     return out
 
 
@@ -435,7 +484,7 @@ def in_room(home: dict, room_id: str) -> list:
 # ---- pages -------------------------------------------------------------------
 
 def _page(kind, pid, title, tab, **parts) -> dict:
-    page = {"kind": kind, "id": pid, "title": title, "tab": tab, "note": "", "tiles": [], "heat": [],
+    page = {"kind": kind, "id": pid, "title": title, "tab": tab, "note": "", "players": [], "tiles": [], "heat": [],
             "readings": [], "rooms": [], "all_off": "", "gauges": [], "people": [], "places": []}
     page.update(parts)
     return page
@@ -444,12 +493,12 @@ def _page(kind, pid, title, tab, **parts) -> dict:
 def room_page(home: dict, room_id: str, words: dict, kind="room", tab=None) -> dict:
     devices = in_room(home, room_id)
     name = room_name(home, room_id)
-    page = _page(kind, room_id, name, tab or name,
+    page = _page(kind, room_id, name, tab or name, players=players(home, words, room_id),
                  tiles=[tile(d, words) for d in devices if tappable(d)],
                  heat=[h for d in devices for h in heat(d, words)],
                  readings=[r for d in devices for r in readings(d, words)])
     page["tiles"] += [scene_tile(s) for s in home.get("scenes") or [] if s.get("room") == room_id]
-    if not (page["tiles"] or page["heat"] or page["readings"]):
+    if not (page["players"] or page["tiles"] or page["heat"] or page["readings"]):
         page["note"] = words["notes"]["empty_room"]
     return page
 
@@ -474,10 +523,10 @@ def all_page(home: dict, words: dict) -> dict:
                   for r in readings(d, words)
                   if r["value"] in (words["state"]["open"], words["state"]["detected"])]
     t = words["pages"]["all"]
-    page = _page("all", "all", t, t, tiles=tiles, readings=reads)
+    page = _page("all", "all", t, t, players=players(home, words), tiles=tiles, readings=reads)
     if any(d.get("kind") == "light" and is_on(d) for d in devices):
         page["all_off"] = words["all_off"]
-    if not tiles and not reads:
+    if not tiles and not reads and not page["players"]:
         page["note"] = words["notes"]["nothing_on"]
     return page
 
@@ -641,6 +690,7 @@ def now_page(home: dict, words: dict, settings: dict, on_since: dict, events: li
              now: datetime.datetime, clock: float, presence: Optional[list] = None) -> Optional[dict]:
     """"Right now": what is worth a look at this moment, by the rules the settings turn on.
 
+    * players – what plays on the house's speakers and screens;
     * pinned – what the user put here for good;
     * habits – what is usually pressed from this device at this hour;
     * long on – a light or a plug that has been on for hours;
@@ -696,7 +746,8 @@ def now_page(home: dict, words: dict, settings: dict, on_since: dict, events: li
     if len(who) < 2:
         who = []                              # one person in the house is no news
     meters = chosen_gauges(home, words, settings)
-    if not tiles and not reads and not who and not meters:
+    plays = players(home, words)
+    if not tiles and not reads and not who and not meters and not plays:
         return None
     t = words["pages"]["now"]
-    return _page("now", "now", t, t, tiles=tiles, readings=reads, people=who, gauges=meters)
+    return _page("now", "now", t, t, players=plays, tiles=tiles, readings=reads, people=who, gauges=meters)

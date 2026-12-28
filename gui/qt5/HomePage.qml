@@ -111,6 +111,68 @@ Mycroft.Delegate {
                 }
             }
 
+            // what plays on the speakers and screens: pause, stop, the volume
+            GridLayout {
+                Layout.fillWidth: true
+                visible: (page.players || []).length > 0
+                columns: Math.max(2, Math.floor(column.width / 220))
+                columnSpacing: 12
+                rowSpacing: 12
+                Repeater {
+                    model: page.players || []
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 128
+                        radius: 16
+                        color: modelData.on ? "#22a7f0" : "#141b24"
+                        border.color: "#2c3846"
+                        ColumnLayout {
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            spacing: 2
+                            // Home Assistant's icon for it (a data: SVG); the emoji where the screen can't draw that
+                            Image {
+                                id: playerPic
+                                Layout.alignment: Qt.AlignHCenter
+                                Layout.preferredWidth: 40
+                                Layout.preferredHeight: 40
+                                sourceSize.width: 40
+                                sourceSize.height: 40
+                                source: modelData.image || ""
+                                visible: status === Image.Ready
+                            }
+                            Label {
+                                Layout.alignment: Qt.AlignHCenter
+                                visible: playerPic.status !== Image.Ready
+                                text: modelData.icon
+                                font.pixelSize: 32
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.name
+                                color: "white"
+                                font.pixelSize: 20
+                                font.bold: true
+                                elide: Text.ElideRight
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.state || ""
+                                color: modelData.on ? "white" : "#c7d0dc"
+                                font.pixelSize: 16
+                                elide: Text.ElideRight
+                            }
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: root.send("play", {"id": modelData.id, "do": modelData["do"]})
+                        }
+                    }
+                }
+            }
+
             // meters: a temperature, a car's charge – the reading, a bar from min to max, the name
             Flow {
                 Layout.fillWidth: true

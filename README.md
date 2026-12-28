@@ -43,6 +43,14 @@ A tap on a light, a plug or a switch turns it on or off, on a blind opens or clo
 it. A thing that is on is lit. The pages follow the house while they are shown: a lamp turned on by voice,
 or by someone at the wall, lights up here too.
 
+### What plays
+
+When a speaker or a screen in the house plays something, its buttons come at the top of its room's page, and on *Right now* and
+*Whole house*: what it is, pause or continue, stop, and the volume down and up. So the radio in the kitchen can be turned off from the
+living room. A quiet speaker takes no room at all. The speakers and screens are those
+[ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output) knows – Chromecasts, Kodi, Snapcast, and
+Home Assistant's.
+
 ### Which room is "here"?
 
 The room the home says this device stands in (set on the home's own page in the control panel – ovos-PHAL-plugin-home's `ovos.home.site`).

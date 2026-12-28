@@ -20,6 +20,25 @@ emits:
     when: a scene is tapped
     data:
       id: the scene
+  ovos.media.output.get:
+    when: the pages come on the screen, and now and then while they are there – what the house's speakers and screens play (not waited for; nothing where there are none)
+  ovos.media.output.pause:
+    when: Pause is tapped under something that plays
+    data:
+      output: the speaker's or screen's id
+  ovos.media.output.resume:
+    when: Continue is tapped
+    data:
+      output: the speaker's or screen's id
+  ovos.media.output.stop:
+    when: Stop is tapped
+    data:
+      output: the speaker's or screen's id
+  ovos.media.output.volume:
+    when: Quieter or Louder is tapped
+    data:
+      output: the speaker's or screen's id
+      volume: 0–1
   ovos.homepanel.shown:
     when: the house's buttons were put on the screen
     data:
@@ -54,6 +73,15 @@ listens:
     data:
       id: the thing
       step: degrees to add, negative for −
+  ovos.media.output.get.response:
+    does: the speakers and screens – those that play get their buttons
+  ovos.media.output.changed:
+    does: something started, stopped or got a room – the pages on the screen follow
+  ovos-skill-home-panel.emkay-voice.play:
+    does: a button tapped under something that plays
+    data:
+      id: the speaker's or screen's id
+      do: pause, resume, stop, quieter or louder
   ovos-skill-home-panel.emkay-voice.go:
     does: a page's name tapped at the top – that page
     data:

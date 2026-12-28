@@ -81,5 +81,13 @@
   },
   "more": {
     "on": "{n} piztuta"
+  },
+  "player": {
+    "pause": "Pausatu",
+    "resume": "Jarraitu",
+    "stop": "Gelditu",
+    "quieter": "Baxuago",
+    "louder": "Ozenago",
+    "paused": "pausan"
   }
 }

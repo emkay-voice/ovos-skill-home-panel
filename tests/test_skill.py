@@ -276,3 +276,25 @@ def test_no_smart_home_says_how():
     words = {"pages": {"none": "No buttons yet"}, "notes": {"none": "Connect one"}}
     out = panel.pages({"rooms": [], "devices": [], "scenes": []}, None, words)
     assert len(out) == 1 and out[0]["kind"] == "none" and out[0]["note"] == "Connect one"
+
+
+def test_what_plays_is_asked_for_and_its_buttons_work(skill):
+    skill.handle_show(Message("intent", {}))
+    assert any(m.msg_type == "ovos.media.output.get" for m in skill.emitted) and skill.gui["p0"]["players"] == []
+    radio = {"id": "kodi:2", "name": "Radio", "room": "Køkken", "state": "playing", "volume": 0.95, "title": "P8 Jazz"}
+    skill.handle_outputs(Message("ovos.media.output.get.response", {"ok": True, "outputs": [radio]}))
+    assert skill.gui["p0"]["players"][0]["name"] == "P8 Jazz"
+
+    def tap(do):
+        skill.handle_play(Message(f"{skill.skill_id}.play", {"id": "kodi:2", "do": do}))
+        return skill.emitted[-1].msg_type, skill.emitted[-1].data
+    assert tap("louder") == ("ovos.media.output.volume", {"output": "kodi:2", "volume": 1.0})
+    assert tap("pause") == ("ovos.media.output.pause", {"output": "kodi:2"})
+    assert skill.gui["p0"]["players"][0]["do"] == "resume"
+    assert tap("stop") == ("ovos.media.output.stop", {"output": "kodi:2"})
+    assert skill.gui["p0"]["players"] == []
+    # an answer that isn't one, and a tap on something that is gone
+    skill.handle_outputs(Message("ovos.media.output.get.response", {"ok": False, "error": {"code": "peer_unavailable"}}))
+    sent = len(skill.emitted)
+    skill.handle_play(Message(f"{skill.skill_id}.play", {"id": "gone", "do": "stop"}))
+    assert len(skill.emitted) == sent
